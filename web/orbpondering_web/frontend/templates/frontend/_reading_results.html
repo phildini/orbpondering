@@ -20,6 +20,24 @@
     </p>
   </div>
 
+  <!-- Composed reading -->
+  {% if composed %}
+  <div class="card bg-base-200 border border-accent/20">
+    <div class="card-body space-y-4">
+      <h2 class="card-title text-accent">Your Reading</h2>
+      {% for section in composed.sections %}
+      <div>
+        <h3 class="text-sm font-semibold text-primary">{{ section.title }}</h3>
+        <p class="text-sm leading-relaxed text-base-content/80 whitespace-pre-wrap">{{ section.body }}</p>
+      </div>
+      {% endfor %}
+      {% if composed.missing_content %}
+      <p class="text-xs text-base-content/40">Some interpretation content is still being written for this spread.</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
+
   <!-- Cards -->
   <div class="grid grid-cols-1 {% if r.positions|length > 1 %}md:grid-cols-3{% endif %} gap-4">
     {% for pos in r.positions %}

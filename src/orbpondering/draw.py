@@ -8,7 +8,13 @@ from datetime import date, datetime
 from orbpondering.aspects import find_aspects
 from orbpondering.cards import DECK, Card
 from orbpondering.constants import Arcana, HouseSystem
-from orbpondering.models import CardPosition, Chart, NatalChart, TarotReading
+from orbpondering.models import (
+    BirthData,
+    CardPosition,
+    Chart,
+    NatalChart,
+    TarotReading,
+)
 from orbpondering.seed import chart_seed
 from orbpondering.spreads import Spread, get_spread
 from orbpondering.utils import zodiac_sign_for_degree
@@ -51,6 +57,21 @@ def _shuffle_and_deal(
     return list(zip(spread.positions, drawn, strict=True))
 
 
+def _house_for_longitude(longitude: float, cusps: list[float]) -> int | None:
+    """Return the 1-based house containing a longitude."""
+    if not cusps:
+        return None
+    for index, cusp in enumerate(cusps):
+        next_cusp = cusps[(index + 1) % len(cusps)]
+        if next_cusp > cusp:
+            in_house = cusp <= longitude < next_cusp
+        else:
+            in_house = longitude >= cusp or longitude < next_cusp
+        if in_house:
+            return index + 1
+    return None
+
+
 def _infer_house_index(
     card: Card,
     chart: Chart,
@@ -60,17 +81,15 @@ def _infer_house_index(
     suit_element = card.suit.element
     for planet_pos in chart.planetary_positions.values():
         if planet_pos.zodiac_sign.element == suit_element:
-            for house_idx, cusp in enumerate(chart.house_cusps):
-                if cusp == planet_pos.longitude:
-                    return house_idx
-    return 0
+            return _house_for_longitude(planet_pos.longitude, chart.house_cusps)
+    return None
 
 
 def compute_chart(
     d: date | datetime,
     lat: float,
     lon: float,
-    house_system,
+    house_system: HouseSystem,
     tz: str | None = None,
 ) -> Chart:
     from orbpondering.astronomy import (
@@ -101,7 +120,7 @@ def compute_chart(
     for deg in positions.values():
         sign = zodiac_sign_for_degree(deg)
         elements[sign.element] += 1
-    dominant = max(elements, key=elements.get)  # pyright: ignore[reportCallIssue, reportArgumentType]
+    dominant = max(elements, key=lambda name: elements[name])
 
     seed = chart_seed(d, lat, lon, house_system, tz=tz)
     return Chart(
@@ -118,7 +137,7 @@ def compute_chart(
     )
 
 
-def compute_natal_chart(birth_data) -> NatalChart:
+def compute_natal_chart(birth_data: BirthData) -> NatalChart:
     from orbpondering.astronomy import planetary_positions
     from orbpondering.models import NatalChart
 
@@ -168,7 +187,7 @@ def birth_tarot_draw(
     d: date | datetime,
     lat: float,
     lon: float,
-    birth_data,
+    birth_data: BirthData,
     house_system: HouseSystem,
     spread_name: str,
     reversed_cards: bool = False,

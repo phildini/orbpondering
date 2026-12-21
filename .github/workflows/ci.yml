@@ -49,3 +49,62 @@ jobs:
         file: ./coverage.xml
         flags: unittests
         name: codecov-umbrella
+
+  license:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install uv
+      run: |
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+    - name: Audit core dependencies
+      run: |
+        uv sync --all-extras
+        uv run python scripts/license_audit.py --output THIRD_PARTY_NOTICES.md
+
+    - name: Audit web dependencies
+      working-directory: web
+      run: |
+        uv sync --extra dev
+        uv run python ../scripts/license_audit.py --output THIRD_PARTY_NOTICES.web.md
+
+    - name: Upload third-party notices
+      uses: actions/upload-artifact@v4
+      with:
+        name: third-party-notices
+        path: |
+          THIRD_PARTY_NOTICES.md
+          web/THIRD_PARTY_NOTICES.web.md
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install uv
+      run: |
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+    - name: Install web dependencies
+      working-directory: web
+      run: uv sync --extra dev
+
+    - name: Run web tests
+      working-directory: web
+      run: uv run python -m pytest -q

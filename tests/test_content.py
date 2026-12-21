@@ -1,0 +1,49 @@
+"""Tests for the content graph loader and coverage checks."""
+
+from orbpondering.content import check_coverage, load_pack
+
+
+def test_core_pack_loads():
+    pack = load_pack()
+    assert pack.name == "core"
+    assert "the_fool" in pack.cards
+    assert pack.cards["the_fool"].upright
+    assert pack.cards["the_fool"].reversed
+    assert "sun" in pack.planets
+    assert 1 in pack.houses
+    assert "Tarot of the Day" in pack.spread_positions
+    assert pack.templates["opening"]
+    assert len(pack.cards) == 78
+
+
+def test_core_pack_coverage_is_complete():
+    pack = load_pack()
+    assert check_coverage(pack) == []
+
+
+def test_coverage_reports_missing_card():
+    pack = load_pack()
+    pack.manifest["required"]["cards"].append("missing_card")
+    issues = check_coverage(pack)
+    assert any(issue.kind == "card" and issue.key == "missing_card" for issue in issues)
+
+
+def test_coverage_reports_missing_planet_in_sign():
+    pack = load_pack()
+    pack.manifest["required"]["planet_in_sign"].append("sun:pisces")
+    issues = check_coverage(pack)
+    assert any(
+        issue.kind == "planet_in_sign" and issue.key == "sun:pisces"
+        for issue in issues
+    )
+
+
+def test_coverage_reports_missing_spread_position():
+    pack = load_pack()
+    pack.manifest["required"]["spread_positions"].append("Celtic Cross:Missing")
+    issues = check_coverage(pack)
+    assert any(
+        issue.kind == "spread_position"
+        and issue.key == "Celtic Cross:Missing"
+        for issue in issues
+    )

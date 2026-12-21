@@ -130,7 +130,7 @@ uv run mypy src/      # Type check
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the BSD 3-Clause License - see the [LICENSE](LICENSE) file for details.
 
 [version-badge]:   https://img.shields.io/pypi/v/orbpondering.svg?label=version
 [version-link]:    https://pypi.python.org/pypi/orbpondering/

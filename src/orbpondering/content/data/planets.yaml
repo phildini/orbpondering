@@ -1,0 +1,100 @@
+planets:
+  - id: sun
+    name: Sun
+    symbol: "☉"
+    themes: [identity, vitality, purpose]
+    body: >
+      The Sun is the center of the chart: what you are here to become, and the
+      light you cannot help but cast.
+    retrograde: >
+      The Sun does not station retrograde, but its annual return marks a new
+      chapter of identity.
+  - id: moon
+    name: Moon
+    symbol: "☽"
+    themes: [emotion, instinct, belonging]
+    body: >
+      The Moon is the weather inside you: what soothes you, what you need, and
+      how you metabolize the day.
+    retrograde: >
+      The Moon does not station retrograde; its phase is the better rhythm to
+      follow.
+  - id: mercury
+    name: Mercury
+    symbol: "☿"
+    themes: [mind, speech, exchange]
+    body: >
+      Mercury is the messenger: how you think, speak, learn, and move
+      information between people.
+    retrograde: >
+      Mercury retrograde turns the mind inward. Review, revise, and finish what
+      is already in motion.
+  - id: venus
+    name: Venus
+    symbol: "♀"
+    themes: [love, beauty, value]
+    body: >
+      Venus is the gravity of attraction: what you find beautiful, what you
+      value, and how you let yourself be loved.
+    retrograde: >
+      Venus retrograde reconsiders desire. Old loves and old values return for a
+      second look.
+  - id: mars
+    name: Mars
+    symbol: "♂"
+    themes: [drive, courage, conflict]
+    body: >
+      Mars is the engine: how you pursue, protect, assert, and meet friction.
+    retrograde: >
+      Mars retrograde slows the charge. Rage may turn inward; move the energy
+      through the body.
+  - id: jupiter
+    name: Jupiter
+    symbol: "♃"
+    themes: [growth, meaning, abundance]
+    body: >
+      Jupiter expands what it touches: faith, opportunity, and the story you
+      tell about what is possible.
+    retrograde: >
+      Jupiter retrograde grows inward. Revisit the philosophy you inherited and
+      keep what is yours.
+  - id: saturn
+    name: Saturn
+    symbol: "♄"
+    themes: [structure, limits, maturity]
+    body: >
+      Saturn is the boundary that teaches: time, responsibility, and the slow
+      reward of doing the work.
+    retrograde: >
+      Saturn retrograde audits the structures you built. Keep the load-bearing
+      walls; release the rest.
+  - id: uranus
+    name: Uranus
+    symbol: "♅"
+    themes: [change, freedom, disruption]
+    body: >
+      Uranus is the crack in the pattern: sudden insight, rebellion, and the
+      freedom that arrives uninvited.
+    retrograde: >
+      Uranus retrograde turns disruption inward. The change you resist is often
+      the one already happening.
+  - id: neptune
+    name: Neptune
+    symbol: "♆"
+    themes: [dream, compassion, dissolution]
+    body: >
+      Neptune dissolves the edges: imagination, empathy, and the fog that makes
+      boundaries hard to see.
+    retrograde: >
+      Neptune retrograde clears the fog slightly. Notice what you were
+      romanticizing.
+  - id: pluto
+    name: Pluto
+    symbol: "♇"
+    themes: [power, death, rebirth]
+    body: >
+      Pluto is the deep current: what must die so something truer can live, and
+      the power that returns after the descent.
+    retrograde: >
+      Pluto retrograde brings the underworld inward. Examine what controls you
+      from below.
