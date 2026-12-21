@@ -232,3 +232,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 orbpondering.db
+
+# Precomputed sky database
+sky.db
+*.sky.db

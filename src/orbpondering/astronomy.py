@@ -14,6 +14,7 @@ from astropy import units as u
 from astropy.coordinates import get_body, get_sun, solar_system_ephemeris
 from astropy.time import Time
 
+from orbpondering.sky import lookup_positions
 from orbpondering.utils import _normalize
 
 solar_system_ephemeris.set("jpl")
@@ -52,8 +53,10 @@ def _planet_longitude(name: str, d: date | datetime, tz: str | None = None) -> f
     return _normalize(float(ecliptic.lon.deg))
 
 
-def planetary_positions(d: date | datetime, tz: str | None = None) -> dict[str, float]:
-    """Return geocentric ecliptic longitudes from the JPL ephemeris."""
+def _compute_planetary_positions(
+    d: date | datetime, tz: str | None = None
+) -> dict[str, float]:
+    """Compute geocentric ecliptic longitudes from the JPL ephemeris."""
     return {
         "sun": sun_longitude(d, tz),
         "moon": moon_longitude(d, tz),
@@ -66,6 +69,17 @@ def planetary_positions(d: date | datetime, tz: str | None = None) -> dict[str, 
         "neptune": _planet_longitude("neptune", d, tz),
         "pluto": _planet_longitude("pluto", d, tz),
     }
+
+
+def planetary_positions(
+    d: date | datetime, tz: str | None = None
+) -> dict[str, float]:
+    """Return longitudes from the sky cache or the JPL ephemeris."""
+    if isinstance(d, date) and not isinstance(d, datetime):
+        cached = lookup_positions(d)
+        if cached is not None:
+            return cached
+    return _compute_planetary_positions(d, tz)
 
 
 def sidereal_time(d: date | datetime, lon: float, tz: str | None = None) -> float:
