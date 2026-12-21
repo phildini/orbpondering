@@ -1,0 +1,62 @@
+houses:
+- number: 1
+  name: Self
+  natural_sign: aries
+  themes: []
+  body: Self, identity, physical body, first impressions
+- number: 2
+  name: Resources
+  natural_sign: taurus
+  themes: []
+  body: Resources, possessions, self-worth, values
+- number: 3
+  name: Communication
+  natural_sign: gemini
+  themes: []
+  body: Communication, siblings, short trips, learning
+- number: 4
+  name: Home
+  natural_sign: cancer
+  themes: []
+  body: Home, family, roots, private life
+- number: 5
+  name: Creativity
+  natural_sign: leo
+  themes: []
+  body: Creativity, romance, children, self-expression
+- number: 6
+  name: Health
+  natural_sign: virgo
+  themes: []
+  body: Daily routines, health, service, work
+- number: 7
+  name: Partnership
+  natural_sign: libra
+  themes: []
+  body: Partnerships, contracts, open enemies, marriage
+- number: 8
+  name: Transformation
+  natural_sign: scorpio
+  themes: []
+  body: Transformation, shared resources, death/rebirth, taboos
+- number: 9
+  name: Philosophy
+  natural_sign: sagittarius
+  themes: []
+  body: Higher learning, philosophy, travel, spirituality
+- number: 10
+  name: Career
+  natural_sign: capricorn
+  themes: []
+  body: Career, public image, authority, life direction
+- number: 11
+  name: Community
+  natural_sign: aquarius
+  themes: []
+  body: Friendships, groups, hopes, future vision
+- number: 12
+  name: Subconscious
+  natural_sign: pisces
+  themes: []
+  body: Subconscious, retreat, secrets, endings
+source: orbpondering_original

@@ -29,12 +29,19 @@ def test_porphyry_12_cusps() -> None:
     assert all(0 <= c < 360 for c in cusps)
 
 
-@pytest.mark.parametrize("hs", list(HouseSystem))
+@pytest.mark.parametrize(
+    "hs", [hs for hs in HouseSystem if hs is not HouseSystem.PLACIDUS]
+)
 def test_all_house_systems_return_12_cusps(hs: HouseSystem) -> None:
     d = date(2025, 1, 15)
     cusps = house_cusps(d, 40.7, -74.0, hs)
     assert len(cusps) == 12
     assert all(0 <= c < 360 for c in cusps)
+
+
+def test_placidus_is_not_implemented() -> None:
+    with pytest.raises(NotImplementedError):
+        house_cusps(date(2025, 1, 15), 40.7, -74.0, HouseSystem.PLACIDUS)
 
 
 def test_whole_sign_cusp_order() -> None:

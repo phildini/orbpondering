@@ -1,4 +1,4 @@
-.PHONY: web-dev web-build web-install
+.PHONY: web-dev web-build web-install license-audit
 
 web-install:
 	cd web && uv sync && npm install && uv run build-css
@@ -11,3 +11,7 @@ web-css:
 
 web-build-css:
 	cd web && uv run build-css
+
+license-audit:
+	uv run python scripts/license_audit.py --output THIRD_PARTY_NOTICES.md
+	cd web && uv run python ../scripts/license_audit.py --output THIRD_PARTY_NOTICES.web.md

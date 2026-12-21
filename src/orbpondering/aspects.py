@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from orbpondering.constants import AspectType
-from orbpondering.models import Aspect
+from orbpondering.models import Aspect, Chart, NatalChart
 
 
 def _angular_separation(lon1: float, lon2: float) -> float:
@@ -12,17 +14,24 @@ def _angular_separation(lon1: float, lon2: float) -> float:
     return min(diff, 360 - diff)
 
 
-def find_aspects(natal, transit) -> tuple[Aspect, ...]:
+def _longitude_map(positions: Mapping[str, object]) -> dict[str, float]:
+    """Normalize a position mapping to plain longitudes."""
+    result: dict[str, float] = {}
+    for body, value in positions.items():
+        if isinstance(value, (int, float)):
+            result[body] = float(value)
+        else:
+            result[body] = float(getattr(value, "longitude"))
+    return result
+
+
+def find_aspects(natal: NatalChart, transit: Chart) -> tuple[Aspect, ...]:
     """Detect classical aspects between all natal and transit planets."""
     aspects = []
-    for natal_body, natal_lon in natal.planetary_positions.items():
-        # Handle both raw floats and PlanetaryPosition objects
-        if hasattr(natal_lon, "longitude"):
-            natal_lon = natal_lon.longitude
-        for transit_body, transit_lon in transit.planetary_positions.items():
-            # Handle both raw floats and PlanetaryPosition objects
-            if hasattr(transit_lon, "longitude"):
-                transit_lon = transit_lon.longitude
+    natal_positions = _longitude_map(natal.planetary_positions)
+    transit_positions = _longitude_map(transit.planetary_positions)
+    for natal_body, natal_lon in natal_positions.items():
+        for transit_body, transit_lon in transit_positions.items():
             sep = _angular_separation(natal_lon, transit_lon)
             aspect_type, orb = _classify_aspect(sep)
             if aspect_type:

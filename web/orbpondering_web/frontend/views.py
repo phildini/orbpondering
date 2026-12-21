@@ -1,9 +1,12 @@
 """Frontend views."""
 
 from datetime import date, datetime
+from functools import lru_cache
 
 from django.shortcuts import render
+from orbpondering.compose import compose_reading
 from orbpondering.constants import HouseSystem
+from orbpondering.content import load_pack
 from orbpondering.draw import birth_tarot_draw, tarot_draw_for_date
 from orbpondering.models import BirthData
 
@@ -19,6 +22,12 @@ PLANET_MEANINGS = {
     "neptune": "Dreams, illusion, spirituality, intuition, confusion",
     "pluto": "Transformation, power, rebirth, depth, the unconscious",
 }
+
+
+@lru_cache(maxsize=1)
+def _content_pack():
+    """Load the bundled content pack once per process."""
+    return load_pack()
 
 
 def _position_context(pos):
@@ -46,6 +55,13 @@ def _position_context(pos):
 def index(request):
     """Landing page."""
     return render(request, "frontend/index.html", {"today": date.today().isoformat()})
+
+
+def sources_view(request):
+    """Show the data and content sources used by the readings."""
+    pack = _content_pack()
+    sources = sorted(pack.sources.values(), key=lambda item: item.name)
+    return render(request, "frontend/sources.html", {"sources": sources})
 
 
 def reading_view(request):
@@ -78,6 +94,8 @@ def reading_view(request):
     try:
         house_system = HouseSystem(house_str)
     except ValueError:
+        house_system = HouseSystem.WHOLE_SIGN
+    if house_system is HouseSystem.PLACIDUS:
         house_system = HouseSystem.WHOLE_SIGN
 
     spread = request.POST.get("spread", "daily")
@@ -132,6 +150,13 @@ def reading_view(request):
 
     context = _build_reading_context(reading)
     context["today"] = today
+
+    composed = compose_reading(reading, _content_pack())
+    context["composed"] = composed
+    context["reading"]["composed"] = [
+        {"title": section.title, "body": section.body}
+        for section in composed.sections
+    ]
 
     # Save to user history if authenticated
     if request.user.is_authenticated:

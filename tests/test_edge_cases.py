@@ -68,7 +68,10 @@ class TestBoundaryConditions:
         )
         assert reading.chart is not None
 
-    @pytest.mark.parametrize("house_system", list(HouseSystem))
+    @pytest.mark.parametrize(
+        "house_system",
+        [hs for hs in HouseSystem if hs is not HouseSystem.PLACIDUS],
+    )
     def test_all_house_systems_at_equinox(self, house_system: HouseSystem) -> None:
         reading = tarot_draw_for_date(
             d=date(2025, 3, 20),

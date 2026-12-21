@@ -32,7 +32,10 @@ from orbpondering.models import BirthData
 )
 @click.option(
     "--house",
-    type=click.Choice([hs.value for hs in HouseSystem], case_sensitive=False),
+    type=click.Choice(
+        [hs.value for hs in HouseSystem if hs is not HouseSystem.PLACIDUS],
+        case_sensitive=False,
+    ),
     default=HouseSystem.WHOLE_SIGN.value,
     help="House system to use for astrological calculations (default: whole_sign)",
 )

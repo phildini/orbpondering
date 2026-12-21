@@ -133,9 +133,9 @@ class TestPricingView:
         resp = client.get("/accounts/pricing/")
         html = resp.content.decode()
         assert "Subscribe" in html
-        assert "Cancel Subscription" not in html
+        assert "Manage Billing" not in html
 
-    def test_pricing_shows_cancel_when_subscribed(self, client, db):
+    def test_pricing_shows_manage_billing_when_subscribed(self, client, db):
         from django.contrib.auth import get_user_model
 
         User = get_user_model()
@@ -145,7 +145,7 @@ class TestPricingView:
         client.force_login(user)
         resp = client.get("/accounts/pricing/")
         html = resp.content.decode()
-        assert "Cancel Subscription" in html
+        assert "Manage Billing" in html
 
 
 class TestDashboardView:

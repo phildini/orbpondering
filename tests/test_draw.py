@@ -12,7 +12,7 @@ from orbpondering.draw import (
     tarot_draw_from_seed,
 )
 from orbpondering.models import CardPosition, TarotReading
-from orbpondering.spreads import SPREADS, Spread
+from orbpondering.spreads import SPREADS
 
 
 class TestTarotDrawForDate:
@@ -43,9 +43,16 @@ class TestTarotDrawForDate:
     def test_house_system_applied(self, sample_date) -> None:
         reading = tarot_draw_for_date(
             d=sample_date,
-            house_system=HouseSystem.PLACIDUS,
+            house_system=HouseSystem.PORPHYRY,
         )
-        assert reading.house_system == HouseSystem.PLACIDUS
+        assert reading.house_system == HouseSystem.PORPHYRY
+
+    def test_placidus_is_not_implemented(self, sample_date) -> None:
+        with pytest.raises(NotImplementedError):
+            tarot_draw_for_date(
+                d=sample_date,
+                house_system=HouseSystem.PLACIDUS,
+            )
 
     def test_position_count_matches_spread(self, sample_date) -> None:
         spread = SPREADS["celtic_cross"]
@@ -55,7 +62,7 @@ class TestTarotDrawForDate:
         )
         assert len(reading.positions) == len(spread.positions)
 
-    def test_positions_are_CardPosition_instances(self, sample_date) -> None:
+    def test_positions_are_card_position_instances(self, sample_date) -> None:
         reading = tarot_draw_for_date(d=sample_date)
         for pos in reading.positions:
             assert isinstance(pos, CardPosition)
@@ -68,7 +75,10 @@ class TestTarotDrawForDate:
 
 
 class TestDailyTarotDraw:
-    @pytest.mark.parametrize("house_system", list(HouseSystem))
+    @pytest.mark.parametrize(
+        "house_system",
+        [hs for hs in HouseSystem if hs is not HouseSystem.PLACIDUS],
+    )
     def test_all_house_systems(
         self, sample_date, sample_location, house_system: HouseSystem
     ) -> None:
@@ -171,7 +181,6 @@ class TestDeterministicBehavior:
         assert r1.positions[0].card == r2.positions[0].card
 
     def test_shuffle_is_deterministic(self) -> None:
-        spread = Spread(name="test", positions=("A", "B", "C"))
         rng1 = random.Random(999)
         cards1 = list(DECK)
         rng1.shuffle(cards1)

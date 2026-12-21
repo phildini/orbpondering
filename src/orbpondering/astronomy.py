@@ -1,17 +1,20 @@
-"""Planetary and astronomical calculations using astropy."""
+"""Planetary and astronomical calculations.
+
+Planetary positions are computed from the JPL DE440/DE441 ephemeris through
+Astropy (``solar_system_ephemeris.set("jpl")``). Ascendant and midheaven
+formulas follow Jean Meeus, *Astronomical Algorithms* (2nd ed., 1998).
+"""
 
 from __future__ import annotations
 
-from datetime import date, datetime, time
-from zoneinfo import ZoneInfo
+from datetime import date, datetime
 
-from astropy import units as u
-from astropy.coordinates import EarthLocation, get_body, get_sun, solar_system_ephemeris
-from astropy.time import Time
 import numpy as np
+from astropy import units as u
+from astropy.coordinates import get_body, get_sun, solar_system_ephemeris
+from astropy.time import Time
 
-from orbpondering.utils import _normalize, zodiac_sign_for_degree
-
+from orbpondering.utils import _normalize
 
 solar_system_ephemeris.set("jpl")
 
@@ -50,6 +53,7 @@ def _planet_longitude(name: str, d: date | datetime, tz: str | None = None) -> f
 
 
 def planetary_positions(d: date | datetime, tz: str | None = None) -> dict[str, float]:
+    """Return geocentric ecliptic longitudes from the JPL ephemeris."""
     return {
         "sun": sun_longitude(d, tz),
         "moon": moon_longitude(d, tz),
@@ -73,10 +77,15 @@ def sidereal_time(d: date | datetime, lon: float, tz: str | None = None) -> floa
 def ascendant(
     d: date | datetime, lat: float, lon: float, tz: str | None = None
 ) -> float:
+    """Calculate the ascendant with the standard ecliptic formula.
+
+    Formula: Meeus, Astronomical Algorithms (2nd ed., 1998).
+    """
     t = _to_time(d, tz)
     lst_deg = t.sidereal_time("mean", longitude=lon * u.deg).deg
     lst_rad = np.deg2rad(lst_deg)
     lat_rad = np.deg2rad(lat)
+    # Mean obliquity of the ecliptic, standard approximation.
     epsilon = np.deg2rad(23.438)
 
     sin_lst = np.sin(lst_rad)
@@ -93,9 +102,14 @@ def ascendant(
 def midheaven(
     d: date | datetime, lat: float, lon: float, tz: str | None = None
 ) -> float:
+    """Calculate the midheaven with the standard ecliptic formula.
+
+    Formula: Meeus, Astronomical Algorithms (2nd ed., 1998).
+    """
     t = _to_time(d, tz)
     lst_deg = t.sidereal_time("mean", longitude=lon * u.deg).deg
     lst_rad = np.deg2rad(lst_deg)
+    # Mean obliquity of the ecliptic, standard approximation.
     epsilon = 23.438
 
     y = np.cos(lst_rad)

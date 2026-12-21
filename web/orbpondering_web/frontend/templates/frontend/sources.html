@@ -1,0 +1,38 @@
+{% extends "frontend/base.html" %}
+
+{% block title %}Sources & Methodology{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+  <header>
+    <h1 class="text-3xl font-bold text-primary">Sources &amp; Methodology</h1>
+    <p class="text-base-content/70 mt-2">
+      Orbpondering combines computed astronomy with human-authored tarot and
+      astrology content. These are the data sources and licenses behind it.
+    </p>
+  </header>
+
+  <div class="space-y-4">
+    {% for source in sources %}
+    <section class="card bg-base-200">
+      <div class="card-body">
+        <h2 class="card-title text-accent text-base">{{ source.name }}</h2>
+        <p class="text-sm text-base-content/80">{{ source.used_for }}</p>
+        <p class="text-xs text-base-content/60">License: {{ source.license }}</p>
+        {% if source.url %}
+        <a href="{{ source.url }}" target="_blank" rel="noopener" class="link link-accent text-xs break-words">{{ source.url }}</a>
+        {% endif %}
+      </div>
+    </section>
+    {% empty %}
+    <p class="text-base-content/60">No sources are configured.</p>
+    {% endfor %}
+  </div>
+
+  <p class="text-xs text-base-content/50">
+    Card interpretations are original prose written for this project.
+    Correspondences follow the Golden Dawn tradition; no copyrighted modern
+    text is reproduced.
+  </p>
+</div>
+{% endblock %}
