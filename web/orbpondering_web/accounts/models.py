@@ -22,6 +22,7 @@ class UserProfile(models.Model):
     )
     stripe_customer_id = models.CharField(max_length=100, blank=True)
     stripe_subscription_id = models.CharField(max_length=100, blank=True)
+    daily_orb = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -90,3 +91,28 @@ class ReadingHistory(models.Model):
         verbose_name_plural = "Reading History"
         unique_together = [("user", "date")]
         ordering = ["-date"]
+
+
+class JournalEntry(models.Model):
+    """A user's reflection on one of their readings."""
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="journal_entries"
+    )
+    reading = models.ForeignKey(
+        ReadingHistory,
+        on_delete=models.CASCADE,
+        related_name="journal_entries",
+    )
+    note = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user.email} — {self.reading.date}"
+
+    class Meta:
+        verbose_name = "Journal Entry"
+        verbose_name_plural = "Journal Entries"
+        unique_together = [("user", "reading")]
+        ordering = ["-reading__date"]

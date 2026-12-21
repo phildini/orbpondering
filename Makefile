@@ -1,4 +1,4 @@
-.PHONY: web-dev web-build web-install license-audit sky-precompute
+.PHONY: web-dev web-build web-install license-audit sky-precompute daily-orb
 
 web-install:
 	cd web && uv sync && npm install && uv run build-css
@@ -18,3 +18,6 @@ license-audit:
 
 sky-precompute:
 	uv run python scripts/precompute_sky.py
+
+daily-orb:
+	cd web && uv run python manage.py send_daily_orb

@@ -6,6 +6,12 @@ from . import stripe_integration, views
 
 urlpatterns = [
     path("dashboard/", views.dashboard, name="accounts-dashboard"),
+    path("journal/", views.journal_view, name="accounts-journal"),
+    path(
+        "journal/<int:reading_id>/",
+        views.journal_entry_view,
+        name="accounts-journal-entry",
+    ),
     path("settings/", views.settings_view, name="accounts-settings"),
     path("profiles/", views.profiles_view, name="accounts-profiles"),
     path("pricing/", views.pricing_view, name="accounts-pricing"),

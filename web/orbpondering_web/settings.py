@@ -94,6 +94,10 @@ STRIPE_ORB_PRICE_ID = os.environ.get("STRIPE_ORB_PRICE_ID", "")
 STAGEDOOR_LOGIN_REDIRECT = "/"
 STAGEDOOR_LOGOUT_REDIRECT = "/"
 
+DEFAULT_FROM_EMAIL = os.environ.get(
+    "DEFAULT_FROM_EMAIL", "noreply@orbpondering.fly.dev"
+)
+
 if DEBUG:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 else:
@@ -101,9 +105,6 @@ else:
     ANYMAIL = {
         "POSTMARK_SERVER_TOKEN": os.environ.get("POSTMARK_SERVER_TOKEN", ""),
     }
-    DEFAULT_FROM_EMAIL = os.environ.get(
-        "DEFAULT_FROM_EMAIL", "noreply@orbpondering.fly.dev"
-    )
 
 STATIC_URL = "static/"
 STATICFILES_DIRS = [

@@ -1,0 +1,10 @@
+Your Daily Orb for {{ date|date:"F j, Y" }}
+
+{% for section in composed.sections %}
+{{ section.title }}
+{{ section.body }}
+
+{% endfor %}
+Read your dashboard: {{ reading_url }}
+Journal: {{ journal_url }}
+Manage your Daily Orb: {{ settings_url }}

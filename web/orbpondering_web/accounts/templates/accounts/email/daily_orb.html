@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Daily Orb</title>
+</head>
+<body style="margin:0;padding:24px;background:#120b1f;color:#f2e9ff;font-family:Georgia,serif;">
+  <div style="max-width:560px;margin:0 auto;">
+    <h1 style="color:#ff7ad9;font-size:22px;margin:0 0 4px;">Your Daily Orb</h1>
+    <p style="color:#b9a8d6;margin:0 0 16px;">{{ date|date:"F j, Y" }}</p>
+    {% for section in composed.sections %}
+    <div style="border-left:2px solid #7af0ff33;padding-left:12px;margin:16px 0;">
+      <h2 style="color:#7af0ff;font-size:15px;margin:0 0 4px;">{{ section.title }}</h2>
+      <p style="margin:0;line-height:1.5;">{{ section.body }}</p>
+    </div>
+    {% endfor %}
+    <p style="margin-top:24px;">
+      <a href="{{ reading_url }}" style="color:#7af0ff;">Open your dashboard</a> ·
+      <a href="{{ journal_url }}" style="color:#7af0ff;">Journal</a> ·
+      <a href="{{ settings_url }}" style="color:#b9a8d6;font-size:12px;">Manage Daily Orb</a>
+    </p>
+  </div>
+</body>
+</html>
