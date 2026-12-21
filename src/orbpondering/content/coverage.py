@@ -94,6 +94,17 @@ def _check_planet_in_house(
         )
 
 
+def _check_source(
+    pack: ContentPack, key: str, issues: list[CoverageIssue]
+) -> None:
+    source = pack.sources.get(key)
+    if source is None:
+        issues.append(CoverageIssue("source", key, "missing source"))
+        return
+    if not source.license:
+        issues.append(CoverageIssue("source", key, "source has no license"))
+
+
 def check_coverage(pack: ContentPack) -> list[CoverageIssue]:
     """Return every missing or incomplete entry declared by the manifest."""
     issues: list[CoverageIssue] = []
@@ -151,5 +162,8 @@ def check_coverage(pack: ContentPack) -> list[CoverageIssue]:
             issues.append(
                 CoverageIssue("template", key, "missing or empty template")
             )
+
+    for key in _required(pack, "sources"):
+        _check_source(pack, key, issues)
 
     return issues

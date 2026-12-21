@@ -10,6 +10,7 @@ from orbpondering.content.schema import (
     MoonPhaseContent,
     PlanetContent,
     SignContent,
+    Source,
 )
 
 __all__ = [
@@ -22,6 +23,7 @@ __all__ = [
     "MoonPhaseContent",
     "PlanetContent",
     "SignContent",
+    "Source",
     "check_coverage",
     "load_pack",
 ]

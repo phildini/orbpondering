@@ -1,0 +1,61 @@
+sources:
+  - id: jpl_de440
+    name: NASA/JPL DE440/DE441 planetary ephemeris
+    url: https://ssd.jpl.nasa.gov/planets/eph_export.html
+    license: Public domain
+    used_for: Geocentric planetary positions and aspects.
+  - id: astropy
+    name: Astropy
+    url: https://www.astropy.org/
+    license: BSD-3-Clause
+    used_for: Ephemeris calculations.
+  - id: jplephem
+    name: jplephem
+    url: https://github.com/brandon-rhodes/python-jplephem
+    license: MIT
+    used_for: Reading JPL ephemeris files.
+  - id: iana_tzdata
+    name: IANA Time Zone Database
+    url: https://www.iana.org/time-zones
+    license: Public domain
+    used_for: Time-zone conversion.
+  - id: golden_dawn_book_t
+    name: Golden Dawn Book T (1888)
+    url: https://sacred-texts.com/tarot/
+    license: Public domain in the US
+    used_for: Tarot card to planet and zodiac correspondences.
+  - id: crowley_777
+    name: Aleister Crowley, 777 (1909)
+    url: https://sacred-texts.com/oto/
+    license: Public domain in the US
+    used_for: Cross-checking correspondences.
+  - id: waite_pictorial_key
+    name: A. E. Waite, The Pictorial Key to the Tarot (1911)
+    url: https://www.gutenberg.org/ebooks/search/?query=pictorial+key+tarot
+    license: Public domain in the US
+    used_for: Rider-Waite-Smith card tradition; all interpretations are original prose.
+  - id: unicode_symbols
+    name: Unicode astrological symbols
+    url: https://unicode.org/charts/
+    license: Unicode License
+    used_for: Planet and zodiac glyphs.
+  - id: osm_nominatim
+    name: OpenStreetMap and Nominatim
+    url: https://nominatim.org/
+    license: ODbL 1.0; attribution required
+    used_for: Optional place lookup; coordinates can be entered manually.
+  - id: rws_art
+    name: Rider-Waite-Smith card scans (1909)
+    url: https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck
+    license: Public domain in the US; verify jurisdiction
+    used_for: Card art, when bundled.
+  - id: audiowide
+    name: Audiowide
+    url: https://fonts.google.com/specimen/Audiowide
+    license: SIL Open Font License 1.1
+    used_for: Display font.
+  - id: share_tech_mono
+    name: Share Tech Mono
+    url: https://fonts.google.com/specimen/Share+Tech+Mono
+    license: SIL Open Font License 1.1
+    used_for: Monospace font.

@@ -90,6 +90,17 @@ class MoonPhaseContent:
 
 
 @dataclass(frozen=True)
+class Source:
+    """A cited source for content or calculations."""
+
+    id: str
+    name: str
+    url: str
+    license: str
+    used_for: str
+
+
+@dataclass(frozen=True)
 class ContentPack:
     """A loaded content graph."""
 
@@ -106,4 +117,5 @@ class ContentPack:
     transit_themes: dict[str, dict[str, str]]
     spread_positions: dict[str, dict[str, str]]
     templates: dict[str, tuple[str, ...]]
+    sources: dict[str, Source]
     manifest: dict[str, Any] = field(default_factory=dict)

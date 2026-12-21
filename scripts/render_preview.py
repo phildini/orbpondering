@@ -49,6 +49,12 @@ from orbpondering.spreads import SPREADS
 )
 @click.option("--location", default=None, help="Human-readable location label.")
 @click.option("--json-output", is_flag=True, help="Print JSON instead of text.")
+@click.option(
+    "--sources",
+    "show_sources",
+    is_flag=True,
+    help="Print the content pack sources and licenses.",
+)
 @click.option("--check", "check_only", is_flag=True, help="Only run coverage checks.")
 def main(
     date_str: str | None,
@@ -59,9 +65,17 @@ def main(
     pack_path: Path | None,
     location: str | None,
     json_output: bool,
+    show_sources: bool,
     check_only: bool,
 ) -> None:
     pack = load_pack(pack_path)
+    if show_sources:
+        for source in sorted(pack.sources.values(), key=lambda item: item.id):
+            click.echo(f"{source.name} — {source.license}")
+            click.echo(f"  {source.url}")
+            click.echo(f"  {source.used_for}")
+        return
+
     issues = check_coverage(pack)
     if check_only:
         if issues:

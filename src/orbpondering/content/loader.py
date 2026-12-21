@@ -15,6 +15,7 @@ from orbpondering.content.schema import (
     MoonPhaseContent,
     PlanetContent,
     SignContent,
+    Source,
 )
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -148,6 +149,21 @@ def _load_moon_phases(data_dir: Path) -> dict[str, MoonPhaseContent]:
     return phases
 
 
+def _load_sources(data_dir: Path) -> dict[str, Source]:
+    raw = _read_yaml(data_dir / "sources.yaml")
+    sources: dict[str, Source] = {}
+    for item in raw.get("sources", []):
+        source_id = str(item["id"])
+        sources[source_id] = Source(
+            id=source_id,
+            name=str(item.get("name", source_id)),
+            url=str(item.get("url", "")),
+            license=str(item.get("license", "")),
+            used_for=str(item.get("used_for", "")),
+        )
+    return sources
+
+
 def _load_nested(data_dir: Path, filename: str) -> dict[str, dict[str, str]]:
     raw = _read_yaml(data_dir / filename)
     entries = raw.get("entries", {})
@@ -210,5 +226,6 @@ def load_pack(path: Path | str | None = None) -> ContentPack:
         transit_themes=_load_nested(data_dir, "transit_themes.yaml"),
         spread_positions=_load_spread_positions(data_dir),
         templates=_load_templates(data_dir),
+        sources=_load_sources(data_dir),
         manifest=manifest,
     )

@@ -50,6 +50,10 @@
     {% block content %}{% endblock %}
   </main>
 
+  <footer class="container mx-auto px-4 pb-8 text-xs text-base-content/50">
+    <a href="{% url 'sources' %}" class="link link-hover">Sources &amp; methodology</a>
+  </footer>
+
 {% block extra_js %}{% endblock %}
 </body>
 </html>

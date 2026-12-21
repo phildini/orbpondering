@@ -57,6 +57,13 @@ def index(request):
     return render(request, "frontend/index.html", {"today": date.today().isoformat()})
 
 
+def sources_view(request):
+    """Show the data and content sources used by the readings."""
+    pack = _content_pack()
+    sources = sorted(pack.sources.values(), key=lambda item: item.name)
+    return render(request, "frontend/sources.html", {"sources": sources})
+
+
 def reading_view(request):
     """Display reading form or process submission."""
     today = date.today().isoformat()

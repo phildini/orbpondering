@@ -180,3 +180,16 @@ required:
   - aspect
   - journal
   - affirmation
+  sources:
+  - jpl_de440
+  - astropy
+  - jplephem
+  - iana_tzdata
+  - golden_dawn_book_t
+  - crowley_777
+  - waite_pictorial_key
+  - unicode_symbols
+  - osm_nominatim
+  - rws_art
+  - audiowide
+  - share_tech_mono

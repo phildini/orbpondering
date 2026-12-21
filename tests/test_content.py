@@ -14,6 +14,9 @@ def test_core_pack_loads():
     assert "Tarot of the Day" in pack.spread_positions
     assert pack.templates["opening"]
     assert len(pack.cards) == 78
+    assert "jpl_de440" in pack.sources
+    assert pack.sources["jpl_de440"].license
+    assert pack.sources["golden_dawn_book_t"].used_for
 
 
 def test_core_pack_coverage_is_complete():
@@ -45,5 +48,15 @@ def test_coverage_reports_missing_spread_position():
     assert any(
         issue.kind == "spread_position"
         and issue.key == "Celtic Cross:Missing"
+        for issue in issues
+    )
+
+
+def test_coverage_reports_missing_source():
+    pack = load_pack()
+    pack.manifest["required"]["sources"].append("missing_source")
+    issues = check_coverage(pack)
+    assert any(
+        issue.kind == "source" and issue.key == "missing_source"
         for issue in issues
     )
