@@ -10,14 +10,12 @@ cards:
   - spontaneity
   element: air
   planet: uranus
-  upright: The Fool steps off the cliff with a light heart. Begin before you feel ready; the
-    path will teach you what you need.
-  reversed: The Fool reversed warns against a leap made without looking. Check the ground,
-    then choose your moment.
-  shadow: Recklessness disguised as spontaneity.
-  prompt: What would you try if you trusted the fall?
-  yes_no: 'yes'
-  timing: new
+  upright: Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment.
+  reversed: Negligence, absence, distribution, carelessness, apathy, nullity, vanity.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_magician
   name: The Magician
   arcana: major
@@ -29,14 +27,13 @@ cards:
   - concentration
   element: air
   planet: mercury
-  upright: The Magician gathers the tools already on the table. Skill, focus, and intention
-    turn possibility into form.
-  reversed: The Magician reversed points to scattered energy or a gift left unused. Return
-    to one clear intention.
-  shadow: Manipulation, or mistaking performance for practice.
-  prompt: Which tool are you ignoring?
-  yes_no: 'yes'
-  timing: now
+  upright: Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of
+    enemies; self-confidence, will; the Querent, if male.
+  reversed: Physician, Magus, mental disease, disgrace, disquiet.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_high_priestess
   name: The High Priestess
   arcana: major
@@ -48,14 +45,13 @@ cards:
   - mystery
   element: water
   planet: moon
-  upright: The High Priestess keeps her counsel. The answer is not in the noise; it is in
-    the quiet you have been avoiding.
-  reversed: The High Priestess reversed suggests you are talking over your own intuition.
-    Stop explaining and listen.
-  shadow: Secrets kept even from yourself.
-  prompt: What do you already know but refuse to say?
-  yes_no: maybe
-  timing: lunar
+  upright: Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent,
+    if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.
+  reversed: Passion, moral or physical ardor, conceit, surface knowledge.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_empress
   name: The Empress
   arcana: major
@@ -67,14 +63,14 @@ cards:
   - abundance
   element: earth
   planet: venus
-  upright: The Empress tends what is growing. Pleasure, care, and patience are not distractions
-    from the work; they are the work.
-  reversed: The Empress reversed points to depletion or smothering. Give without abandoning
-    yourself.
-  shadow: Care that becomes control.
-  prompt: What needs tending, and what needs to be left alone?
-  yes_no: 'yes'
-  timing: slow
+  upright: Fruitfulness, action, initiative, length of days; the unknown, clandestine; also
+    difficulty, doubt, ignorance.
+  reversed: Light, truth, the unravelling of involved matters, public rejoicings; according
+    to another reading, vacillation.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_emperor
   name: The Emperor
   arcana: major
@@ -86,14 +82,13 @@ cards:
   - control
   element: fire
   planet: aries
-  upright: The Emperor builds the container. Structure is a form of care when it protects
-    what matters.
-  reversed: The Emperor reversed warns of rigidity or borrowed authority. Lead without turning
-    the rule into a cage.
-  shadow: Control dressed as responsibility.
-  prompt: Where do you need a boundary, and where have you built a wall?
-  yes_no: 'yes'
-  timing: steady
+  upright: Stability, power, protection, realization; a great person; aid, reason, conviction;
+    also authority and will.
+  reversed: Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_hierophant
   name: The Hierophant
   arcana: major
@@ -105,14 +100,13 @@ cards:
   - morality
   element: earth
   planet: taurus
-  upright: The Hierophant asks what tradition has taught you. Keep the wisdom; question the
-    costume.
-  reversed: The Hierophant reversed invites you to leave a doctrine that no longer fits. Find
-    the teacher inside the rule.
-  shadow: Obedience mistaken for faith.
-  prompt: Which inherited belief are you ready to examine?
-  yes_no: maybe
-  timing: traditional
+  upright: Marriage, alliance, captivity, servitude; by another account, mercy and goodness;
+    inspiration; the man to whom the Querent has recourse.
+  reversed: Society, good understanding, concord, over-kindness, weakness.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_lovers
   name: The Lovers
   arcana: major
@@ -124,14 +118,13 @@ cards:
   - relationships
   element: air
   planet: gemini
-  upright: The Lovers ask for a whole-hearted choice. Love is not only a feeling; it is a
-    decision you keep making.
-  reversed: The Lovers reversed points to misalignment or a choice made to keep the peace.
-    Tell the truth about what you want.
-  shadow: Choosing everyone else's version of your life.
-  prompt: What would you choose if you stopped trying to be easy to love?
-  yes_no: 'yes'
-  timing: soon
+  upright: Attraction, love, beauty, trials overcome.
+  reversed: Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties
+    of all kinds.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_chariot
   name: The Chariot
   arcana: major
@@ -143,14 +136,12 @@ cards:
   - success
   element: water
   planet: cancer
-  upright: The Chariot moves when will and direction agree. Hold the reins; momentum is yours
-    to steer.
-  reversed: The Chariot reversed suggests scattered force or a destination you never chose.
-    Stop driving and check the map.
-  shadow: Speed used to avoid direction.
-  prompt: What are you moving toward, and who decided?
-  yes_no: 'yes'
-  timing: fast
+  upright: Succor, providence; also war, triumph, presumption, vengeance, trouble.
+  reversed: Riot, quarrel, dispute, litigation, defeat.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: strength
   name: Strength
   arcana: major
@@ -162,14 +153,12 @@ cards:
   - persuasion
   element: fire
   planet: leo
-  upright: Strength is the hand on the lion's mane. Gentleness is not weakness; it is power
-    with nowhere to prove itself.
-  reversed: Strength reversed asks you to stop forcing the feeling. Meet the fear with patience
-    instead of a whip.
-  shadow: Suppression disguised as calm.
-  prompt: What would soften if you stopped fighting it?
-  yes_no: 'yes'
-  timing: steady
+  upright: Power, energy, action, courage, magnanimity; also complete success and honors.
+  reversed: Despotism, abuse of power, weakness, discord, sometimes even disgrace.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_hermit
   name: The Hermit
   arcana: major
@@ -181,14 +170,13 @@ cards:
   - solitude
   element: earth
   planet: virgo
-  upright: The Hermit carries his own light. Solitude is not abandonment; it is the room where
-    the answer can be heard.
-  reversed: The Hermit reversed warns of isolation or endless searching. Come back when the
-    lamp is lit, not when the cave is comfortable.
-  shadow: Withdrawal used as a hiding place.
-  prompt: What are you avoiding by staying busy?
-  yes_no: maybe
-  timing: slow
+  upright: Prudence, circumspection; also and especially treason, dissimulation, roguery,
+    corruption.
+  reversed: Concealment, disguise, policy, fear, unreasoned caution.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: wheel_of_fortune
   name: Wheel of Fortune
   arcana: major
@@ -200,14 +188,12 @@ cards:
   - fate
   element: fire
   planet: jupiter
-  upright: The Wheel turns. What rises will fall, and what falls will rise; meet the change
-    without pretending you control it.
-  reversed: The Wheel reversed points to a cycle you keep repeating. The turn is an invitation
-    to change your grip.
-  shadow: Waiting for fate to do the work.
-  prompt: What cycle are you ready to interrupt?
-  yes_no: maybe
-  timing: turning
+  upright: Destiny, fortune, success, elevation, luck, felicity.
+  reversed: Increase, abundance, superfluity.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: justice
   name: Justice
   arcana: major
@@ -219,14 +205,12 @@ cards:
   - truth
   element: air
   planet: libra
-  upright: Justice weighs the whole truth. Fairness asks for evidence, accountability, and
-    the courage to name what happened.
-  reversed: Justice reversed warns of a verdict made in haste or a truth half-told. Reopen
-    the case.
-  shadow: Certainty that refuses to hear the other side.
-  prompt: What would a fair accounting of this situation include?
-  yes_no: 'yes'
-  timing: soon
+  upright: Equity, rightness, probity, executive; triumph of the deserving side in law.
+  reversed: Law in all its departments, legal complications, bigotry, bias, excessive severity.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_hanged_man
   name: The Hanged Man
   arcana: major
@@ -238,14 +222,13 @@ cards:
   - new_perspective
   element: water
   planet: neptune
-  upright: The Hanged Man hangs upside down to see differently. The pause is not wasted; it
-    is the price of a new angle.
-  reversed: The Hanged Man reversed suggests you are stuck in the waiting. Surrender the story,
-    not your agency.
-  shadow: Martyrdom with no lesson.
-  prompt: What would change if you stopped struggling for a moment?
-  yes_no: maybe
-  timing: pause
+  upright: Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination,
+    prophecy.
+  reversed: Selfishness, the crowd, body politic.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: death
   name: Death
   arcana: major
@@ -257,14 +240,13 @@ cards:
   - transformation
   element: water
   planet: scorpio
-  upright: Death is an ending that makes room. Let the old form go; the next season cannot
-    begin while you guard the husk.
-  reversed: Death reversed is the ending you keep postponing. The delay costs more than the
-    cut.
-  shadow: Clinging to what has already left.
-  prompt: What are you keeping alive out of habit?
-  yes_no: 'no'
-  timing: ending
+  upright: End, mortality, destruction, corruption; also, for a man, the loss of a benefactor;
+    for a woman, many contrarieties; for a maid, failure of marriage projects.
+  reversed: Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: temperance
   name: Temperance
   arcana: major
@@ -276,14 +258,14 @@ cards:
   - patience
   element: fire
   planet: sagittarius
-  upright: Temperance blends without losing either ingredient. Patience is the art of the
-    right proportion.
-  reversed: Temperance reversed points to excess or imbalance. Add the missing element before
-    you add more of the same.
-  shadow: Extremes that call themselves passion.
-  prompt: What needs less, and what needs more?
-  yes_no: 'yes'
-  timing: slow
+  upright: Economy, moderation, frugality, management, accommodation.
+  reversed: Things connected with churches, religions, sects, the priesthood, sometimes even
+    the priest who will marry the Querent; also disunion, unfortunate combinations, competing
+    interests.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_devil
   name: The Devil
   arcana: major
@@ -295,14 +277,13 @@ cards:
   - restriction
   element: earth
   planet: capricorn
-  upright: The Devil shows the chain you can see. Name the attachment; the lock is often looser
-    than it looks.
-  reversed: The Devil reversed is the first honest look at a bargain you made with your own
-    fear. You can renegotiate.
-  shadow: Pleasure used to numb, or power used to bind.
-  prompt: What are you getting from staying stuck?
-  yes_no: 'no'
-  timing: long
+  upright: Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which
+    is predestined but is not for this reason evil.
+  reversed: Evil fatality, weakness, pettiness, blindness.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_tower
   name: The Tower
   arcana: major
@@ -314,14 +295,14 @@ cards:
   - chaos
   element: fire
   planet: mars
-  upright: The Tower breaks what was built on a false foundation. The shock is real, and so
-    is the clearing it leaves behind.
-  reversed: The Tower reversed is the change you keep postponing. The pressure will not lift
-    until you let the old structure fall.
-  shadow: Clinging to a ruin because it is familiar.
-  prompt: What are you holding together that wants to come down?
-  yes_no: 'no'
-  timing: sudden
+  upright: Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It
+    is a card in particular of unforeseen catastrophe.
+  reversed: According to one account, the same in a lesser degree; also oppression, imprisonment,
+    tyranny.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_star
   name: The Star
   arcana: major
@@ -333,14 +314,12 @@ cards:
   - purpose
   element: air
   planet: aquarius
-  upright: The Star appears after the storm. Tend the small light; recovery is a practice,
-    not a single event.
-  reversed: The Star reversed asks you to look for hope in smaller places. It is still there,
-    even if the sky feels dim.
-  shadow: Waiting for rescue instead of tending your own light.
-  prompt: What would healing look like today, in one small action?
-  yes_no: 'yes'
-  timing: slow
+  upright: Loss, theft, privation, abandonment; another reading says--hope and bright prospects.
+  reversed: Arrogance, haughtiness, impotence.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_moon
   name: The Moon
   arcana: major
@@ -352,14 +331,12 @@ cards:
   - anxiety
   element: water
   planet: pisces
-  upright: The Moon lights the path without showing the whole road. Trust the instinct, but
-    check the shadows.
-  reversed: The Moon reversed suggests the fog is thinning. Name the fear so it stops running
-    the night.
-  shadow: Anxiety mistaken for intuition.
-  prompt: What are you afraid might be true?
-  yes_no: maybe
-  timing: night
+  upright: Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.
+  reversed: Instability, inconstancy, silence, lesser degrees of deception and error.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_sun
   name: The Sun
   arcana: major
@@ -371,14 +348,12 @@ cards:
   - warmth
   element: fire
   planet: sun
-  upright: The Sun makes the ordinary vivid. Let yourself be seen; the warmth is not a limited
-    resource.
-  reversed: The Sun reversed asks you to find the light without performing it. Joy can be
-    quiet and still real.
-  shadow: Brightness used to cover the ache.
-  prompt: What would you enjoy if no one were watching?
-  yes_no: 'yes'
-  timing: now
+  upright: Material happiness, fortunate marriage, contentment.
+  reversed: The same in a lesser sense.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: judgement
   name: Judgement
   arcana: major
@@ -390,14 +365,13 @@ cards:
   - inner_calling
   element: fire
   planet: pluto
-  upright: Judgement calls you to rise. The past is evidence, not a sentence; answer the call
-    that keeps returning.
-  reversed: Judgement reversed suggests self-judgment is drowning out the invitation. Forgive
-    the old version and move.
-  shadow: A verdict that keeps you in the courtroom.
-  prompt: What are you being called to do that you keep dismissing?
-  yes_no: 'yes'
-  timing: awakening
+  upright: Change of position, renewal, outcome. Another account specifies total loss through
+    lawsuit.
+  reversed: Weakness, pusillanimity, simplicity; also deliberation, decision, sentence.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: the_world
   name: The World
   arcana: major
@@ -409,14 +383,12 @@ cards:
   - accomplishment
   element: earth
   planet: saturn
-  upright: The World completes the circle. Celebrate what is finished, and carry the lesson
-    into the next beginning.
-  reversed: The World reversed suggests the ending is not quite complete. Close the loop before
-    you start the next story.
-  shadow: Refusing to finish because finishing means change.
-  prompt: What needs a proper ending?
-  yes_no: 'yes'
-  timing: completion
+  upright: Assured success, recompense, voyage, route, emigration, flight, change of place.
+  reversed: Inertia, fixity, stagnation, permanence.
+  sources:
+  - project
+  - waite_pictorial_key
+  - golden_dawn_book_t
 - id: ace_of_wands
   name: Ace of Wands
   arcana: minor
@@ -427,13 +399,13 @@ cards:
   - potential
   - opportunity
   element: fire
-  upright: A spark wants to become a fire. Say yes to the impulse and give it a first action.
-  reversed: The spark is there but the fuel is not. Clear the damp wood before you strike
-    again.
-  shadow: Inspiration that never becomes a practice.
-  prompt: What idea keeps asking for your hands?
-  yes_no: 'yes'
-  timing: now
+  upright: Creation, invention, enterprise, the powers which result in these; principle, beginning,
+    source; birth, family, origin, and in a sense the virility which is behind them; the starting
+    point of enterprises; according to another account, money, fortune, inheritance.
+  reversed: Fall, decadence, ruin, perdition, to perish; also a certain clouded joy.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: two_of_wands
   name: Two of Wands
   arcana: minor
@@ -444,13 +416,15 @@ cards:
   - choice
   - conflict
   element: fire
-  upright: The plan is bigger than the room. Choose the horizon and take the first step toward
-    it.
-  reversed: The plan is stalling in the planning. Pick one direction and test it.
-  shadow: Endless preparation as a hiding place.
-  prompt: Which horizon are you actually choosing?
-  yes_no: 'yes'
-  timing: soon
+  upright: Between the alternative readings there is no marriage possible; on the one hand,
+    riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness,
+    mortification. The design gives one suggestion; here is a lord overlooking his dominion
+    and alternately contemplating a globe; it looks like the malady, the mortification, the
+    sadness of Alexander amidst the grandeur of this world's wealth.
+  reversed: Surprise, wonder, enchantment, emotion, trouble, fear.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: three_of_wands
   name: Three of Wands
   arcana: minor
@@ -461,13 +435,14 @@ cards:
   - creativity
   - expression
   element: fire
-  upright: The ships are on their way. Keep your eyes on the distance and trust the work already
-    sent out.
-  reversed: The wait is making you doubt the plan. Revisit the map, not the whole journey.
-  shadow: Impatience disguised as ambition.
-  prompt: What are you waiting for, and what can you do meanwhile?
-  yes_no: 'yes'
-  timing: soon
+  upright: He symbolizes established strength, enterprise, effort, trade, commerce, discovery;
+    those are his ships, bearing his merchandise, which are sailing over the sea. The card
+    also signifies able co-operation in business, as if the successful merchant prince were
+    looking from his side towards yours with a view to help you.
+  reversed: The end of troubles, suspension or cessation of adversity, toil and disappointment.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: four_of_wands
   name: Four of Wands
   arcana: minor
@@ -478,14 +453,13 @@ cards:
   - foundation
   - structure
   element: fire
-  upright: The foundation is stable enough to celebrate. Mark the milestone before you climb
-    again.
-  reversed: The celebration feels premature or hollow. Build the home before you invite the
-    crowd.
-  shadow: Skipping rest to prove you do not need it.
-  prompt: What deserves to be celebrated right now?
-  yes_no: 'yes'
-  timing: soon
+  upright: They are for once almost on the surface--country life, haven of refuge, a species
+    of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected
+    work of these.
+  reversed: The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: five_of_wands
   name: Five of Wands
   arcana: minor
@@ -496,14 +470,13 @@ cards:
   - challenge
   - conflict
   element: fire
-  upright: The friction is competitive, not fatal. Clarify the rules and fight for the idea,
-    not the ego.
-  reversed: The conflict is draining without direction. Step out of the noise and choose what
-    matters.
-  shadow: Chaos that mistakes itself for creativity.
-  prompt: What are you actually competing for?
-  yes_no: maybe
-  timing: now
+  upright: Imitation, as, for example, sham fight, but also the strenuous competition and
+    struggle of the search after riches and fortune. In this sense it connects with the battle
+    of life. Hence some attributions say that it is a card of gold, gain, opulence.
+  reversed: Litigation, disputes, trickery, contradiction.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: six_of_wands
   name: Six of Wands
   arcana: minor
@@ -514,13 +487,15 @@ cards:
   - cooperation
   - communication
   element: fire
-  upright: The win is visible. Accept the recognition and keep the humility that made it possible.
-  reversed: The applause is not the proof. Check whether you are performing for the right
-    audience.
-  shadow: Validation addiction.
-  prompt: Whose approval are you chasing?
-  yes_no: 'yes'
-  timing: soon
+  upright: The card has been so designed that it can cover several significations; on the
+    surface, it is a victor triumphing, but it is also great news, such as might be carried
+    in state by the King's courier; it is expectation crowned with its own desire, the crown
+    of hope, and so forth.
+  reversed: Apprehension, fear, as of a victorious enemy at the gate; treachery, disloyalty,
+    as of gates being opened to the enemy; also indefinite delay.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: seven_of_wands
   name: Seven of Wands
   arcana: minor
@@ -531,13 +506,14 @@ cards:
   - assessment
   - patience
   element: fire
-  upright: You are holding the high ground. Defend what is yours without turning every disagreement
-    into a war.
-  reversed: The defense has become exhausting. Choose which battles are actually yours.
-  shadow: Defensiveness as a default.
-  prompt: What is worth defending, and what is just habit?
-  yes_no: maybe
-  timing: now
+  upright: It is a card of valor, for, on the surface, six are attacking one, who has, however,
+    the vantage position. On the intellectual plane, it signifies discussion, wordy strife;
+    in business--negotiations, war of trade, barter, competition. It is further a card of
+    success, for the combatant is on the top and his enemies may be unable to reach him.
+  reversed: Perplexity, embarrassments, anxiety. It is also a caution against indecision.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: eight_of_wands
   name: Eight of Wands
   arcana: minor
@@ -548,12 +524,14 @@ cards:
   - focus
   - mastery
   element: fire
-  upright: The message is moving fast. Send it, ship it, and let momentum do its work.
-  reversed: The speed is scattering the message. Slow down enough to aim.
-  shadow: Urgency without direction.
-  prompt: What needs to be sent today?
-  yes_no: 'yes'
-  timing: fast
+  upright: Activity in undertakings, the path of such activity, swiftness, as that of an express
+    messenger; great haste, great hope, speed towards an end which promises assured felicity;
+    generally, that which is on the move; also the arrows of love.
+  reversed: Arrows of jealousy, internal dispute, stingings of conscience, quarrels; and domestic
+    disputes for persons who are married.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: nine_of_wands
   name: Nine of Wands
   arcana: minor
@@ -564,13 +542,13 @@ cards:
   - fulfillment
   - achievement
   element: fire
-  upright: You are tired but not done. The last stretch asks for one more steady push.
-  reversed: The guard is up past the point of usefulness. Rest before you mistake exhaustion
-    for failure.
-  shadow: Hypervigilance.
-  prompt: What would let you lower the shield for a moment?
-  yes_no: maybe
-  timing: soon
+  upright: The card signifies strength in opposition. If attacked, the person will meet an
+    onslaught boldly; and his build shows that he may prove a formidable antagonist. With
+    this main significance there are all its possible adjuncts--delay, suspension, adjournment.
+  reversed: Obstacles, adversity, calamity.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ten_of_wands
   name: Ten of Wands
   arcana: minor
@@ -581,12 +559,17 @@ cards:
   - cycle
   - endings
   element: fire
-  upright: The load is heavy because you are carrying it alone. Put down what is not yours.
-  reversed: The burden is breaking the pace. Delegate or drop it before it drops you.
-  shadow: Martyrdom of the overburdened.
-  prompt: What can you put down today?
-  yes_no: 'no'
-  timing: now
+  upright: A card of many significances, and some of the readings cannot be harmonized. I
+    set aside that which connects it with honor and good faith. The chief meaning is oppression
+    simply, but it is also fortune, gain, any kind of success, and then it is the oppression
+    of these things. It is also a card of false-seeming, disguise, perfidy. The place which
+    the figure is approaching may suffer from the rods that he carries. Success is stultified
+    if the Nine of Swords follows, and if it is a question of a lawsuit, there will be certain
+    loss.
+  reversed: Contrarieties, difficulties, intrigues, and their analogies.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: page_of_wands
   name: Page of Wands
   arcana: minor
@@ -597,12 +580,14 @@ cards:
   - exploration
   - message
   element: fire
-  upright: The Page brings a curious spark. Follow the interest before you demand a plan.
-  reversed: The spark is scattered or performative. Give it a practice, not just an audience.
-  shadow: Novelty chasing.
-  prompt: What are you curious enough to begin badly?
-  yes_no: 'yes'
-  timing: soon
+  upright: Dark young man, faithful, a lover, an envoy, a postman. Beside a man, he will bear
+    favorable testimony concerning him. A dangerous rival, if followed by the Page of Cups.
+    Has the chief qualities of his suit. He may signify family intelligence.
+  reversed: Anecdotes, announcements, evil news. Also indecision and the instability which
+    accompanies it.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: knight_of_wands
   name: Knight of Wands
   arcana: minor
@@ -613,13 +598,11 @@ cards:
   - movement
   - passion
   element: fire
-  upright: The Knight charges. Move with courage, but aim the horse before you dig in the
-    spurs.
-  reversed: The charge is reckless or stalled. Recover the direction before the next leap.
-  shadow: Impulse dressed as bravery.
-  prompt: Where is your energy actually going?
-  yes_no: 'yes'
-  timing: fast
+  upright: Departure, absence, flight, emigration. A dark young man, friendly. Change of residence.
+  reversed: Rupture, division, interruption, discord.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: queen_of_wands
   name: Queen of Wands
   arcana: minor
@@ -630,13 +613,15 @@ cards:
   - intuition
   - wisdom
   element: fire
-  upright: The Queen holds the room with warmth and nerve. Confidence is a form of generosity.
-  reversed: The warmth has turned to performance or jealousy. Return to the fire that does
-    not need an audience.
-  shadow: Charisma used to control.
-  prompt: What would you do if you trusted your own presence?
-  yes_no: 'yes'
-  timing: steady
+  upright: A dark woman, country-woman, friendly, chaste, loving, honorable. If the card beside
+    her signifies a man, she is well disposed towards him; if a woman, she is interested in
+    the Querent. Also, love of money, or a certain success in business.
+  reversed: Good, economical, obliging, serviceable. Signifies also--but in certain positions
+    and in the neighborhood of other cards tending in such directions--opposition, jealousy,
+    even deceit and infidelity.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: king_of_wands
   name: King of Wands
   arcana: minor
@@ -647,12 +632,13 @@ cards:
   - structure
   - mastery
   element: fire
-  upright: The King leads from vision. Set the direction and trust others to carry the torches.
-  reversed: The vision has become a demand. Lead without burning the people who follow.
-  shadow: Ego with a crown.
-  prompt: What kind of leader are you becoming?
-  yes_no: 'yes'
-  timing: steady
+  upright: Dark man, friendly, countryman, generally married, honest and conscientious. The
+    card always signifies honesty, and may mean news concerning an unexpected heritage to
+    fall in before very long.
+  reversed: Good, but severe; austere, yet tolerant.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ace_of_cups
   name: Ace of Cups
   arcana: minor
@@ -663,14 +649,12 @@ cards:
   - potential
   - opportunity
   element: water
-  upright: The Ace of Cups offers a full vessel. Say yes to the feeling before you explain
-    it.
-  reversed: The Ace of Cups reversed suggests a closed heart or a feeling held back. Let one
-    honest drop through.
-  shadow: Overflow that has nowhere to go.
-  prompt: What feeling are you willing to receive?
-  yes_no: 'yes'
-  timing: soon
+  upright: House of the true heart, joy, content, abode, nourishment, abundance, fertility;
+    Holy Table, felicity hereof.
+  reversed: House of the false heart, mutation, instability, revolution.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: two_of_cups
   name: Two of Cups
   arcana: minor
@@ -681,14 +665,13 @@ cards:
   - choice
   - conflict
   element: water
-  upright: The Two of Cups is a meeting of equals. Let yourself be known and let the other
-    person meet you there.
-  reversed: The connection is out of balance or avoiding the real conversation. Restore the
-    exchange.
-  shadow: Merging to avoid being alone.
-  prompt: What do you need from this connection?
-  yes_no: 'yes'
-  timing: soon
+  upright: Love, passion, friendship, affinity, union, concord, sympathy, the inter-relation
+    of the sexes, and--as a suggestion apart from all offices of divination--that desire which
+    is not in Nature, but by which Nature is sanctified.
+  reversed: ''
+  sources:
+  - project
+  - waite_pictorial_key
 - id: three_of_cups
   name: Three of Cups
   arcana: minor
@@ -699,13 +682,13 @@ cards:
   - creativity
   - expression
   element: water
-  upright: The Three of Cups celebrates shared joy. Let friendship be a source, not an afterthought.
-  reversed: The celebration has become exclusion or excess. Check who is missing from the
-    table.
-  shadow: Belonging at the cost of honesty.
-  prompt: Who do you want to celebrate with?
-  yes_no: 'yes'
-  timing: soon
+  upright: The conclusion of any matter in plenty, perfection and merriment; happy issue,
+    victory, fulfilment, solace, healing.
+  reversed: Expedition, dispatch, achievement, end. It signifies also the side of excess in
+    physical enjoyment, and the pleasures of the senses.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: four_of_cups
   name: Four of Cups
   arcana: minor
@@ -716,13 +699,13 @@ cards:
   - foundation
   - structure
   element: water
-  upright: The Four of Cups is the gift you are too bored to notice. Look again before you
-    refuse it.
-  reversed: The apathy is lifting. Reach for the cup you left on the ground.
-  shadow: Contempt for what is available.
-  prompt: What are you overlooking?
-  yes_no: maybe
-  timing: slow
+  upright: Weariness, disgust, aversion, imaginary vexations, as if the wine of this world
+    had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel,
+    but he sees no consolation therein. This is also a card of blended pleasure.
+  reversed: Novelty, presage, new instruction, new relations.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: five_of_cups
   name: Five of Cups
   arcana: minor
@@ -733,13 +716,14 @@ cards:
   - challenge
   - conflict
   element: water
-  upright: The Five of Cups grieves what spilled. Honor the loss, then turn toward what is
-    still standing.
-  reversed: The grief is loosening its grip. Let the next cup count.
-  shadow: Staying loyal to the loss.
-  prompt: What is still here?
-  yes_no: 'no'
-  timing: slow
+  upright: It is a card of loss, but something remains over; three have been taken, but two
+    are left; it is a card of inheritance, patrimony, transmission, but not corresponding
+    to expectations; with some interpreters it is a card of marriage, but not without bitterness
+    or frustration.
+  reversed: News, alliances, affinity, consanguinity, ancestry, return, false projects.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: six_of_cups
   name: Six of Cups
   arcana: minor
@@ -750,14 +734,14 @@ cards:
   - cooperation
   - communication
   element: water
-  upright: The Six of Cups returns to the tender past. Let memory inform you without moving
-    back in.
-  reversed: The past is being romanticized or used as a hiding place. Bring the lesson forward,
-    not the whole room.
-  shadow: Nostalgia as avoidance.
-  prompt: What from the past still wants your attention?
-  yes_no: 'yes'
-  timing: soon
+  upright: A card of the past and of memories, looking back, as--for example--on childhood;
+    happiness, enjoyment, but coming rather from the past; things that have vanished. Another
+    reading reverses this, giving new relations, new knowledge, new environment, and then
+    the children are disporting in an unfamiliar precinct.
+  reversed: The future, renewal, that which will come to pass presently.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: seven_of_cups
   name: Seven of Cups
   arcana: minor
@@ -768,14 +752,13 @@ cards:
   - assessment
   - patience
   element: water
-  upright: The Seven of Cups offers many visions. Choose one and let the others be possibilities,
-    not promises.
-  reversed: The fog is clearing. Stop shopping for options and commit to the one you can actually
-    build.
-  shadow: Fantasy as a substitute for choice.
-  prompt: Which option are you willing to make real?
-  yes_no: maybe
-  timing: soon
+  upright: Fairy favors, images of reflection, sentiment, imagination, things seen in the
+    glass of contemplation; some attainment in these degrees, but nothing permanent or substantial
+    is suggested.
+  reversed: Desire, will, determination, project.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: eight_of_cups
   name: Eight of Cups
   arcana: minor
@@ -786,13 +769,14 @@ cards:
   - focus
   - mastery
   element: water
-  upright: The Eight of Cups leaves a full cup behind. Walking away can be the most honest
-    form of growth.
-  reversed: The leaving is happening in circles. Decide whether you are going or staying.
-  shadow: Leaving without saying goodbye to yourself.
-  prompt: What are you ready to walk away from?
-  yes_no: 'no'
-  timing: slow
+  upright: The card speaks for itself on the surface, but other readings are entirely antithetical--giving
+    joy, mildness, timidity, honor, modesty. In practice, it is usually found that the card
+    shows the decline of a matter, or that a matter which has been thought to be important
+    is really of slight consequence--either for good or evil.
+  reversed: Great joy, happiness, feasting.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: nine_of_cups
   name: Nine of Cups
   arcana: minor
@@ -803,12 +787,13 @@ cards:
   - fulfillment
   - achievement
   element: water
-  upright: The Nine of Cups is contentment earned. Enjoy it without turning it into a performance.
-  reversed: The wish is fulfilled but the feeling is delayed. Let satisfaction land.
-  shadow: Pleasure used to fill a different hunger.
-  prompt: What would enough look like?
-  yes_no: 'yes'
-  timing: soon
+  upright: Concord, contentment, physical bien-être; also victory, success, advantage; satisfaction
+    for the Querent or person for whom the consultation is made.
+  reversed: Truth, loyalty, liberty; but the readings vary and include mistakes, imperfections,
+    etc.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ten_of_cups
   name: Ten of Cups
   arcana: minor
@@ -819,14 +804,13 @@ cards:
   - cycle
   - endings
   element: water
-  upright: The Ten of Cups is belonging. Tend the relationships that make the ordinary feel
-    whole.
-  reversed: The picture of happiness is not the same as the lived one. Tell the truth about
-    what is missing.
-  shadow: Performing the happy family.
-  prompt: What does home actually feel like?
-  yes_no: 'yes'
-  timing: slow
+  upright: Contentment, repose of the entire heart; the perfection of that state; also perfection
+    of human love and friendship; if with several picture-cards, a person who is taking charge
+    of the Querent's interests; also the town, village or country inhabited by the Querent.
+  reversed: Repose of the false heart, indignation, violence.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: page_of_cups
   name: Page of Cups
   arcana: minor
@@ -837,13 +821,13 @@ cards:
   - exploration
   - message
   element: water
-  upright: The Page of Cups brings a tender surprise. Stay curious about the feeling instead
-    of judging it.
-  reversed: The feeling is being dismissed or dramatized. Let it be simple.
-  shadow: Emotional immaturity.
-  prompt: What feeling wants your curiosity?
-  yes_no: 'yes'
-  timing: soon
+  upright: Fair young man, one impelled to render service and with whom the Querent will be
+    connected; a studious youth; news, message; application, reflection, meditation; also
+    these things directed to business.
+  reversed: Taste, inclination, attachment, seduction, deception, artifice.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: knight_of_cups
   name: Knight of Cups
   arcana: minor
@@ -854,13 +838,12 @@ cards:
   - movement
   - passion
   element: water
-  upright: The Knight of Cups follows the heart with a romantic charge. Make sure the dream
-    has room for the real person.
-  reversed: The romance is outpacing the reality. Slow down and check the feeling.
-  shadow: Idealization.
-  prompt: What are you projecting onto this?
-  yes_no: maybe
-  timing: soon
+  upright: Arrival, approach--sometimes that of a messenger; advances, proposition, demeanor,
+    invitation, incitement.
+  reversed: Trickery, artifice, subtlety, swindling, duplicity, fraud.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: queen_of_cups
   name: Queen of Cups
   arcana: minor
@@ -871,13 +854,14 @@ cards:
   - intuition
   - wisdom
   element: water
-  upright: The Queen of Cups holds the feeling without drowning in it. Compassion is a boundary,
-    not a flood.
-  reversed: The empathy has turned into self-abandonment. Return to your own cup.
-  shadow: Absorbing everyone else's weather.
-  prompt: Whose feelings are you carrying?
-  yes_no: 'yes'
-  timing: steady
+  upright: Good, fair woman; honest, devoted woman, who will do service to the Querent; loving
+    intelligence, and hence the gift of vision; success, happiness, pleasure; also wisdom,
+    virtue; a perfect spouse and a good mother.
+  reversed: The accounts vary; good woman; otherwise, distinguished woman but one not to be
+    trusted; perverse woman; vice, dishonor, depravity.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: king_of_cups
   name: King of Cups
   arcana: minor
@@ -888,12 +872,14 @@ cards:
   - structure
   - mastery
   element: water
-  upright: The King of Cups is calm water with depth. Feel fully and choose your response.
-  reversed: The calm is a lid on the storm. Name the feeling before it leaks.
-  shadow: Emotional control as avoidance.
-  prompt: What are you not saying?
-  yes_no: 'yes'
-  timing: steady
+  upright: Fair man, man of business, law, or divinity; responsible, disposed to oblige the
+    Querent; also equity, art and science, including those who profess science, law and art;
+    creative intelligence.
+  reversed: Dishonest, double-dealing man; roguery, exaction, injustice, vice, scandal, pillage,
+    considerable loss.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ace_of_swords
   name: Ace of Swords
   arcana: minor
@@ -904,13 +890,14 @@ cards:
   - potential
   - opportunity
   element: air
-  upright: The Ace of Swords cuts through the story. Name the truth and let the clarity do
-    its work.
-  reversed: The blade is dull or aimed at yourself. Sharpen the thought before you use it.
-  shadow: Cruelty disguised as honesty.
-  prompt: What needs to be said plainly?
-  yes_no: 'yes'
-  timing: now
+  upright: Triumph, the excessive degree in everything, conquest, triumph of force. It is
+    a card of great force, in love as well as in hatred. The crown may carry a much higher
+    significance than comes usually within the sphere of fortune-telling.
+  reversed: The same, but the results are disastrous; another account says--conception--childbirth,
+    augmentation, multiplicity.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: two_of_swords
   name: Two of Swords
   arcana: minor
@@ -921,13 +908,14 @@ cards:
   - choice
   - conflict
   element: air
-  upright: The Two of Swords is a decision held in balance. You can pause, but you cannot
-    stay here forever.
-  reversed: The blindfold is slipping. Choose the truth even if it is uncomfortable.
-  shadow: Avoidance dressed as neutrality.
-  prompt: What are you refusing to look at?
-  yes_no: maybe
-  timing: soon
+  upright: Conformity and the equipoise which it suggests, courage, friendship, concord in
+    a state of arms; another reading gives tenderness, affection, intimacy. The suggestion
+    of harmony and other favorable readings must be considered in a qualified manner, as Swords
+    generally are not symbolical of beneficent forces in human affairs.
+  reversed: Imposture, falsehood, duplicity, disloyalty.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: three_of_swords
   name: Three of Swords
   arcana: minor
@@ -938,13 +926,12 @@ cards:
   - creativity
   - expression
   element: air
-  upright: The Three of Swords names the hurt. Grief is information; let it speak before you
-    patch it.
-  reversed: The wound is healing or being reopened. Choose which.
-  shadow: Replaying the pain.
-  prompt: What hurt needs to be acknowledged?
-  yes_no: 'no'
-  timing: now
+  upright: Removal, absence, delay, division, rupture, dispersion, and all that the design
+    signifies naturally, being too simple and obvious to call for specific enumeration.
+  reversed: Mental alienation, error, loss, distraction, disorder, confusion.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: four_of_swords
   name: Four of Swords
   arcana: minor
@@ -955,12 +942,12 @@ cards:
   - foundation
   - structure
   element: air
-  upright: The Four of Swords is a necessary rest. Recovery is part of the strategy.
-  reversed: The rest has become avoidance, or the burnout is being ignored. Return gently.
-  shadow: Sleepwalking through the day.
-  prompt: What would real rest look like?
-  yes_no: maybe
-  timing: slow
+  upright: Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these
+    last that have suggested the design.
+  reversed: Wise administration, circumspection, economy, avarice, precaution, testament.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: five_of_swords
   name: Five of Swords
   arcana: minor
@@ -971,13 +958,12 @@ cards:
   - challenge
   - conflict
   element: air
-  upright: The Five of Swords wins the argument and loses the room. Ask what the victory is
-    for.
-  reversed: The fight is ending or moving underground. Repair what can be repaired.
-  shadow: Being right at any cost.
-  prompt: What would it take to stop winning this way?
-  yes_no: 'no'
-  timing: soon
+  upright: Degradation, destruction, revocation, infamy, dishonor, loss, with the variants
+    and analogues of these.
+  reversed: The same; burial and obsequies.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: six_of_swords
   name: Six of Swords
   arcana: minor
@@ -988,14 +974,12 @@ cards:
   - cooperation
   - communication
   element: air
-  upright: The Six of Swords is a quiet crossing. Leave the shore that cannot hold you and
-    keep moving.
-  reversed: The crossing is stalled or you are carrying the old shore with you. Lighten the
-    boat.
-  shadow: Running without a destination.
-  prompt: What are you traveling away from?
-  yes_no: 'yes'
-  timing: soon
+  upright: Journey by water, route, way, envoy, commissionary, expedient.
+  reversed: Declaration, confession, publicity; one account says that it is a proposal of
+    love.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: seven_of_swords
   name: Seven of Swords
   arcana: minor
@@ -1006,14 +990,13 @@ cards:
   - assessment
   - patience
   element: air
-  upright: The Seven of Swords is strategy, not necessarily deception. Check whose rules you
-    are breaking and why.
-  reversed: The secret is costing more than it protects. Tell the truth before it tells on
-    you.
-  shadow: Self-deception.
-  prompt: What are you hiding, and from whom?
-  yes_no: maybe
-  timing: now
+  upright: Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail,
+    annoyance. The design is uncertain in its import, because the significations are widely
+    at variance with each other.
+  reversed: Good advice, counsel, instruction, slander, babbling.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: eight_of_swords
   name: Eight of Swords
   arcana: minor
@@ -1024,13 +1007,12 @@ cards:
   - focus
   - mastery
   element: air
-  upright: The Eight of Swords is a cage with an open door. The story is tighter than the
-    situation.
-  reversed: The blindfold is coming off. Take the step you thought you could not take.
-  shadow: Learned helplessness.
-  prompt: What would you do if you believed you had a choice?
-  yes_no: 'no'
-  timing: soon
+  upright: Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny;
+    also sickness.
+  reversed: Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: nine_of_swords
   name: Nine of Swords
   arcana: minor
@@ -1041,13 +1023,11 @@ cards:
   - fulfillment
   - achievement
   element: air
-  upright: The Nine of Swords is the 3 a.m. fear. Put the thought on paper; it is smaller
-    in the light.
-  reversed: The anxiety is loosening. Let the body catch up with the relief.
-  shadow: Catastrophizing.
-  prompt: What is the fear actually asking for?
-  yes_no: 'no'
-  timing: night
+  upright: Death, failure, miscarriage, delay, deception, disappointment, despair.
+  reversed: Imprisonment, suspicion, doubt, reasonable fear, shame.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ten_of_swords
   name: Ten of Swords
   arcana: minor
@@ -1058,13 +1038,13 @@ cards:
   - cycle
   - endings
   element: air
-  upright: The Ten of Swords is the end of the story. The worst has happened; the next page
-    is blank.
-  reversed: The ending is lingering. Let the last blade be the last.
-  shadow: Dramatizing the ending.
-  prompt: What is truly over?
-  yes_no: 'no'
-  timing: now
+  upright: Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation.
+    It is not especially a card of violent death.
+  reversed: Advantage, profit, success, favor, but none of these are permanent; also power
+    and authority.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: page_of_swords
   name: Page of Swords
   arcana: minor
@@ -1075,13 +1055,13 @@ cards:
   - exploration
   - message
   element: air
-  upright: The Page of Swords asks the sharp question. Stay curious and keep your wits about
-    you.
-  reversed: The questions are scattered or gossipy. Aim the mind at what matters.
-  shadow: Cynicism.
-  prompt: What question are you afraid to ask?
-  yes_no: maybe
-  timing: soon
+  upright: Authority, overseeing, secret service, vigilance, spying, examination, and the
+    qualities thereto belonging.
+  reversed: More evil side of these qualities; what is unforeseen, unprepared state; sickness
+    is also intimated.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: knight_of_swords
   name: Knight of Swords
   arcana: minor
@@ -1092,13 +1072,13 @@ cards:
   - movement
   - passion
   element: air
-  upright: The Knight of Swords charges with an idea. Move fast, but check the direction before
-    the impact.
-  reversed: The charge is reckless or aggressive. Slow the blade and listen.
-  shadow: Certainty without listening.
-  prompt: What are you rushing toward?
-  yes_no: 'yes'
-  timing: fast
+  upright: Skill, bravery, capacity, defense, address, enmity, wrath, war, destruction, opposition,
+    resistance, ruin. There is therefore a sense in which the card signifies death, but it
+    carries this meaning only in its proximity to other cards of fatality.
+  reversed: Imprudence, incapacity, extravagance.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: queen_of_swords
   name: Queen of Swords
   arcana: minor
@@ -1109,12 +1089,12 @@ cards:
   - intuition
   - wisdom
   element: air
-  upright: The Queen of Swords sees clearly and speaks plainly. Compassion can be precise.
-  reversed: The clarity has turned cold. Let the truth include the human being.
-  shadow: Judgment without warmth.
-  prompt: What would honesty with kindness sound like?
-  yes_no: 'yes'
-  timing: steady
+  upright: Widowhood, female sadness and embarrassment, absence, sterility, mourning, privation,
+    separation.
+  reversed: Malice, bigotry, artifice, prudery, bale, deceit.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: king_of_swords
   name: King of Swords
   arcana: minor
@@ -1125,13 +1105,12 @@ cards:
   - structure
   - mastery
   element: air
-  upright: The King of Swords rules by principle. Decide from the clear head, not the wounded
-    one.
-  reversed: The principle has become rigid or self-serving. Recheck the evidence.
-  shadow: Intellectual superiority.
-  prompt: What is the fair decision here?
-  yes_no: 'yes'
-  timing: steady
+  upright: Whatsoever arises out of the idea of judgment and all its connections--power, command,
+    authority, militant intelligence, law, offices of the crown, and so forth.
+  reversed: Cruelty, perversity, barbarity, perfidy, evil intention.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ace_of_pentacles
   name: Ace of Pentacles
   arcana: minor
@@ -1142,14 +1121,13 @@ cards:
   - potential
   - opportunity
   element: earth
-  upright: The Ace of Pentacles is a seed with soil around it. Give the opportunity a practical
-    first step.
-  reversed: The seed is there but the ground is not prepared. Build the container before you
-    plant.
-  shadow: Potential without follow-through.
-  prompt: What is the smallest practical step?
-  yes_no: 'yes'
-  timing: now
+  upright: Perfect contentment, felicity, ecstasy; also speedy intelligence; gold.
+  reversed: The evil side of wealth, bad intelligence; also great riches. In any case it shows
+    prosperity, comfortable material conditions, but whether these are of advantage to the
+    possessor will depend on whether the card is reversed or not. SECTION 3
+  sources:
+  - project
+  - waite_pictorial_key
 - id: two_of_pentacles
   name: Two of Pentacles
   arcana: minor
@@ -1160,13 +1138,14 @@ cards:
   - choice
   - conflict
   element: earth
-  upright: The Two of Pentacles juggles without dropping the rhythm. Balance is a practice,
-    not a pose.
-  reversed: The juggling has become chaos. Put one thing down.
-  shadow: Busyness as identity.
-  prompt: What can you stop carrying?
-  yes_no: maybe
-  timing: soon
+  upright: On the one hand it is represented as a card of gaiety, recreation and its connections,
+    which is the subject of the design; but it is read also as news and messages in writing,
+    as obstacles, agitation, trouble, embroilment.
+  reversed: Enforced gaiety, simulated enjoyment, literal sense, handwriting, composition,
+    letters of exchange.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: three_of_pentacles
   name: Three of Pentacles
   arcana: minor
@@ -1177,13 +1156,12 @@ cards:
   - creativity
   - expression
   element: earth
-  upright: The Three of Pentacles builds with others. The work gets better when the craft
-    is shared.
-  reversed: The collaboration is misaligned or the work is being rushed. Clarify the roles.
-  shadow: Ego in the workshop.
-  prompt: Who needs to be at the table?
-  yes_no: 'yes'
-  timing: soon
+  upright: Métier, trade, skilled labor; usually, however, regarded as a card of nobility,
+    aristocracy, renown, glory.
+  reversed: Mediocrity, in work and otherwise, puerility, pettiness, weakness.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: four_of_pentacles
   name: Four of Pentacles
   arcana: minor
@@ -1194,12 +1172,11 @@ cards:
   - foundation
   - structure
   element: earth
-  upright: The Four of Pentacles holds tightly. Security is good; a fist is not a home.
-  reversed: The grip is loosening or tightening in fear. Choose what is worth keeping.
-  shadow: Scarcity mindset.
-  prompt: What are you holding too tightly?
-  yes_no: maybe
-  timing: steady
+  upright: The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.
+  reversed: Suspense, delay, opposition
+  sources:
+  - project
+  - waite_pictorial_key
 - id: five_of_pentacles
   name: Five of Pentacles
   arcana: minor
@@ -1210,13 +1187,14 @@ cards:
   - challenge
   - conflict
   element: earth
-  upright: The Five of Pentacles is the cold walk. Ask for help; the door is closer than the
-    shame says.
-  reversed: The isolation is easing. Let support reach you.
-  shadow: Poverty as identity.
-  prompt: Where are you refusing help?
-  yes_no: 'no'
-  timing: slow
+  upright: The card foretells material trouble above all, whether in the form illustrated--that
+    is, destitution--or otherwise. For some cartomancists, it is a card of love and lovers--wife,
+    husband, friend, mistress; also concordance, affinities. These alternatives cannot be
+    harmonized.
+  reversed: Disorder, chaos, ruin, discord, profligacy.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: six_of_pentacles
   name: Six of Pentacles
   arcana: minor
@@ -1227,12 +1205,12 @@ cards:
   - cooperation
   - communication
   element: earth
-  upright: The Six of Pentacles is an open exchange. Give and receive without keeping score.
-  reversed: The exchange is unequal or strings are attached. Rebalance the ledger.
-  shadow: Charity as control.
-  prompt: What would a fair exchange look like?
-  yes_no: 'yes'
-  timing: soon
+  upright: Presents, gifts, gratification; another account says attention, vigilance; now
+    is the accepted time, present prosperity, etc.
+  reversed: Desire, cupidity, envy, jealousy, illusion.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: seven_of_pentacles
   name: Seven of Pentacles
   arcana: minor
@@ -1243,13 +1221,13 @@ cards:
   - assessment
   - patience
   element: earth
-  upright: The Seven of Pentacles waits for the harvest. Patience is not passive; it is trust
-    in the work.
-  reversed: The waiting has become doubt or delay. Check the soil, not just the calendar.
-  shadow: Impatience with slow growth.
-  prompt: What are you growing, and what does it need?
-  yes_no: maybe
-  timing: slow
+  upright: These are exceedingly contradictory; in the main, it is a card of money, business,
+    barter; but one reading gives altercation, quarrel--and another innocence, ingenuity,
+    purgation.
+  reversed: Cause for anxiety regarding money which it may be proposed to lend.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: eight_of_pentacles
   name: Eight of Pentacles
   arcana: minor
@@ -1260,14 +1238,13 @@ cards:
   - focus
   - mastery
   element: earth
-  upright: The Eight of Pentacles is deliberate practice. Mastery is built in the repetitions
-    no one sees.
-  reversed: The practice is mechanical or scattered. Return to the part that still interests
-    you.
-  shadow: Perfectionism.
-  prompt: What skill deserves your focus?
-  yes_no: 'yes'
-  timing: steady
+  upright: Work, employment, commission, craftsmanship, skill in craft and business, perhaps
+    in the preparatory stage.
+  reversed: Voided ambition, vanity, cupidity, exaction, usury. It may also signify the possession
+    of skill, in the sense of the ingenious mind turned to cunning and intrigue.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: nine_of_pentacles
   name: Nine of Pentacles
   arcana: minor
@@ -1278,12 +1255,11 @@ cards:
   - fulfillment
   - achievement
   element: earth
-  upright: The Nine of Pentacles is self-sufficiency with pleasure. Enjoy what you built.
-  reversed: The independence has become isolation or overwork. Let the garden be shared.
-  shadow: Self-worth tied to productivity.
-  prompt: What have you earned that you are not enjoying?
-  yes_no: 'yes'
-  timing: soon
+  upright: Prudence, safety, success, accomplishment, certitude, discernment.
+  reversed: Roguery, deception, voided project, bad faith.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: ten_of_pentacles
   name: Ten of Pentacles
   arcana: minor
@@ -1294,12 +1270,11 @@ cards:
   - cycle
   - endings
   element: earth
-  upright: The Ten of Pentacles is legacy. Build something that can outlive the moment.
-  reversed: The legacy is tangled with obligation or exclusion. Ask who the wealth is for.
-  shadow: Inheritance as a cage.
-  prompt: What are you building for the people after you?
-  yes_no: 'yes'
-  timing: slow
+  upright: Gain, riches; family matters, archives, extraction, the abode of a family.
+  reversed: Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: page_of_pentacles
   name: Page of Pentacles
   arcana: minor
@@ -1310,12 +1285,12 @@ cards:
   - exploration
   - message
   element: earth
-  upright: The Page of Pentacles is a student with a plan. Start small and stay teachable.
-  reversed: The plan is all study and no practice. Put the book down and try.
-  shadow: Procrastination through preparation.
-  prompt: What are you ready to learn by doing?
-  yes_no: 'yes'
-  timing: soon
+  upright: Application, study, scholarship, reflection; another reading says news, messages
+    and the bringer thereof; also rule, management.
+  reversed: Prodigality, dissipation, liberality, luxury, unfavorable news.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: knight_of_pentacles
   name: Knight of Pentacles
   arcana: minor
@@ -1326,13 +1301,13 @@ cards:
   - movement
   - passion
   element: earth
-  upright: The Knight of Pentacles moves slowly and surely. Consistency is the strategy.
-  reversed: The pace has become stubbornness or stagnation. Check whether the routine still
-    serves.
-  shadow: Rigidity.
-  prompt: What is the next reliable step?
-  yes_no: 'yes'
-  timing: steady
+  upright: Utility, serviceableness, interest, responsibility, rectitude--all on the normal
+    and external plane.
+  reversed: Inertia, idleness, repose of that kind, stagnation; also placidity, discouragement,
+    carelessness.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: queen_of_pentacles
   name: Queen of Pentacles
   arcana: minor
@@ -1343,13 +1318,11 @@ cards:
   - intuition
   - wisdom
   element: earth
-  upright: The Queen of Pentacles makes the practical feel abundant. Care for the body, the
-    home, and the work.
-  reversed: The caretaking has emptied the caretaker. Refill your own stores.
-  shadow: Self-neglect disguised as generosity.
-  prompt: What does your body need today?
-  yes_no: 'yes'
-  timing: steady
+  upright: Opulence, generosity, magnificence, security, liberty.
+  reversed: Evil, suspicion, suspense, fear, mistrust.
+  sources:
+  - project
+  - waite_pictorial_key
 - id: king_of_pentacles
   name: King of Pentacles
   arcana: minor
@@ -1360,10 +1333,8 @@ cards:
   - structure
   - mastery
   element: earth
-  upright: The King of Pentacles builds wealth with patience. Steward what you have and think
-    in decades.
-  reversed: The wealth has become control or neglect. Remember what the money is for.
-  shadow: Greed or scarcity at the top.
-  prompt: What does success actually buy you?
-  yes_no: 'yes'
-  timing: slow
+  upright: Valor, intelligence, business, mathematical gifts, and success in these paths.
+  reversed: Vice, weakness, perversity, peril.
+  sources:
+  - project
+  - waite_pictorial_key

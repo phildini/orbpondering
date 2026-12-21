@@ -1,85 +1,85 @@
 houses:
-  - number: 1
-    name: Self
-    natural_sign: aries
-    themes: [identity, body, first impressions]
-    body: >
-      The first house is the threshold: how you arrive, what you lead with, and
-      the body you bring into the room.
-  - number: 2
-    name: Resources
-    natural_sign: taurus
-    themes: [money, values, self-worth]
-    body: >
-      The second house is what you own and what owns you: resources, skills, and
-      the quiet arithmetic of self-worth.
-  - number: 3
-    name: Communication
-    natural_sign: gemini
-    themes: [speech, learning, siblings]
-    body: >
-      The third house is the daily exchange: words, errands, siblings, and the
-      small information that stitches a life together.
-  - number: 4
-    name: Home
-    natural_sign: cancer
-    themes: [family, roots, privacy]
-    body: >
-      The fourth house is the foundation: the home you came from, the home you
-      make, and what you need in order to feel safe.
-  - number: 5
-    name: Creativity
-    natural_sign: leo
-    themes: [play, romance, self-expression]
-    body: >
-      The fifth house is the heart's playground: creativity, romance, children,
-      and the courage to make something just because it is yours.
-  - number: 6
-    name: Health
-    natural_sign: virgo
-    themes: [routine, work, service]
-    body: >
-      The sixth house is the daily practice: health, work, service, and the
-      rituals that keep the machine running.
-  - number: 7
-    name: Partnership
-    natural_sign: libra
-    themes: [relationship, contracts, mirrors]
-    body: >
-      The seventh house is the other: partnership, contracts, and the people who
-      show you what you cannot see alone.
-  - number: 8
-    name: Transformation
-    natural_sign: scorpio
-    themes: [shared resources, intimacy, endings]
-    body: >
-      The eighth house is the deep exchange: shared money, intimacy, death, and
-      the transformations that cannot be undone.
-  - number: 9
-    name: Philosophy
-    natural_sign: sagittarius
-    themes: [belief, travel, higher learning]
-    body: >
-      The ninth house is the far horizon: faith, study, travel, and the
-      philosophy that makes the world larger.
-  - number: 10
-    name: Career
-    natural_sign: capricorn
-    themes: [vocation, reputation, authority]
-    body: >
-      The tenth house is the public summit: career, reputation, and the
-      authority you are willing to carry.
-  - number: 11
-    name: Community
-    natural_sign: aquarius
-    themes: [friends, groups, future]
-    body: >
-      The eleventh house is the collective: friendships, networks, and the
-      future you can only imagine with other people.
-  - number: 12
-    name: Subconscious
-    natural_sign: pisces
-    themes: [retreat, dreams, release]
-    body: >
-      The twelfth house is the backstage: dreams, solitude, hidden patterns, and
-      what is ready to be released.
+- number: 1
+  name: Self
+  natural_sign: aries
+  themes: []
+  body: Self, identity, physical body, first impressions
+  sources:
+  - project
+- number: 2
+  name: Resources
+  natural_sign: taurus
+  themes: []
+  body: Resources, possessions, self-worth, values
+  sources:
+  - project
+- number: 3
+  name: Communication
+  natural_sign: gemini
+  themes: []
+  body: Communication, siblings, short trips, learning
+  sources:
+  - project
+- number: 4
+  name: Home
+  natural_sign: cancer
+  themes: []
+  body: Home, family, roots, private life
+  sources:
+  - project
+- number: 5
+  name: Creativity
+  natural_sign: leo
+  themes: []
+  body: Creativity, romance, children, self-expression
+  sources:
+  - project
+- number: 6
+  name: Health
+  natural_sign: virgo
+  themes: []
+  body: Daily routines, health, service, work
+  sources:
+  - project
+- number: 7
+  name: Partnership
+  natural_sign: libra
+  themes: []
+  body: Partnerships, contracts, open enemies, marriage
+  sources:
+  - project
+- number: 8
+  name: Transformation
+  natural_sign: scorpio
+  themes: []
+  body: Transformation, shared resources, death/rebirth, taboos
+  sources:
+  - project
+- number: 9
+  name: Philosophy
+  natural_sign: sagittarius
+  themes: []
+  body: Higher learning, philosophy, travel, spirituality
+  sources:
+  - project
+- number: 10
+  name: Career
+  natural_sign: capricorn
+  themes: []
+  body: Career, public image, authority, life direction
+  sources:
+  - project
+- number: 11
+  name: Community
+  natural_sign: aquarius
+  themes: []
+  body: Friendships, groups, hopes, future vision
+  sources:
+  - project
+- number: 12
+  name: Subconscious
+  natural_sign: pisces
+  themes: []
+  body: Subconscious, retreat, secrets, endings
+  sources:
+  - project

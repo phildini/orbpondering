@@ -95,6 +95,8 @@ def reading_view(request):
         house_system = HouseSystem(house_str)
     except ValueError:
         house_system = HouseSystem.WHOLE_SIGN
+    if house_system is HouseSystem.PLACIDUS:
+        house_system = HouseSystem.WHOLE_SIGN
 
     spread = request.POST.get("spread", "daily")
     reversed_cards = request.POST.get("reversed") == "on"

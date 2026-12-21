@@ -27,7 +27,7 @@ class SettingsScreen(toga.Box):
         )
 
         self.house_select = toga.Selection(
-            items=["whole_sign", "equal", "porphyry", "placidus"],
+            items=["whole_sign", "equal", "porphyry"],
             style=Pack(padding=(0, 0, 10, 0)),
         )
         self.spread_select = toga.Selection(

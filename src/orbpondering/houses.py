@@ -1,4 +1,10 @@
-"""House cusp calculations for four house systems."""
+"""House cusp calculations.
+
+Whole-sign and equal-house cusps are standard definitions. Porphyry divides
+each ecliptic quadrant into three equal parts. Placidus is not implemented;
+selecting it raises NotImplementedError rather than silently returning a
+different system.
+"""
 
 from __future__ import annotations
 
@@ -10,19 +16,23 @@ from orbpondering.utils import _normalize
 
 
 def whole_sign_cusps(asc_deg: float) -> list[float]:
-    """Calculate whole sign house cusps."""
+    """Calculate whole sign house cusps from the ascendant's sign."""
     sign_index = int(asc_deg // 30)
     first_cusp = sign_index * 30.0
     return [_normalize(first_cusp + i * 30.0) for i in range(12)]
 
 
 def equal_cusps(asc_deg: float) -> list[float]:
-    """Calculate equal house cusps."""
+    """Calculate equal house cusps at 30-degree intervals from the ascendant."""
     return [_normalize(asc_deg + i * 30.0) for i in range(12)]
 
 
 def porphyry_cusps(asc_deg: float, mc_deg: float) -> list[float]:
-    """Calculate Porphyry house cusps."""
+    """Calculate Porphyry house cusps.
+
+    Each ecliptic quadrant between the angles is divided into three equal
+    parts. This is the standard Porphyry construction.
+    """
     ic_deg = (mc_deg + 180.0) % 360.0
     desc_deg = (asc_deg + 180.0) % 360.0
 
@@ -43,10 +53,11 @@ def porphyry_cusps(asc_deg: float, mc_deg: float) -> list[float]:
 
 
 def _placidus_cusps(asc_deg: float, mc_deg: float) -> list[float]:
-    """Placidus house cusps (simplified)."""
-    # Simplified Placidus implementation for v1
-    # True Placidus requires iterative time-based semi-arc calculations
-    return porphyry_cusps(asc_deg, mc_deg)
+    """Placidus house cusps are not implemented."""
+    raise NotImplementedError(
+        "Placidus house cusps are not implemented; use whole_sign, equal, or "
+        "porphyry."
+    )
 
 
 def house_cusps(

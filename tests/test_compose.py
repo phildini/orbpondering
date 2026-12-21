@@ -45,8 +45,9 @@ def test_compose_has_expected_sections():
     titles = [section.title for section in composed.sections]
     assert titles[0] == "Opening"
     assert "The Sky" in titles
-    assert "Journal" in titles
-    assert titles[-1] == "Affirmation"
+    assert "Journal" not in titles
+    assert "Affirmation" not in titles
+    assert titles[-1] == "The Sky"
     assert any(title.startswith("Past:") for title in titles)
     assert any(title.startswith("Present:") for title in titles)
     assert any(title.startswith("Future:") for title in titles)
@@ -60,7 +61,11 @@ def test_compose_uses_card_content_when_available():
         card_id = card_slug(position.card.name)
         if card_id in pack.cards:
             card = pack.cards[card_id]
-            expected = card.upright if position.card.upright else card.reversed
+            expected = (
+                card.upright
+                if position.card.upright
+                else (card.reversed or card.upright)
+            )
             assert expected in composed.text
 
 

@@ -30,7 +30,9 @@ from orbpondering.spreads import SPREADS
     "--house",
     "house_name",
     default=HouseSystem.WHOLE_SIGN.value,
-    type=click.Choice([house.value for house in HouseSystem]),
+    type=click.Choice(
+        [house.value for house in HouseSystem if house is not HouseSystem.PLACIDUS]
+    ),
     show_default=True,
 )
 @click.option(

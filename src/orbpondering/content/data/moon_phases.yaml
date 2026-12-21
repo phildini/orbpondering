@@ -1,57 +1,57 @@
 phases:
-  - id: new_moon
-    name: New Moon
-    angle: 0
-    keywords: [seed, silence, beginning]
-    body: >
-      The New Moon is a blank page. Plant one intention and let it stay small
-      for now.
-  - id: waxing_crescent
-    name: Waxing Crescent
-    angle: 45
-    keywords: [hope, effort, first light]
-    body: >
-      The Waxing Crescent is the first effort. The shape is not clear yet, but
-      the direction is.
-  - id: first_quarter
-    name: First Quarter
-    angle: 90
-    keywords: [decision, friction, commitment]
-    body: >
-      The First Quarter asks for a decision. Choose the next step, even if the
-      whole staircase is not visible.
-  - id: waxing_gibbous
-    name: Waxing Gibbous
-    angle: 135
-    keywords: [refinement, patience, approach]
-    body: >
-      The Waxing Gibbous is almost. Refine the work; the finish line is closer
-      than it feels.
-  - id: full_moon
-    name: Full Moon
-    angle: 180
-    keywords: [revelation, feeling, completion]
-    body: >
-      The Full Moon turns the lights on. What was hidden becomes visible, and
-      the feeling is the message.
-  - id: waning_gibbous
-    name: Waning Gibbous
-    angle: 225
-    keywords: [sharing, meaning, integration]
-    body: >
-      The Waning Gibbous is the harvest. Share what you learned and let it
-      become useful to someone else.
-  - id: last_quarter
-    name: Last Quarter
-    angle: 270
-    keywords: [release, revision, forgiveness]
-    body: >
-      The Last Quarter asks what to put down. Release the version of the plan
-      that is no longer true.
-  - id: waning_crescent
-    name: Waning Crescent
-    angle: 315
-    keywords: [rest, surrender, dream]
-    body: >
-      The Waning Crescent is the exhale. Rest, dream, and make room for the next
-      beginning.
+- id: new_moon
+  name: New Moon
+  angle: 0
+  keywords: []
+  body: New Moon is the 0° phase of the lunar cycle.
+  sources:
+  - project
+- id: waxing_crescent
+  name: Waxing Crescent
+  angle: 45
+  keywords: []
+  body: Waxing Crescent is the 45° phase of the lunar cycle.
+  sources:
+  - project
+- id: first_quarter
+  name: First Quarter
+  angle: 90
+  keywords: []
+  body: First Quarter is the 90° phase of the lunar cycle.
+  sources:
+  - project
+- id: waxing_gibbous
+  name: Waxing Gibbous
+  angle: 135
+  keywords: []
+  body: Waxing Gibbous is the 135° phase of the lunar cycle.
+  sources:
+  - project
+- id: full_moon
+  name: Full Moon
+  angle: 180
+  keywords: []
+  body: Full Moon is the 180° phase of the lunar cycle.
+  sources:
+  - project
+- id: waning_gibbous
+  name: Waning Gibbous
+  angle: 225
+  keywords: []
+  body: Waning Gibbous is the 225° phase of the lunar cycle.
+  sources:
+  - project
+- id: last_quarter
+  name: Last Quarter
+  angle: 270
+  keywords: []
+  body: Last Quarter is the 270° phase of the lunar cycle.
+  sources:
+  - project
+- id: waning_crescent
+  name: Waning Crescent
+  angle: 315
+  keywords: []
+  body: Waning Crescent is the 315° phase of the lunar cycle.
+  sources:
+  - project

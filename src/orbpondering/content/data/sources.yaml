@@ -1,4 +1,9 @@
 sources:
+  - id: project
+    name: Orbpondering project authors
+    url: https://github.com/phildini/orbpondering
+    license: BSD-3-Clause (code); original project content
+    used_for: Card keywords and education text authored by the project.
   - id: jpl_de440
     name: NASA/JPL DE440/DE441 planetary ephemeris
     url: https://ssd.jpl.nasa.gov/planets/eph_export.html
@@ -19,6 +24,11 @@ sources:
     url: https://www.iana.org/time-zones
     license: Public domain
     used_for: Time-zone conversion.
+  - id: meeus_astronomical_algorithms
+    name: Jean Meeus, Astronomical Algorithms (2nd ed., 1998)
+    url: ""
+    license: Citation only
+    used_for: Standard ascendant and midheaven formulas.
   - id: golden_dawn_book_t
     name: Golden Dawn Book T (1888)
     url: https://sacred-texts.com/tarot/
@@ -30,10 +40,10 @@ sources:
     license: Public domain in the US
     used_for: Cross-checking correspondences.
   - id: waite_pictorial_key
-    name: A. E. Waite, The Pictorial Key to the Tarot (1911)
-    url: https://www.gutenberg.org/ebooks/search/?query=pictorial+key+tarot
+    name: "A. E. Waite, The Illustrated Key to the Tarot (Project Gutenberg #43548)"
+    url: https://www.gutenberg.org/ebooks/43548
     license: Public domain in the US
-    used_for: Rider-Waite-Smith card tradition; all interpretations are original prose.
+    used_for: Card divinatory meanings.
   - id: unicode_symbols
     name: Unicode astrological symbols
     url: https://unicode.org/charts/

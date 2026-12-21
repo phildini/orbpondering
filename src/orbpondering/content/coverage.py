@@ -26,6 +26,27 @@ def _required(pack: ContentPack, kind: str) -> list[str]:
     return [str(value) for value in values]
 
 
+def _check_sources(
+    pack: ContentPack,
+    kind: str,
+    key: str,
+    sources: tuple[str, ...],
+    issues: list[CoverageIssue],
+) -> None:
+    if not sources:
+        issues.append(CoverageIssue(kind, key, "no source cited"))
+        return
+    for source_id in sources:
+        if source_id == "ai_generated":
+            issues.append(
+                CoverageIssue(kind, key, "AI-generated content is not allowed")
+            )
+        elif source_id not in pack.sources:
+            issues.append(
+                CoverageIssue(kind, key, f"unknown source: {source_id}")
+            )
+
+
 def _check_body(
     pack: ContentPack,
     kind: str,
@@ -40,6 +61,13 @@ def _check_body(
     body = getattr(entry, "body", "")
     if not body:
         issues.append(CoverageIssue(kind, str(key), f"{kind} entry has no body"))
+    _check_sources(
+        pack,
+        kind,
+        str(key),
+        getattr(entry, "sources", ()),
+        issues,
+    )
 
 
 def _check_card(
@@ -51,8 +79,7 @@ def _check_card(
         return
     if not card.upright:
         issues.append(CoverageIssue("card", key, "card has no upright text"))
-    if not card.reversed:
-        issues.append(CoverageIssue("card", key, "card has no reversed text"))
+    _check_sources(pack, "card", key, card.sources, issues)
 
 
 def _check_nested(
@@ -156,6 +183,19 @@ def check_coverage(pack: ContentPack) -> list[CoverageIssue]:
                     "spread_position", key, "missing spread-position text"
                 )
             )
+
+    if not pack.spread_positions_source:
+        issues.append(
+            CoverageIssue("spread_positions", "*", "no source cited")
+        )
+    else:
+        _check_sources(
+            pack,
+            "spread_positions",
+            "*",
+            (pack.spread_positions_source,),
+            issues,
+        )
 
     for key in _required(pack, "templates"):
         if not pack.templates.get(key):

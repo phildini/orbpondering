@@ -132,32 +132,6 @@ required:
   - waning_gibbous
   - last_quarter
   - waning_crescent
-  planet_in_sign:
-  - sun:aries
-  - moon:cancer
-  - mercury:gemini
-  - venus:taurus
-  - mars:aries
-  - jupiter:sagittarius
-  - saturn:capricorn
-  - uranus:aquarius
-  - neptune:pisces
-  - pluto:scorpio
-  planet_in_house:
-  - sun:1
-  - moon:4
-  - mercury:3
-  - venus:2
-  - mars:1
-  - jupiter:9
-  - saturn:10
-  - uranus:11
-  - neptune:12
-  - pluto:8
-  transit_themes:
-  - saturn:sun
-  - jupiter:moon
-  - mars:mars
   spread_positions:
   - Tarot of the Day:Theme
   - Three Card Spread:Past
@@ -173,17 +147,12 @@ required:
   - Celtic Cross:Environment
   - Celtic Cross:Hopes
   - Celtic Cross:Outcome
-  templates:
-  - opening
-  - card
-  - sky
-  - aspect
-  - journal
-  - affirmation
   sources:
+  - project
   - jpl_de440
   - astropy
   - jplephem
+  - meeus_astronomical_algorithms
   - iana_tzdata
   - golden_dawn_book_t
   - crowley_777

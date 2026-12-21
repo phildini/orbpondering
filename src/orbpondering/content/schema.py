@@ -26,6 +26,7 @@ class CardContent:
     prompt: str = ""
     yes_no: str = ""
     timing: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -38,6 +39,7 @@ class PlanetContent:
     themes: tuple[str, ...]
     retrograde: str = ""
     body: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -52,6 +54,7 @@ class SignContent:
     ruler: str
     keywords: tuple[str, ...]
     body: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -63,6 +66,7 @@ class HouseContent:
     natural_sign: str
     themes: tuple[str, ...]
     body: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -76,6 +80,7 @@ class AspectContent:
     nature: str
     keywords: tuple[str, ...]
     body: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -87,6 +92,7 @@ class MoonPhaseContent:
     angle: float
     keywords: tuple[str, ...]
     body: str = ""
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -118,4 +124,5 @@ class ContentPack:
     spread_positions: dict[str, dict[str, str]]
     templates: dict[str, tuple[str, ...]]
     sources: dict[str, Source]
+    spread_positions_source: str = ""
     manifest: dict[str, Any] = field(default_factory=dict)

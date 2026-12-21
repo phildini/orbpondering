@@ -8,7 +8,7 @@ class ReadingRequestSerializer(serializers.Serializer):
     lat = serializers.FloatField(default=0.0)
     lon = serializers.FloatField(default=0.0)
     house_system = serializers.ChoiceField(
-        choices=["whole_sign", "equal", "porphyry", "placidus"],
+        choices=["whole_sign", "equal", "porphyry"],
         default="whole_sign",
     )
     spread = serializers.ChoiceField(

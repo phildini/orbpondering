@@ -60,6 +60,8 @@ def dashboard(request):
         else:
             try:
                 house = HouseSystem(profile.house_system)
+                if house is HouseSystem.PLACIDUS:
+                    house = HouseSystem.WHOLE_SIGN
                 reading = tarot_draw_for_date(
                     d=d,
                     lat=profile.lat,

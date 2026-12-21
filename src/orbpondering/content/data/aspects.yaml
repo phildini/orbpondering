@@ -1,45 +1,46 @@
 aspects:
-  - id: conjunction
-    name: Conjunction
-    angle: 0
-    orb: 8
-    nature: intense
-    keywords: [fusion, emphasis, ignition]
-    body: >
-      A conjunction fuses two bodies into one weather system. The theme is
-      amplified, for better and for stranger.
-  - id: sextile
-    name: Sextile
-    angle: 60
-    orb: 6
-    nature: harmonious
-    keywords: [opportunity, exchange, ease]
-    body: >
-      A sextile is an open door. The energy moves easily if you take the step.
-  - id: square
-    name: Square
-    angle: 90
-    orb: 8
-    nature: tense
-    keywords: [friction, growth, action]
-    body: >
-      A square is a corner that asks for a turn. The friction is not a verdict;
-      it is a request to act.
-  - id: trine
-    name: Trine
-    angle: 120
-    orb: 8
-    nature: harmonious
-    keywords: [flow, support, talent]
-    body: >
-      A trine is a current running in your favor. Use it before it becomes
-      background noise.
-  - id: opposition
-    name: Opposition
-    angle: 180
-    orb: 8
-    nature: tense
-    keywords: [polarity, balance, relationship]
-    body: >
-      An opposition stretches a rope between two poles. The work is to hold both
-      ends without letting go of either.
+- id: conjunction
+  name: Conjunction
+  angle: 0
+  orb: 8
+  nature: intense
+  keywords: []
+  body: Conjunction is a 0° aspect with a 8° orb.
+  sources:
+  - project
+- id: sextile
+  name: Sextile
+  angle: 60
+  orb: 6
+  nature: harmonious
+  keywords: []
+  body: Sextile is a 60° aspect with a 6° orb.
+  sources:
+  - project
+- id: square
+  name: Square
+  angle: 90
+  orb: 8
+  nature: tense
+  keywords: []
+  body: Square is a 90° aspect with a 8° orb.
+  sources:
+  - project
+- id: trine
+  name: Trine
+  angle: 120
+  orb: 8
+  nature: harmonious
+  keywords: []
+  body: Trine is a 120° aspect with a 8° orb.
+  sources:
+  - project
+- id: opposition
+  name: Opposition
+  angle: 180
+  orb: 8
+  nature: tense
+  keywords: []
+  body: Opposition is a 180° aspect with a 8° orb.
+  sources:
+  - project

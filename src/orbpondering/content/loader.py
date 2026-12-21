@@ -64,6 +64,7 @@ def _load_cards(data_dir: Path) -> dict[str, CardContent]:
             prompt=str(item.get("prompt", "")),
             yes_no=str(item.get("yes_no", "")),
             timing=str(item.get("timing", "")),
+            sources=_tuple(item.get("sources")),
         )
     return cards
 
@@ -80,6 +81,7 @@ def _load_planets(data_dir: Path) -> dict[str, PlanetContent]:
             themes=_tuple(item.get("themes")),
             retrograde=str(item.get("retrograde", "")),
             body=str(item.get("body", "")),
+            sources=_tuple(item.get("sources")),
         )
     return planets
 
@@ -98,6 +100,7 @@ def _load_signs(data_dir: Path) -> dict[str, SignContent]:
             ruler=str(item.get("ruler", "")),
             keywords=_tuple(item.get("keywords")),
             body=str(item.get("body", "")),
+            sources=_tuple(item.get("sources")),
         )
     return signs
 
@@ -113,6 +116,7 @@ def _load_houses(data_dir: Path) -> dict[int, HouseContent]:
             natural_sign=str(item.get("natural_sign", "")),
             themes=_tuple(item.get("themes")),
             body=str(item.get("body", "")),
+            sources=_tuple(item.get("sources")),
         )
     return houses
 
@@ -130,6 +134,7 @@ def _load_aspects(data_dir: Path) -> dict[str, AspectContent]:
             nature=str(item.get("nature", "")),
             keywords=_tuple(item.get("keywords")),
             body=str(item.get("body", "")),
+            sources=_tuple(item.get("sources")),
         )
     return aspects
 
@@ -145,6 +150,7 @@ def _load_moon_phases(data_dir: Path) -> dict[str, MoonPhaseContent]:
             angle=float(item.get("angle", 0)),
             keywords=_tuple(item.get("keywords")),
             body=str(item.get("body", "")),
+            sources=_tuple(item.get("sources")),
         )
     return phases
 
@@ -194,6 +200,11 @@ def _load_spread_positions(data_dir: Path) -> dict[str, dict[str, str]]:
     }
 
 
+def _load_spread_source(data_dir: Path) -> str:
+    raw = _read_yaml(data_dir / "spread_positions.yaml")
+    return str(raw.get("source", ""))
+
+
 def _load_templates(data_dir: Path) -> dict[str, tuple[str, ...]]:
     raw = _read_yaml(data_dir / "templates.yaml")
     templates = raw.get("templates", {})
@@ -227,5 +238,6 @@ def load_pack(path: Path | str | None = None) -> ContentPack:
         spread_positions=_load_spread_positions(data_dir),
         templates=_load_templates(data_dir),
         sources=_load_sources(data_dir),
+        spread_positions_source=_load_spread_source(data_dir),
         manifest=manifest,
     )
