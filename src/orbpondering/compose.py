@@ -11,8 +11,6 @@ from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
 
-from orbpondering.education.content import ELEMENT_MEANINGS
-
 if TYPE_CHECKING:
     from orbpondering.content.schema import ContentPack
     from orbpondering.models import CardPosition, Chart, TarotReading
@@ -104,11 +102,9 @@ def compose_reading(
     sections: list[ComposedSection] = []
 
     chart = reading.chart
-    element = chart.dominant_element if chart is not None else "the sky"
-    element_text = _sentence(ELEMENT_MEANINGS.get(element, ""))
+    element = chart.dominant_element if chart is not None else ""
     phase_id = moon_phase_id(chart)
-    phase = pack.moon_phases.get(phase_id)
-    phase_name = phase.name if phase is not None else phase_id.replace("_", " ")
+    phase_name = phase_id.replace("_", " ").title()
     location_text = _location_text(reading, location)
 
     opening = (
@@ -163,37 +159,22 @@ def compose_reading(
             ComposedSection(f"{position.position_label}: {card_name}", body)
         )
 
-    sky_parts = [
-        f"Dominant element: {element}.",
-        element_text,
-        f"Moon phase: {phase_name}.",
-    ]
-    if phase is not None:
-        sky_parts.append(_sentence(phase.body))
-        if not phase.sources:
-            missing.append(f"moon_phase_source:{phase_id}")
+    sky_parts = []
+    if element:
+        sky_parts.append(f"Dominant element: {element}.")
+    sky_parts.append(f"Moon phase: {phase_name}.")
     sections.append(
-        ComposedSection("The Sky", " ".join(part for part in sky_parts if part))
+        ComposedSection("The Sky", " ".join(sky_parts))
     )
 
     if reading.aspects:
         aspect = min(reading.aspects, key=lambda item: item.orb)
-        aspect_key = aspect.aspect_type.name.lower()
-        aspect_content = pack.aspects.get(aspect_key)
-        aspect_name = (
-            aspect_content.name if aspect_content is not None else aspect_key
-        )
-        aspect_body = (
-            aspect_content.body if aspect_content is not None else ""
-        )
-        if aspect_content is None:
-            missing.append(f"aspect:{aspect_key}")
-        elif not aspect_content.sources:
-            missing.append(f"aspect_source:{aspect_key}")
+        aspect_name = aspect.aspect_type.name.replace("_", " ").title()
+        angle, _ = aspect.aspect_type.value
         body = (
             f"{aspect.transit_body} {aspect_name} {aspect.natal_body} "
-            f"(orb {aspect.orb:.1f}°). {_sentence(aspect_body)}"
-        ).strip()
+            f"(orb {aspect.orb:.1f}°, exact angle {angle:g}°)."
+        )
         sections.append(ComposedSection("The Aspect", body))
 
     return ComposedReading(

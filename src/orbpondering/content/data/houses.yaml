@@ -4,82 +4,59 @@ houses:
   natural_sign: aries
   themes: []
   body: Self, identity, physical body, first impressions
-  sources:
-  - project
 - number: 2
   name: Resources
   natural_sign: taurus
   themes: []
   body: Resources, possessions, self-worth, values
-  sources:
-  - project
 - number: 3
   name: Communication
   natural_sign: gemini
   themes: []
   body: Communication, siblings, short trips, learning
-  sources:
-  - project
 - number: 4
   name: Home
   natural_sign: cancer
   themes: []
   body: Home, family, roots, private life
-  sources:
-  - project
 - number: 5
   name: Creativity
   natural_sign: leo
   themes: []
   body: Creativity, romance, children, self-expression
-  sources:
-  - project
 - number: 6
   name: Health
   natural_sign: virgo
   themes: []
   body: Daily routines, health, service, work
-  sources:
-  - project
 - number: 7
   name: Partnership
   natural_sign: libra
   themes: []
   body: Partnerships, contracts, open enemies, marriage
-  sources:
-  - project
 - number: 8
   name: Transformation
   natural_sign: scorpio
   themes: []
   body: Transformation, shared resources, death/rebirth, taboos
-  sources:
-  - project
 - number: 9
   name: Philosophy
   natural_sign: sagittarius
   themes: []
   body: Higher learning, philosophy, travel, spirituality
-  sources:
-  - project
 - number: 10
   name: Career
   natural_sign: capricorn
   themes: []
   body: Career, public image, authority, life direction
-  sources:
-  - project
 - number: 11
   name: Community
   natural_sign: aquarius
   themes: []
   body: Friendships, groups, hopes, future vision
-  sources:
-  - project
 - number: 12
   name: Subconscious
   natural_sign: pisces
   themes: []
   body: Subconscious, retreat, secrets, endings
-  sources:
-  - project
+source: orbpondering_original

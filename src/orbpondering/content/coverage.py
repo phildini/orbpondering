@@ -41,6 +41,12 @@ def _check_sources(
             issues.append(
                 CoverageIssue(kind, key, "AI-generated content is not allowed")
             )
+        elif source_id == "project":
+            issues.append(
+                CoverageIssue(
+                    kind, key, "use a specific source, not 'project'"
+                )
+            )
         elif source_id not in pack.sources:
             issues.append(
                 CoverageIssue(kind, key, f"unknown source: {source_id}")

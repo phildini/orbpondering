@@ -80,30 +80,6 @@ required:
   - knight_of_pentacles
   - queen_of_pentacles
   - king_of_pentacles
-  planets:
-  - sun
-  - moon
-  - mercury
-  - venus
-  - mars
-  - jupiter
-  - saturn
-  - uranus
-  - neptune
-  - pluto
-  signs:
-  - aries
-  - taurus
-  - gemini
-  - cancer
-  - leo
-  - virgo
-  - libra
-  - scorpio
-  - sagittarius
-  - capricorn
-  - aquarius
-  - pisces
   houses:
   - 1
   - 2
@@ -117,21 +93,6 @@ required:
   - 10
   - 11
   - 12
-  aspects:
-  - conjunction
-  - sextile
-  - square
-  - trine
-  - opposition
-  moon_phases:
-  - new_moon
-  - waxing_crescent
-  - first_quarter
-  - waxing_gibbous
-  - full_moon
-  - waning_gibbous
-  - last_quarter
-  - waning_crescent
   spread_positions:
   - Tarot of the Day:Theme
   - Three Card Spread:Past
@@ -148,7 +109,7 @@ required:
   - Celtic Cross:Hopes
   - Celtic Cross:Outcome
   sources:
-  - project
+  - orbpondering_original
   - jpl_de440
   - astropy
   - jplephem

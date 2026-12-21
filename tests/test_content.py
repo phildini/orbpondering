@@ -15,12 +15,13 @@ def test_core_pack_loads():
     assert "sun" in pack.planets
     assert 1 in pack.houses
     assert "Tarot of the Day" in pack.spread_positions
-    assert pack.spread_positions_source == "project"
+    assert pack.spread_positions_source == "orbpondering_original"
     assert len(pack.cards) == 78
     assert "jpl_de440" in pack.sources
     assert pack.sources["jpl_de440"].license
     assert pack.sources["golden_dawn_book_t"].used_for
-    assert "project" in pack.sources
+    assert "orbpondering_original" in pack.sources
+    assert "project" not in pack.sources
 
 
 def test_core_pack_coverage_is_complete():
@@ -55,6 +56,18 @@ def test_coverage_requires_card_source():
     issues = check_coverage(pack)
     assert any(
         issue.kind == "card" and issue.key == "the_fool" for issue in issues
+    )
+
+
+def test_coverage_rejects_project_placeholder():
+    pack = load_pack()
+    pack.cards["the_fool"] = replace(
+        pack.cards["the_fool"], sources=("project",)
+    )
+    issues = check_coverage(pack)
+    assert any(
+        issue.kind == "card" and "project" in issue.message
+        for issue in issues
     )
 
 

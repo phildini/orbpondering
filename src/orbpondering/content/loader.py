@@ -107,16 +107,20 @@ def _load_signs(data_dir: Path) -> dict[str, SignContent]:
 
 def _load_houses(data_dir: Path) -> dict[int, HouseContent]:
     raw = _read_yaml(data_dir / "houses.yaml")
+    default_source = str(raw.get("source", ""))
     houses: dict[int, HouseContent] = {}
     for item in raw.get("houses", []):
         number = int(item["number"])
+        sources = _tuple(item.get("sources")) or (
+            (default_source,) if default_source else ()
+        )
         houses[number] = HouseContent(
             number=number,
             name=str(item.get("name", f"House {number}")),
             natural_sign=str(item.get("natural_sign", "")),
             themes=_tuple(item.get("themes")),
             body=str(item.get("body", "")),
-            sources=_tuple(item.get("sources")),
+            sources=sources,
         )
     return houses
 

@@ -1,9 +1,9 @@
 sources:
-  - id: project
-    name: Orbpondering project authors
-    url: https://github.com/phildini/orbpondering
-    license: BSD-3-Clause (code); original project content
-    used_for: Card keywords and education text authored by the project.
+  - id: orbpondering_original
+    name: Orbpondering original content
+    url: https://github.com/phildini/orbpondering/commit/6b1c606
+    license: Original project content (code under BSD-3-Clause)
+    used_for: Human-authored house and spread-position meanings from the project's education content.
   - id: jpl_de440
     name: NASA/JPL DE440/DE441 planetary ephemeris
     url: https://ssd.jpl.nasa.gov/planets/eph_export.html

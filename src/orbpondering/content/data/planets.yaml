@@ -2,80 +2,30 @@ planets:
 - id: sun
   name: Sun
   symbol: ☉
-  themes: []
-  retrograde: ''
-  body: Core identity, ego, vitality, creative force
-  sources:
-  - project
 - id: moon
   name: Moon
   symbol: ☽
-  themes: []
-  retrograde: ''
-  body: Emotions, subconscious, habits, nurturing
-  sources:
-  - project
 - id: mercury
   name: Mercury
   symbol: ☿
-  themes: []
-  retrograde: ''
-  body: Communication, intellect, logic, movement
-  sources:
-  - project
 - id: venus
   name: Venus
   symbol: ♀
-  themes: []
-  retrograde: ''
-  body: Love, beauty, values, harmony, attraction
-  sources:
-  - project
 - id: mars
   name: Mars
   symbol: ♂
-  themes: []
-  retrograde: ''
-  body: Action, drive, aggression, energy, desire
-  sources:
-  - project
 - id: jupiter
   name: Jupiter
   symbol: ♃
-  themes: []
-  retrograde: ''
-  body: Expansion, abundance, luck, philosophy
-  sources:
-  - project
 - id: saturn
   name: Saturn
   symbol: ♄
-  themes: []
-  retrograde: ''
-  body: Structure, discipline, limitation, responsibility
-  sources:
-  - project
 - id: uranus
   name: Uranus
   symbol: ♅
-  themes: []
-  retrograde: ''
-  body: Innovation, sudden change, technology, rebellion
-  sources:
-  - project
 - id: neptune
   name: Neptune
   symbol: ♆
-  themes: []
-  retrograde: ''
-  body: Dreams, illusion, spirituality, creativity, dissolution
-  sources:
-  - project
 - id: pluto
   name: Pluto
   symbol: ♇
-  themes: []
-  retrograde: ''
-  body: Transformation, power, regeneration, depth
-  sources:
-  - project
