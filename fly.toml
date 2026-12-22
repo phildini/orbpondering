@@ -12,8 +12,6 @@ primary_region = 'ord'
 [env]
   DJANGO_DB_PATH = '/data/orbpondering.db'
   DJANGO_DEBUG = 'false'
-  DJANGO_SECRET_KEY = ''
-  ORBPONDERING_API_KEY = ''
   SITE_DOMAIN = 'orbponder.ing'
   XDG_CACHE_HOME = '/data/cache'
 
