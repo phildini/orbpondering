@@ -91,25 +91,17 @@ STAGEDOOR_SITE_NAME = "Orbpondering"
 STAGEDOOR_DISABLE_USER_CREATION = False
 
 # --- Admin SSO via Pocket ID (social-app-django) ---
-OIDC_OP_BASE_URL = os.environ.get(
-    "OIDC_OP_BASE_URL", "https://auth.galaxybrain.co"
-)
 OIDC_ADMIN_EMAILS = [
     email.strip().lower()
     for email in os.environ.get("OIDC_ADMIN_EMAILS", "").split(",")
     if email.strip()
 ]
-SOCIAL_AUTH_URL_NAMESPACE = "social"
-SOCIAL_AUTH_OIDC_OIDC_ENDPOINT = OIDC_OP_BASE_URL
+SOCIAL_AUTH_OIDC_OIDC_ENDPOINT = os.environ.get(
+    "OIDC_OP_BASE_URL", "https://auth.galaxybrain.co"
+)
 SOCIAL_AUTH_OIDC_KEY = os.environ.get("OIDC_RP_CLIENT_ID", "")
 SOCIAL_AUTH_OIDC_SECRET = os.environ.get("OIDC_RP_CLIENT_SECRET", "")
-SOCIAL_AUTH_OIDC_AUTHORIZATION_URL = f"{OIDC_OP_BASE_URL}/authorize"
-SOCIAL_AUTH_OIDC_ACCESS_TOKEN_URL = f"{OIDC_OP_BASE_URL}/api/oidc/token"
-SOCIAL_AUTH_OIDC_USERINFO_URL = f"{OIDC_OP_BASE_URL}/api/oidc/userinfo"
-SOCIAL_AUTH_OIDC_JWKS_URI = f"{OIDC_OP_BASE_URL}/.well-known/jwks.json"
-SOCIAL_AUTH_OIDC_ID_TOKEN_ISSUER = OIDC_OP_BASE_URL
 SOCIAL_AUTH_OIDC_USE_PKCE = True
-SOCIAL_AUTH_OIDC_WHITELISTED_EMAILS = OIDC_ADMIN_EMAILS
 SOCIAL_AUTH_REDIRECT_IS_HTTPS = not DEBUG
 SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/admin/"
 SOCIAL_AUTH_LOGIN_ERROR_URL = "/oidc/denied/"

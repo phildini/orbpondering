@@ -7,6 +7,7 @@ from django.contrib.auth import get_user_model
 from django.contrib.sessions.backends.db import SessionStore
 from django.http import HttpResponse
 from django.test import RequestFactory
+from social_core.backends.open_id_connect import OpenIdConnectAuth
 from social_core.exceptions import AuthPolicyError
 
 from orbpondering_web.accounts.oidc import (
@@ -21,7 +22,6 @@ def _configure(settings) -> None:
     settings.SOCIAL_AUTH_OIDC_KEY = "test-client"
     settings.SOCIAL_AUTH_OIDC_SECRET = "test-secret"
     settings.OIDC_ADMIN_EMAILS = ["admin@example.com"]
-    settings.SOCIAL_AUTH_OIDC_WHITELISTED_EMAILS = ["admin@example.com"]
 
 
 def test_admin_login_renders_social_auth_form(client, settings):
@@ -106,8 +106,25 @@ def test_grant_admin(db):
     assert user.is_superuser
 
 
-def test_social_auth_begin_redirects_to_pocket_id(client, settings, db):
+def test_social_auth_begin_redirects_to_pocket_id(
+    client, settings, db, monkeypatch
+):
     _configure(settings)
+    monkeypatch.setattr(
+        OpenIdConnectAuth,
+        "oidc_config",
+        lambda self: {
+            "issuer": "https://auth.galaxybrain.co",
+            "authorization_endpoint": "https://auth.galaxybrain.co/authorize",
+            "token_endpoint": "https://auth.galaxybrain.co/api/oidc/token",
+            "userinfo_endpoint": "https://auth.galaxybrain.co/api/oidc/userinfo",
+            "jwks_uri": "https://auth.galaxybrain.co/.well-known/jwks.json",
+            "token_endpoint_auth_methods_supported": [
+                "client_secret_basic",
+                "client_secret_post",
+            ],
+        },
+    )
     response = client.post("/social-auth/login/oidc/", {"next": "/admin/"})
     assert response.status_code == 302
     location = response.url
