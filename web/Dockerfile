@@ -22,8 +22,8 @@ RUN uv sync --no-dev
 # Build Tailwind CSS
 RUN npm install && npm run build
 
-# Collect static files
-RUN uv run python manage.py collectstatic --noinput
+# Collect static files (production storage, so the manifest is generated)
+RUN DJANGO_DEBUG=false uv run python manage.py collectstatic --noinput
 
 # Ensure cache directory exists (for XDG_CACHE_HOME fallback)
 RUN mkdir -p /data/cache
