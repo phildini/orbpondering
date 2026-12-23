@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continue to Pocket ID</title>
+</head>
+<body>
+  <form id="oidc-login" method="post" action="{% url 'social:begin' 'oidc' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button type="submit">Continue to Pocket ID</button>
+  </form>
+  <script>document.getElementById("oidc-login").submit();</script>
+</body>
+</html>
