@@ -51,7 +51,6 @@ MIDDLEWARE = [
     "orbpondering_web.api.auth.APIKeyMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
-    "orbpondering_web.accounts.oidc.AdminOIDCMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "social_django.middleware.SocialAuthExceptionMiddleware",
 ]
@@ -90,29 +89,40 @@ LOGOUT_REDIRECT_URL = "/"
 STAGEDOOR_SITE_NAME = "Orbpondering"
 STAGEDOOR_DISABLE_USER_CREATION = False
 
-# --- Admin SSO via Pocket ID (social-app-django) ---
-OIDC_ADMIN_EMAILS = [
-    email.strip().lower()
-    for email in os.environ.get("OIDC_ADMIN_EMAILS", "").split(",")
-    if email.strip()
-]
+# --- Staff OIDC login (social-app-django / Pocket ID) ---
 SOCIAL_AUTH_OIDC_OIDC_ENDPOINT = os.environ.get(
-    "OIDC_OP_BASE_URL", "https://auth.galaxybrain.co"
+    "OIDC_ENDPOINT", "https://auth.galaxybrain.co"
 )
-SOCIAL_AUTH_OIDC_KEY = os.environ.get("OIDC_RP_CLIENT_ID", "")
-SOCIAL_AUTH_OIDC_SECRET = os.environ.get("OIDC_RP_CLIENT_SECRET", "")
+SOCIAL_AUTH_OIDC_KEY = os.environ.get("OIDC_CLIENT_ID", "")
+SOCIAL_AUTH_OIDC_SECRET = os.environ.get("OIDC_CLIENT_SECRET", "")
+SOCIAL_AUTH_OIDC_AUTHORIZATION_URL = os.environ.get("OIDC_AUTHORIZATION_URL", "")
+SOCIAL_AUTH_OIDC_ACCESS_TOKEN_URL = os.environ.get("OIDC_TOKEN_URL", "")
+SOCIAL_AUTH_OIDC_USERINFO_URL = os.environ.get("OIDC_USERINFO_URL", "")
+SOCIAL_AUTH_OIDC_JWKS_URI = os.environ.get("OIDC_JWKS_URL", "")
+SOCIAL_AUTH_OIDC_SCOPE = ["openid", "email", "profile", "groups"]
+SOCIAL_AUTH_OIDC_IGNORE_DEFAULT_SCOPE = True
+SOCIAL_AUTH_OIDC_GROUPS_KEY = "groups"
+SOCIAL_AUTH_OIDC_GROUPS_MISSING_AS_EMPTY = True
 SOCIAL_AUTH_OIDC_USE_PKCE = True
+SOCIAL_AUTH_TRAILING_SLASH = False
 SOCIAL_AUTH_REDIRECT_IS_HTTPS = not DEBUG
+SOCIAL_AUTH_SANITIZE_REDIRECTS = True
 SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/admin/"
-SOCIAL_AUTH_LOGIN_ERROR_URL = "/oidc/denied/"
+SOCIAL_AUTH_NEW_USER_REDIRECT_URL = "/admin/"
+SOCIAL_AUTH_NEW_ASSOCIATION_REDIRECT_URL = "/admin/"
+SOCIAL_AUTH_LOGIN_ERROR_URL = "/"
+OIDC_ADMIN_GROUPS = [
+    group.strip()
+    for group in os.environ.get("OIDC_ADMIN_GROUPS", "admins").split(",")
+    if group.strip()
+]
 SOCIAL_AUTH_PIPELINE = (
     "social_core.pipeline.social_auth.social_details",
     "social_core.pipeline.social_auth.social_names",
     "social_core.pipeline.social_auth.social_uid",
     "social_core.pipeline.social_auth.auth_allowed",
-    "orbpondering_web.accounts.oidc.require_admin_email",
-    "social_core.pipeline.social_auth.associate_by_email",
     "social_core.pipeline.social_auth.social_user",
+    "social_core.pipeline.social_auth.associate_by_email",
     "social_core.pipeline.user.get_username",
     "social_core.pipeline.user.create_user",
     "social_core.pipeline.social_auth.associate_user",

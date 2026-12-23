@@ -1,115 +1,22 @@
-"""Tests for Pocket ID admin SSO via social-app-django."""
+"""Tests for staff OIDC login via social-app-django."""
 
 from urllib.parse import parse_qs, urlparse
 
 import pytest
 from django.contrib.auth import get_user_model
-from django.contrib.sessions.backends.db import SessionStore
-from django.http import HttpResponse
-from django.test import RequestFactory
 from social_core.backends.open_id_connect import OpenIdConnectAuth
-from social_core.exceptions import AuthPolicyError
+from social_core.pipeline.social_auth import associate_by_email
 
-from orbpondering_web.accounts.oidc import (
-    ADMIN_OIDC_SESSION_KEY,
-    AdminOIDCMiddleware,
-    grant_admin,
-    require_admin_email,
-)
+from orbpondering_web.accounts.oidc import grant_admin
 
 
 def _configure(settings) -> None:
     settings.SOCIAL_AUTH_OIDC_KEY = "test-client"
     settings.SOCIAL_AUTH_OIDC_SECRET = "test-secret"
-    settings.OIDC_ADMIN_EMAILS = ["admin@example.com"]
+    settings.OIDC_ADMIN_GROUPS = ["admins"]
 
 
-def test_admin_login_renders_social_auth_form(client, settings):
-    _configure(settings)
-    response = client.get("/admin/login/")
-    assert response.status_code == 200
-    html = response.content.decode()
-    assert 'action="/social-auth/login/oidc/"' in html
-    assert 'name="next" value="/admin/"' in html
-    assert "csrfmiddlewaretoken" in html
-
-
-def test_admin_login_503_when_unconfigured(client, settings):
-    settings.SOCIAL_AUTH_OIDC_KEY = ""
-    settings.SOCIAL_AUTH_OIDC_SECRET = ""
-    response = client.get("/admin/login/")
-    assert response.status_code == 503
-
-
-def test_admin_requires_oidc_session(client, settings, db):
-    _configure(settings)
-    user = get_user_model().objects.create_user(
-        username="stagedoor-admin", email="admin@example.com", is_staff=True
-    )
-    client.force_login(user)
-    response = client.get("/admin/")
-    assert response.status_code == 302
-    assert response.url == "/admin/login/"
-    session = client.session
-    session[ADMIN_OIDC_SESSION_KEY] = True
-    session.save()
-    response = client.get("/admin/")
-    assert response.status_code == 200
-
-
-def test_require_admin_email_allows_allowlisted(settings):
-    _configure(settings)
-    assert (
-        require_admin_email(
-            backend=None,
-            details={"email": "admin@example.com"},
-            response={"email_verified": True},
-        )
-        is None
-    )
-
-
-@pytest.mark.parametrize(
-    "details,response",
-    [
-        ({"email": "other@example.com"}, {"email_verified": True}),
-        ({"email": "admin@example.com"}, {"email_verified": False}),
-        ({}, {"email_verified": True}),
-    ],
-)
-def test_require_admin_email_rejects(settings, details, response):
-    _configure(settings)
-    with pytest.raises(AuthPolicyError):
-        require_admin_email(backend=None, details=details, response=response)
-
-
-def test_require_admin_email_rejects_empty_allowlist(settings):
-    _configure(settings)
-    settings.OIDC_ADMIN_EMAILS = []
-    with pytest.raises(AuthPolicyError):
-        require_admin_email(
-            backend=None,
-            details={"email": "admin@example.com"},
-            response={"email_verified": True},
-        )
-
-
-def test_grant_admin(db):
-    user = get_user_model().objects.create_user(
-        username="oidc-admin", email="admin@example.com"
-    )
-    assert not user.is_staff
-    assert not user.is_superuser
-    grant_admin(backend=None, user=user)
-    user.refresh_from_db()
-    assert user.is_staff
-    assert user.is_superuser
-
-
-def test_social_auth_begin_redirects_to_pocket_id(
-    client, settings, db, monkeypatch
-):
-    _configure(settings)
+def _mock_oidc_config(monkeypatch) -> None:
     monkeypatch.setattr(
         OpenIdConnectAuth,
         "oidc_config",
@@ -125,38 +32,125 @@ def test_social_auth_begin_redirects_to_pocket_id(
             ],
         },
     )
-    response = client.post("/social-auth/login/oidc/", {"next": "/admin/"})
+
+
+@pytest.mark.parametrize("method", ["get", "post"])
+def test_oidc_begin_redirects_to_provider(
+    client, settings, db, monkeypatch, method
+):
+    _configure(settings)
+    _mock_oidc_config(monkeypatch)
+    if method == "get":
+        response = client.get("/login/oidc")
+    else:
+        response = client.post("/login/oidc", {"next": "/admin/"})
     assert response.status_code == 302
     location = response.url
     assert location.startswith("https://auth.galaxybrain.co/authorize?")
     query = parse_qs(urlparse(location).query)
     assert query["client_id"] == ["test-client"]
     assert query["response_type"] == ["code"]
-    assert set(query["scope"][0].split()) == {"openid", "email", "profile"}
+    assert set(query["scope"][0].split()) == {
+        "openid",
+        "email",
+        "profile",
+        "groups",
+    }
     assert query["code_challenge_method"] == ["S256"]
-    assert query["redirect_uri"][0].endswith("/social-auth/complete/oidc/")
+    assert "code_challenge" in query
+    assert query["redirect_uri"][0].endswith("/complete/oidc")
     assert "state" in query
     assert "nonce" in query
 
 
-def test_oidc_denied_view(client):
-    response = client.get("/oidc/denied/")
-    assert response.status_code == 403
+def test_admin_login_redirects_to_oidc_when_configured(client, settings):
+    _configure(settings)
+    response = client.get("/admin/login/?next=/admin/accounts/")
+    assert response.status_code == 302
+    parsed = urlparse(response.url)
+    assert parsed.path == "/login/oidc"
+    assert parse_qs(parsed.query) == {"next": ["/admin/accounts/"]}
 
 
-def test_pipeline_contains_admin_steps(settings):
-    assert "orbpondering_web.accounts.oidc.require_admin_email" in settings.SOCIAL_AUTH_PIPELINE
-    assert "social_core.pipeline.social_auth.associate_by_email" in settings.SOCIAL_AUTH_PIPELINE
-    assert "orbpondering_web.accounts.oidc.grant_admin" in settings.SOCIAL_AUTH_PIPELINE
+def test_admin_login_renders_django_login_when_unconfigured(client, settings, db):
+    settings.SOCIAL_AUTH_OIDC_KEY = ""
+    settings.SOCIAL_AUTH_OIDC_SECRET = ""
+    response = client.get("/admin/login/")
+    assert response.status_code == 200
+    assert "csrfmiddlewaretoken" in response.content.decode()
 
 
-def test_middleware_marks_oidc_callback_session(db):
+def test_pipeline_contains_required_steps(settings):
+    pipeline = settings.SOCIAL_AUTH_PIPELINE
+    assert "social_core.pipeline.social_auth.associate_by_email" in pipeline
+    assert "orbpondering_web.accounts.oidc.grant_admin" in pipeline
+    assert pipeline.index("orbpondering_web.accounts.oidc.grant_admin") > pipeline.index(
+        "social_core.pipeline.user.create_user"
+    )
+
+
+class _GroupsBackend:
+    def __init__(self, groups):
+        self.groups = groups
+
+    def get_user_groups(self, response):
+        return self.groups
+
+
+def test_grant_admin_upgrades_existing_admin_user(db, settings):
+    _configure(settings)
     user = get_user_model().objects.create_user(
         username="oidc-admin", email="admin@example.com"
     )
-    request = RequestFactory().get("/social-auth/complete/oidc/")
-    request.user = user
-    request.session = SessionStore()
-    middleware = AdminOIDCMiddleware(lambda req: HttpResponse("ok"))
-    middleware(request)
-    assert request.session.get(ADMIN_OIDC_SESSION_KEY) is True
+    assert not user.is_staff
+    assert not user.is_superuser
+    grant_admin(backend=_GroupsBackend(["admins"]), user=user)
+    user.refresh_from_db()
+    assert user.is_staff
+    assert user.is_superuser
+
+
+def test_grant_admin_leaves_non_admin_user_unchanged(db, settings):
+    _configure(settings)
+    user = get_user_model().objects.create_user(
+        username="oidc-user", email="user@example.com"
+    )
+    grant_admin(backend=_GroupsBackend(["users"]), user=user)
+    user.refresh_from_db()
+    assert not user.is_staff
+    assert not user.is_superuser
+
+
+def test_grant_admin_upgrades_fresh_admin_user(db, settings):
+    _configure(settings)
+    user = get_user_model().objects.create_user(
+        username="new-admin", email="new-admin@example.com"
+    )
+    grant_admin(backend=_GroupsBackend(["admins", "other"]), user=user)
+    user.refresh_from_db()
+    assert user.is_staff
+    assert user.is_superuser
+
+
+def test_pipeline_adopts_existing_user_by_email(db):
+    user = get_user_model().objects.create_user(
+        username="existing", email="person@example.com"
+    )
+
+    class _UserStorage:
+        def get_users_by_email(self, email):
+            return [user] if email == "person@example.com" else []
+
+    class _Storage:
+        user = _UserStorage()
+
+    class _Strategy:
+        storage = _Storage()
+
+    class _Backend:
+        strategy = _Strategy()
+
+    result = associate_by_email(
+        backend=_Backend(), details={"email": "person@example.com"}
+    )
+    assert result == {"user": user, "is_new": False}
