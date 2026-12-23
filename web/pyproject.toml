@@ -13,6 +13,7 @@ dependencies = [
     "django-anymail>=12.0",
     "stripe>=15.0",
     "orbpondering",
+    "social-auth-app-django>=8.3.0",
 ]
 
 [tool.uv]

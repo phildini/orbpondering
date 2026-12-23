@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "corsheaders",
     "anymail",
+    "social_django",
     "orbpondering_web.accounts",
     "orbpondering_web.api",
     "orbpondering_web.frontend",
@@ -50,7 +51,9 @@ MIDDLEWARE = [
     "orbpondering_web.api.auth.APIKeyMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "orbpondering_web.accounts.oidc.AdminOIDCMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
+    "social_django.middleware.SocialAuthExceptionMiddleware",
 ]
 
 ROOT_URLCONF = "orbpondering_web.urls"
@@ -75,6 +78,7 @@ WSGI_APPLICATION = "orbpondering_web.wsgi.application"
 AUTHENTICATION_BACKENDS = [
     "stagedoor.backends.EmailTokenBackend",
     "django.contrib.auth.backends.ModelBackend",
+    "social_core.backends.open_id_connect.OpenIdConnectAuth",
 ]
 
 SITE_ID = 1
@@ -85,6 +89,37 @@ LOGOUT_REDIRECT_URL = "/"
 
 STAGEDOOR_SITE_NAME = "Orbpondering"
 STAGEDOOR_DISABLE_USER_CREATION = False
+
+# --- Admin SSO via Pocket ID (social-app-django) ---
+OIDC_ADMIN_EMAILS = [
+    email.strip().lower()
+    for email in os.environ.get("OIDC_ADMIN_EMAILS", "").split(",")
+    if email.strip()
+]
+SOCIAL_AUTH_OIDC_OIDC_ENDPOINT = os.environ.get(
+    "OIDC_OP_BASE_URL", "https://auth.galaxybrain.co"
+)
+SOCIAL_AUTH_OIDC_KEY = os.environ.get("OIDC_RP_CLIENT_ID", "")
+SOCIAL_AUTH_OIDC_SECRET = os.environ.get("OIDC_RP_CLIENT_SECRET", "")
+SOCIAL_AUTH_OIDC_USE_PKCE = True
+SOCIAL_AUTH_REDIRECT_IS_HTTPS = not DEBUG
+SOCIAL_AUTH_LOGIN_REDIRECT_URL = "/admin/"
+SOCIAL_AUTH_LOGIN_ERROR_URL = "/oidc/denied/"
+SOCIAL_AUTH_PIPELINE = (
+    "social_core.pipeline.social_auth.social_details",
+    "social_core.pipeline.social_auth.social_names",
+    "social_core.pipeline.social_auth.social_uid",
+    "social_core.pipeline.social_auth.auth_allowed",
+    "orbpondering_web.accounts.oidc.require_admin_email",
+    "social_core.pipeline.social_auth.associate_by_email",
+    "social_core.pipeline.social_auth.social_user",
+    "social_core.pipeline.user.get_username",
+    "social_core.pipeline.user.create_user",
+    "social_core.pipeline.social_auth.associate_user",
+    "social_core.pipeline.social_auth.load_extra_data",
+    "social_core.pipeline.user.user_details",
+    "orbpondering_web.accounts.oidc.grant_admin",
+)
 
 ORB_PRICE_CENTS = 499
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY", "")
