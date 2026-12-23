@@ -115,6 +115,23 @@ options:
                         Birth longitude
 ```
 
+## Staff OIDC Login (Web App)
+
+The Django admin uses Pocket ID via `social-app-django`:
+
+- Login entrypoint: `/login/oidc`
+- OIDC redirect/completion URI: `<app-url>/complete/oidc`
+- `/admin/login/` redirects to `/login/oidc` when OIDC is configured, otherwise falls back to Django's login form.
+
+Environment variables:
+
+- `OIDC_ENDPOINT` (default `https://auth.galaxybrain.co`)
+- `OIDC_CLIENT_ID`, `OIDC_CLIENT_SECRET`
+- `OIDC_AUTHORIZATION_URL`, `OIDC_TOKEN_URL`, `OIDC_USERINFO_URL`, `OIDC_JWKS_URL` (optional overrides)
+- `OIDC_ADMIN_GROUPS` (comma-separated, default `admins`; members get Django staff + superuser)
+
+OIDC identities are associated with existing Django users by email, and non-admin users can still sign in as normal users.
+
 ## Development
 
 To develop orbpondering, clone the repository and install in development mode:
