@@ -2,13 +2,13 @@
 
 from django.contrib import admin
 
-from .models import ReadingHistory, SavedProfile, UserProfile
+from .models import JournalEntry, ReadingHistory, SavedProfile, UserProfile
 
 
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ["user", "subscription_status"]
-    list_filter = ["subscription_status"]
+    list_display = ["user", "subscription_status", "daily_orb"]
+    list_filter = ["subscription_status", "daily_orb"]
     search_fields = ["user__email"]
     readonly_fields = ["created_at", "updated_at"]
 
@@ -25,3 +25,9 @@ class ReadingHistoryAdmin(admin.ModelAdmin):
     list_display = ["user", "date", "created_at"]
     search_fields = ["user__email"]
     date_hierarchy = "date"
+
+
+@admin.register(JournalEntry)
+class JournalEntryAdmin(admin.ModelAdmin):
+    list_display = ["user", "reading", "updated_at"]
+    search_fields = ["user__email", "note"]

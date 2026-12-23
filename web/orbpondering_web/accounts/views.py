@@ -1,36 +1,17 @@
-"""Account views: dashboard, settings, profiles, pricing."""
+"""Account views: dashboard, settings, profiles, pricing, journal."""
 
+from collections import Counter
 from datetime import date, timedelta
+from typing import Any
 
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from orbpondering.constants import HouseSystem
 from orbpondering.draw import tarot_draw_for_date
 
-from .models import ReadingHistory, SavedProfile
-
-
-def _reading_to_card_summary(rd):
-    """Extract a card summary from a reading dict for template display."""
-    positions = rd.get("positions", [])
-    cards = []
-    for p in positions:
-        card = p.get("card", {})
-        cards.append(
-            {
-                "name": card.get("name", "?"),
-                "arcana": card.get("arcana", ""),
-                "element": card.get("element", ""),
-                "upright": card.get("upright", True),
-                "label": p.get("label", ""),
-            }
-        )
-    return {
-        "spread": rd.get("spread", {}).get("name", "Reading"),
-        "seed": rd.get("seed", ""),
-        "cards": cards,
-    }
+from .models import JournalEntry, ReadingHistory, SavedProfile
+from .summaries import reading_to_card_summary
 
 
 @login_required
@@ -55,7 +36,7 @@ def dashboard(request):
     for d in future_dates:
         reading_data = past_readings.get(d)
         if reading_data:
-            summary = _reading_to_card_summary(reading_data)
+            summary = reading_to_card_summary(reading_data)
             summary["from_db"] = True
         else:
             try:
@@ -72,7 +53,7 @@ def dashboard(request):
                 )
                 from orbpondering_web.frontend.views import _build_reading_context
                 ctx = _build_reading_context(reading)
-                summary = _reading_to_card_summary(ctx.get("reading", {}))
+                summary = reading_to_card_summary(ctx.get("reading", {}))
                 summary["from_db"] = False
             except Exception:
                 summary = None
@@ -143,12 +124,19 @@ def settings_view(request):
             pass
         profile.birth_tz = request.POST.get("birth_tz", "")
         profile.save()
+        orb_profile = request.user.orb_profile
+        orb_profile.daily_orb = request.POST.get("daily_orb") == "on"
+        orb_profile.save(update_fields=["daily_orb"])
         return redirect("accounts-settings")
 
     return render(
         request,
         "accounts/settings.html",
-        {"profile": profile, "max_profiles": request.user.orb_profile.max_profiles},
+        {
+            "profile": profile,
+            "max_profiles": request.user.orb_profile.max_profiles,
+            "daily_orb": request.user.orb_profile.daily_orb,
+        },
     )
 
 
@@ -278,3 +266,89 @@ def pricing_view(request):
             "has_stripe": has_stripe,
         },
     )
+
+
+def _insights_for_readings(readings: list[ReadingHistory]) -> dict[str, Any]:
+    """Compute deterministic patterns from a user's reading history."""
+    card_counts: Counter[str] = Counter()
+    suit_counts: Counter[str] = Counter()
+    element_counts: Counter[str] = Counter()
+    upright = 0
+    reversed_count = 0
+    for reading in readings:
+        for card in reading_to_card_summary(reading.reading_data)["cards"]:
+            card_counts[card["name"]] += 1
+            if card["suit"]:
+                suit_counts[card["suit"]] += 1
+            if card["element"]:
+                element_counts[card["element"]] += 1
+            if card["upright"]:
+                upright += 1
+            else:
+                reversed_count += 1
+    return {
+        "total_readings": len(readings),
+        "total_cards": sum(card_counts.values()),
+        "top_cards": card_counts.most_common(5),
+        "suit_counts": suit_counts.most_common(),
+        "element_counts": element_counts.most_common(),
+        "upright": upright,
+        "reversed": reversed_count,
+    }
+
+
+@login_required
+def journal_view(request):
+    """Show the user's journal and deterministic reading patterns."""
+    if request.user.orb_profile.subscription_status != "active":
+        return render(
+            request,
+            "accounts/journal.html",
+            {"is_orb": False, "rows": [], "insights": {}, "entry_count": 0},
+        )
+    readings = list(
+        ReadingHistory.objects.filter(user=request.user).order_by("-date")[:90]
+    )
+    entries = {
+        entry.reading_id: entry
+        for entry in JournalEntry.objects.filter(
+            user=request.user, reading__in=readings
+        )
+    }
+    rows = []
+    for reading in readings:
+        entry = entries.get(reading.id)
+        rows.append(
+            {
+                "reading": reading,
+                "summary": reading_to_card_summary(reading.reading_data),
+                "entry": entry,
+                "note": entry.note if entry else "",
+            }
+        )
+    return render(
+        request,
+        "accounts/journal.html",
+        {
+            "is_orb": True,
+            "rows": rows,
+            "insights": _insights_for_readings(readings),
+            "entry_count": len(entries),
+        },
+    )
+
+
+@login_required
+def journal_entry_view(request, reading_id: int):
+    """Create or update the journal note for a reading."""
+    if request.user.orb_profile.subscription_status != "active":
+        return redirect("accounts-pricing")
+    reading = get_object_or_404(ReadingHistory, id=reading_id, user=request.user)
+    if request.method == "POST":
+        note = request.POST.get("note", "").strip()
+        JournalEntry.objects.update_or_create(
+            user=request.user,
+            reading=reading,
+            defaults={"note": note},
+        )
+    return redirect("accounts-journal")

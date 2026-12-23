@@ -1,0 +1,102 @@
+{% extends "frontend/base.html" %}
+{% block title %}Journal{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-8">
+  <header>
+    <h1 class="text-2xl font-bold text-primary">Your Journal</h1>
+    <p class="text-base-content/70">Reflect on your readings and notice the patterns.</p>
+  </header>
+
+  {% if not is_orb %}
+  <div class="card bg-base-200 border border-secondary/40">
+    <div class="card-body text-center">
+      <h2 class="card-title justify-center text-accent">Journal &amp; pattern insights</h2>
+      <p class="text-base-content/70">
+        Reflect on your readings and see the patterns across them. This is part of the Orb plan.
+      </p>
+      <div class="card-actions justify-center mt-4">
+        <a href="{% url 'accounts-pricing' %}?upgrade=1" class="btn btn-secondary">Upgrade to Orb</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <section class="card bg-base-200">
+    <div class="card-body">
+      <h2 class="card-title text-accent">Patterns</h2>
+      {% if insights.total_cards %}
+      <p class="text-sm text-base-content/70">
+        {{ insights.total_readings }} reading{{ insights.total_readings|pluralize }} ·
+        {{ insights.total_cards }} card{{ insights.total_cards|pluralize }} ·
+        {{ insights.upright }} upright / {{ insights.reversed }} reversed
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2">
+        <div>
+          <h3 class="text-xs uppercase text-base-content/50">Most drawn</h3>
+          <ul class="text-sm">
+            {% for name, count in insights.top_cards %}
+            <li>{{ name }} <span class="text-base-content/40">×{{ count }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase text-base-content/50">Suits</h3>
+          <ul class="text-sm">
+            {% for suit, count in insights.suit_counts %}
+            <li>{{ suit|title }} <span class="text-base-content/40">×{{ count }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xs uppercase text-base-content/50">Elements</h3>
+          <ul class="text-sm">
+            {% for element, count in insights.element_counts %}
+            <li>{{ element|title }} <span class="text-base-content/40">×{{ count }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% else %}
+      <p class="text-sm text-base-content/60">Draw a reading to start building your patterns.</p>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="space-y-4">
+    <h2 class="text-lg font-semibold text-primary">Entries</h2>
+    {% for row in rows %}
+    <div class="card bg-base-200">
+      <div class="card-body">
+        <div class="flex justify-between items-start">
+          <div>
+            <h3 class="font-bold">{{ row.reading.date|date:"F j, Y" }}</h3>
+            <p class="text-xs text-base-content/50">{{ row.summary.spread }}</p>
+          </div>
+          {% if row.entry %}
+          <span class="badge badge-accent badge-outline badge-sm">saved</span>
+          {% endif %}
+        </div>
+        <div class="flex flex-wrap gap-1">
+          {% for card in row.summary.cards %}
+          <span class="badge badge-outline badge-sm">{{ card.name }}{% if not card.upright %} ↓{% endif %}</span>
+          {% endfor %}
+        </div>
+        <form method="post" action="{% url 'accounts-journal-entry' row.reading.id %}" class="space-y-2">
+          {% csrf_token %}
+          <textarea name="note" rows="3" class="textarea textarea-bordered w-full" placeholder="What did this reading bring up?">{{ row.note }}</textarea>
+          <button type="submit" class="btn btn-primary btn-sm">Save note</button>
+        </form>
+      </div>
+    </div>
+    {% empty %}
+    <div class="card bg-base-200 p-8 text-center">
+      <p class="text-base-content/60">
+        No readings yet.
+        <a href="{% url 'reading-form' %}" class="link link-accent">Draw your first reading</a>.
+      </p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
