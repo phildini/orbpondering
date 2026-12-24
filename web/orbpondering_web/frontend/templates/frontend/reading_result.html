@@ -1,6 +1,36 @@
 {% extends "frontend/base.html" %}
-{% block title %}Your Reading{% endblock %}
+{% block title %}{% if saved_reading %}Saved Reading{% else %}Your Reading{% endif %}{% endblock %}
 
 {% block content %}
+{% if saved_reading %}
+<div class="max-w-4xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
+  <a href="{% url 'accounts-dashboard' %}" class="link link-accent">← Back to readings</a>
+  <span class="text-xs text-base-content/50">Saved {{ saved_reading.created_at|date:"M j, Y" }}</span>
+</div>
+{% elif canonical %}
+<div class="max-w-4xl mx-auto mb-4 flex flex-col gap-3 rounded-box border border-accent/30 bg-base-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+  <p class="text-sm text-base-content/70">
+    Preview of the fixed reading for {{ reading.date }}.
+    <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are fixed</a>.
+  </p>
+  {% if user.is_authenticated and save_params %}
+  <form method="post" action="{% url 'reading-form' %}">
+    {% csrf_token %}
+    <input type="hidden" name="date" value="{{ save_params.date }}">
+    <input type="hidden" name="lat" value="{{ save_params.lat }}">
+    <input type="hidden" name="lon" value="{{ save_params.lon }}">
+    <input type="hidden" name="house_system" value="{{ save_params.house_system }}">
+    <input type="hidden" name="spread" value="{{ save_params.spread }}">
+    <input type="hidden" name="reversed" value="{% if save_params.reversed %}on{% endif %}">
+    <input type="hidden" name="birth_date" value="{{ save_params.birth_date }}">
+    <input type="hidden" name="birth_time" value="{{ save_params.birth_time }}">
+    <input type="hidden" name="birth_lat" value="{{ save_params.birth_lat }}">
+    <input type="hidden" name="birth_lon" value="{{ save_params.birth_lon }}">
+    <input type="hidden" name="birth_tz" value="{{ save_params.birth_tz }}">
+    <button type="submit" class="btn btn-primary btn-sm">Save to my readings</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
 {% include "frontend/_reading_results.html" %}
 {% endblock %}

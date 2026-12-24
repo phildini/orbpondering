@@ -1,0 +1,13 @@
+{% if sources %}
+<div class="mt-2 text-xs leading-relaxed text-base-content/50">
+  <span>Source{{ sources|length|pluralize }}:</span>
+  {% for source in sources %}
+    {% if source.url %}
+      <a href="{{ source.url }}" target="_blank" rel="noopener" class="link link-accent" title="{{ source.used_for }}">{{ source.name }}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+    {% else %}
+      <a href="{{ source.anchor }}" class="link link-accent" title="{{ source.used_for }}">{{ source.name }}</a>
+    {% endif %}
+    {% if not forloop.last %}<span aria-hidden="true"> · </span>{% endif %}
+  {% endfor %}
+</div>
+{% endif %}

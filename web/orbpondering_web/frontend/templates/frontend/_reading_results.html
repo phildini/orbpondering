@@ -12,11 +12,15 @@
   <!-- Header -->
   <div class="text-center">
     <h1 class="text-xl md:text-3xl font-bold text-primary">{{ r.spread.name }}</h1>
-    <p class="text-base-content/70">{{ r.date }} · Seed:
-      <span class="tooltip cursor-help" data-tip="A SHA-256 hash of today's planetary positions. This determines which cards are drawn deterministically — same planets, same cards.">
-        <code class="text-accent">{{ r.seed|stringformat:"x"|truncatechars:16 }}</code>
-        <sup class="text-xs opacity-60">ⓘ</sup>
-      </span>
+    <p class="text-base-content/70">
+      {{ r.date }}
+      {% if r.location %} · {{ r.location.lat }}°, {{ r.location.lon }}°{% endif %}
+      · Seed:
+      <code class="text-accent">{{ r.seed|stringformat:"x"|truncatechars:16 }}</code>
+    </p>
+    <p class="mt-2 text-xs text-base-content/50">
+      Fixed by the date, location, and settings — same inputs always produce the same spread.
+      <a href="#how-this-reading-was-built" class="link link-accent">How this was built</a>
     </p>
   </div>
 
@@ -46,7 +50,8 @@
       <div class="card-body">
         <div class="flex justify-between items-start">
           <h2 class="card-title text-lg">{{ pos.card.name }}</h2>
-          <span class="text-xl">{% if not pos.card.upright %}↓{% else %}↑{% endif %}</span>
+          <span class="text-xl" aria-hidden="true">{% if not pos.card.upright %}↓{% else %}↑{% endif %}</span>
+          <span class="sr-only">{% if pos.card.upright %}Upright{% else %}Reversed{% endif %}</span>
         </div>
         <p class="text-sm text-base-content/60">{{ pos.label }}</p>
         {% if pos.card.arcana == 'minor' %}
@@ -64,12 +69,19 @@
           {% endfor %}
         </div>
         {% endif %}
-        <div class="mt-2 text-xs text-base-content/40">
-          <span class="tooltip cursor-help" data-tip="The astrological house this card landed in. Each house governs a different area of life (see glossary).">
-            House {{ pos.house_number|default:"—" }}
-            <sup class="text-xs opacity-60">ⓘ</sup>
-          </span>
+        {% include "frontend/_source_links.html" with sources=pos.card.sources %}
+        {% if pos.house %}
+        <div class="mt-2 border-t border-base-300 pt-2 text-xs text-base-content/60">
+          <span class="font-medium text-base-content/80">House {{ pos.house.number }} · {{ pos.house.name }}</span>
+          <span class="block">{{ pos.house.body }}</span>
+          {% include "frontend/_source_links.html" with sources=pos.house.sources %}
         </div>
+        {% elif pos.house_number %}
+        <div class="mt-2 border-t border-base-300 pt-2 text-xs text-base-content/60">
+          <span>House {{ pos.house_number }}</span>
+          <a href="{% url 'sources' %}#golden_dawn_book_t" class="link link-accent">About houses</a>
+        </div>
+        {% endif %}
       </div>
     </div>
     {% endfor %}
@@ -79,12 +91,11 @@
   {% if r.chart %}
   <div class="card bg-base-200">
     <div class="card-body">
-      <h3 class="card-title text-accent">
-        <span class="tooltip cursor-help" data-tip="Where each planet is sitting in the zodiac right now. Every planet represents a different part of your personality and life.">
-          Planetary Positions
-          <sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-      </h3>
+      <h3 class="card-title text-accent">Planetary Positions</h3>
+      <p class="text-xs text-base-content/50">
+        Where each planet was in the zodiac at this date and location.
+        <a href="{% url 'sources' %}#methodology" class="link link-accent">How positions are calculated</a>.
+      </p>
       <div class="overflow-x-auto">
         <table class="table table-zebra table-sm">
           <thead>
@@ -99,20 +110,21 @@
           <tbody>
             {% for name, p in r.chart.planets.items %}
             <tr>
-              <td class="font-medium cursor-help" title="{{ p.meaning }}">
-                {{ name|title }}
-                <sup class="text-xs opacity-60">ⓘ</sup>
+              <td class="align-top">
+                <span class="font-medium">{{ name|title }}</span>
+                {% if p.meaning %}<span class="block max-w-xs text-xs text-base-content/50">{{ p.meaning }}</span>{% endif %}
+                {% include "frontend/_source_links.html" with sources=p.sources %}
               </td>
-              <td>{{ p.degree|floatformat:1 }}°</td>
-              <td>{{ p.sign_symbol }} {{ p.sign }}</td>
-              <td>
+              <td class="align-top">{{ p.degree|floatformat:1 }}°</td>
+              <td class="align-top">{{ p.sign_symbol }} {{ p.sign }}</td>
+              <td class="align-top">
                 <span class="inline-flex items-center gap-1 badge badge-sm
                   {% if p.element == 'fire' %}badge-error{% elif p.element == 'water' %}badge-info{% elif p.element == 'air' %}badge-warning{% elif p.element == 'earth' %}badge-success{% endif %}">
                   {% if p.element == 'fire' %}🔥{% elif p.element == 'water' %}💧{% elif p.element == 'air' %}💨{% elif p.element == 'earth' %}🌍{% endif %}
                   {{ p.element|title }}
                 </span>
               </td>
-              <td>
+              <td class="align-top">
                 <span class="inline-flex items-center gap-1 badge badge-sm badge-outline
                   {% if p.modality == 'cardinal' %}badge-primary{% elif p.modality == 'fixed' %}badge-secondary{% elif p.modality == 'mutable' %}badge-accent{% endif %}">
                   {{ p.modality|title }}
@@ -123,21 +135,24 @@
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-base-content/50 mt-2">
-        <span class="tooltip cursor-help" data-tip="The zodiac sign that was rising on the eastern horizon at your selected date and location. Represents your outward personality and approach to life.">
-          Asc: {{ r.chart.ascendant|floatformat:1 }}°<sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-        ·
-        <span class="tooltip cursor-help" data-tip="The Midheaven — the highest point in the sky at your location. Represents your career, public image, and life direction.">
-          MC: {{ r.chart.midheaven|floatformat:1 }}°<sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-        ·
-        <span class="tooltip cursor-help" data-tip="The element with the most planetary emphasis today, suggesting what kind of energy dominates.">
-          Dominant:
-          <span class="{% if r.chart.dominant_element == 'fire' %}text-error{% elif r.chart.dominant_element == 'water' %}text-info{% elif r.chart.dominant_element == 'air' %}text-warning{% elif r.chart.dominant_element == 'earth' %}text-success{% endif %}">{{ r.chart.dominant_element|title }}</span>
-          <sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-      </p>
+      <dl class="mt-3 grid grid-cols-1 gap-3 border-t border-base-300 pt-3 text-xs text-base-content/60 sm:grid-cols-3">
+        <div>
+          <dt class="font-medium text-base-content/80">Ascendant · {{ r.chart.ascendant|floatformat:1 }}°</dt>
+          <dd>The zodiac sign rising on the eastern horizon at this date and location — outward self and first impressions.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-base-content/80">Midheaven · {{ r.chart.midheaven|floatformat:1 }}°</dt>
+          <dd>The highest point in the sky at this location — career, public image, and life direction.</dd>
+        </div>
+        <div>
+          <dt class="font-medium text-base-content/80">
+            Dominant element ·
+            <span class="{% if r.chart.dominant_element == 'fire' %}text-error{% elif r.chart.dominant_element == 'water' %}text-info{% elif r.chart.dominant_element == 'air' %}text-warning{% elif r.chart.dominant_element == 'earth' %}text-success{% endif %}">{{ r.chart.dominant_element|title }}</span>
+          </dt>
+          <dd>The element with the most planets at this moment — the kind of energy emphasized in the chart.</dd>
+        </div>
+      </dl>
+      {% include "frontend/_source_links.html" with sources=r.chart.sources %}
     </div>
   </div>
 
@@ -178,13 +193,14 @@
   {% if r.natal_chart %}
   <div class="card bg-base-200">
     <div class="card-body">
-      <h3 class="card-title text-secondary">
-        <span class="tooltip cursor-help" data-tip="Your birth chart — where the planets were at the moment you were born. The natal chart reveals your innate personality and life patterns.">
-          Natal Chart · {{ r.natal_chart.birth_date }}
-          <sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-      </h3>
-      <p class="text-xs text-base-content/50">Natal planetary positions at your birth.</p>
+      <h3 class="card-title text-secondary">Natal Chart · {{ r.natal_chart.birth_date }}</h3>
+      <p class="text-sm text-base-content/70">
+        Your birth chart records where the planets were when you were born. This reading compares that chart with the sky for {{ r.date }}.
+      </p>
+      <p class="text-xs text-base-content/50">
+        Born {{ r.natal_chart.birth_date }}{% if r.natal_chart.birth_time %} at {{ r.natal_chart.birth_time }}{% endif %}{% if r.natal_chart.birth_lat or r.natal_chart.birth_lon %} · {{ r.natal_chart.birth_lat }}, {{ r.natal_chart.birth_lon }}{% endif %}{% if r.natal_chart.birth_tz %} ({{ r.natal_chart.birth_tz }}){% endif %}
+        · <a href="https://en.wikipedia.org/wiki/Natal_chart" target="_blank" rel="noopener" class="link link-accent">About natal charts<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
     </div>
   </div>
   {% endif %}
@@ -193,14 +209,11 @@
   {% if r.aspects %}
   <div class="card bg-base-200">
     <div class="card-body">
-      <h3 class="card-title text-warning">
-        <span class="tooltip cursor-help" data-tip="Angular relationships between your natal planets (at birth) and today's transit planets. Aspects show how current planetary energies interact with your core self.">
-          Notable Aspects
-          <sup class="text-xs opacity-60">ⓘ</sup>
-        </span>
-      </h3>
-      <p class="text-xs text-base-content/50 mb-2">Tightest aspects between your natal and transit charts (orb ≤ 3°)
-        {% if r.aspects_loose_count %} · {{ r.aspects_loose_count }} additional wider aspects not shown{% endif %}
+      <h3 class="card-title text-warning">Notable Aspects</h3>
+      <p class="text-xs text-base-content/50 mb-2">
+        Angular relationships between your natal planets and the transit planets for this date.
+        <a href="https://en.wikipedia.org/wiki/Astrological_aspect" target="_blank" rel="noopener" class="link link-accent">About aspects<span class="sr-only"> (opens in a new tab)</span></a>.
+        Tightest aspects (orb ≤ 3°){% if r.aspects_loose_count %} · {{ r.aspects_loose_count }} additional wider aspects not shown{% endif %}
       </p>
       <div class="overflow-x-auto">
         <table class="table table-zebra table-sm">
@@ -208,12 +221,8 @@
             <tr>
               <th>Natal</th>
               <th>Transit</th>
-              <th class="cursor-help" title="The type of angular relationship. Conjunction (0°) = merged energies, Sextile (60°) = opportunity, Square (90°) = tension, Trine (120°) = harmony, Opposition (180°) = polarity.">
-                Aspect<sup class="text-xs opacity-60">ⓘ</sup>
-              </th>
-              <th class="cursor-help" title="How close the aspect is to being exact. Smaller orb = stronger influence.">
-                Orb<sup class="text-xs opacity-60">ⓘ</sup>
-              </th>
+              <th>Aspect</th>
+              <th>Orb</th>
             </tr>
           </thead>
           <tbody>
@@ -222,9 +231,8 @@
               <td class="font-medium">{{ a.natal_body|title }}</td>
               <td class="font-medium">{{ a.transit_body|title }}</td>
               <td>
-                <span class="cursor-help badge badge-sm badge-outline
-                  {% if a.aspect_type == 'conjunction' %}badge-primary{% elif a.aspect_type == 'sextile' %}badge-info{% elif a.aspect_type == 'square' %}badge-warning{% elif a.aspect_type == 'trine' %}badge-success{% elif a.aspect_type == 'opposition' %}badge-error{% endif %}"
-                  title="{% if a.aspect_type == 'conjunction' %}Conjunction (0°) — Planets merge their energies, intense and focused.{% elif a.aspect_type == 'sextile' %}Sextile (60°) — Opportunity flows easily, supportive but requires action.{% elif a.aspect_type == 'square' %}Square (90°) — Tension that drives growth, challenging but motivating.{% elif a.aspect_type == 'trine' %}Trine (120°) — Natural harmony, talents flow effortlessly.{% elif a.aspect_type == 'opposition' %}Opposition (180°) — Polarity and awareness, balancing opposing forces.{% endif %}">
+                <span class="badge badge-sm badge-outline
+                  {% if a.aspect_type == 'conjunction' %}badge-primary{% elif a.aspect_type == 'sextile' %}badge-info{% elif a.aspect_type == 'square' %}badge-warning{% elif a.aspect_type == 'trine' %}badge-success{% elif a.aspect_type == 'opposition' %}badge-error{% endif %}">
                   {{ a.aspect_type|title }}
                 </span>
               </td>
@@ -241,11 +249,12 @@
         <div class="collapse-content">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1 text-xs pt-1">
             <div><span class="badge badge-primary badge-xs">Conjunction</span> 0° — Energies merge, intense focus</div>
-            <div><span class="badge badge-info badge-xs">Sextile</span> 60° — Easy opportunity, flow</div>
-            <div><span class="badge badge-warning badge-xs">Square</span> 90° — Tension, challenge, growth</div>
-            <div><span class="badge badge-success badge-xs">Trine</span> 120° — Natural harmony, talent</div>
-            <div><span class="badge badge-error badge-xs">Opposition</span> 180° — Polarity, balance, awareness</div>
+            <div><span class="badge badge-info badge-xs">Sextile</span> 60° — Opportunity flows easily, supportive but requires action</div>
+            <div><span class="badge badge-warning badge-xs">Square</span> 90° — Tension that drives growth, challenging but motivating</div>
+            <div><span class="badge badge-success badge-xs">Trine</span> 120° — Natural harmony, talent flows effortlessly</div>
+            <div><span class="badge badge-error badge-xs">Opposition</span> 180° — Polarity and awareness, balancing opposing forces</div>
           </div>
+          <p class="mt-2 text-xs text-base-content/50">Orb is how close the aspect is to exact; a smaller orb means a stronger influence.</p>
         </div>
       </details>
 
@@ -253,16 +262,59 @@
   </div>
   {% endif %}
 
+  <!-- Methodology and sources -->
+  <details class="collapse collapse-arrow bg-base-200" id="how-this-reading-was-built">
+    <summary class="collapse-title text-sm font-medium text-accent">How this reading was built</summary>
+    <div class="collapse-content text-xs space-y-3 pt-2">
+      <p class="text-base-content/70">
+        Readings are deterministic: the date, location, house system, spread, reversed-card setting,
+        and natal data (when used) determine a seed, and the seed determines the cards. The same inputs
+        always produce the same spread.
+      </p>
+      <p class="text-base-content/70">
+        Planetary positions come from the NASA/JPL DE440/DE441 ephemeris through Astropy.
+        Dates from 2020-01-01 through 2035-12-31 use a precomputed sky table; other dates are
+        calculated on demand with the same ephemeris. The table is an optimization, not a different model.
+      </p>
+      <p class="text-base-content/70">
+        Inputs for this reading: {{ r.date }}{% if r.location %} at {{ r.location.lat }}°, {{ r.location.lon }}°{% endif %}
+        · house system {{ r.house_system_label|default:r.house_system }} · {{ r.spread.name }}.
+        Card meanings and house descriptions are cited inline above.
+      </p>
+      {% if r.sources %}
+      <div>
+        <h4 class="mb-1 font-semibold text-base-content/80">Sources for this reading</h4>
+        <ul class="list-disc space-y-1 pl-5">
+          {% for source in r.sources %}
+          <li>
+            {% if source.url %}
+            <a href="{{ source.url }}" target="_blank" rel="noopener" class="link link-accent">{{ source.name }}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+            {% else %}
+            <a href="{{ source.anchor }}" class="link link-accent">{{ source.name }}</a>
+            {% endif %}
+            <span class="text-base-content/50">— {{ source.used_for }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <p>
+        <a href="{% url 'sources' %}#methodology" class="link link-accent">Full methodology &amp; source list →</a>
+      </p>
+    </div>
+  </details>
+
   <!-- Learn more -->
   <details class="collapse collapse-arrow bg-base-200">
-    <summary class="collapse-title text-sm font-medium text-accent">Learn more about astrology</summary>
+    <summary class="collapse-title text-sm font-medium text-accent">Sources &amp; further reading</summary>
     <div class="collapse-content text-xs space-y-2 pt-2">
       <p class="text-base-content/60">These links explain the astrological concepts used in your reading:</p>
       <ul class="list-disc list-inside space-y-1">
+        <li><a href="{% url 'sources' %}#methodology" class="link link-accent">Sources &amp; methodology</a> — data, licenses, and how readings are calculated</li>
         <li><a href="https://en.wikipedia.org/wiki/Planets_in_astrology" target="_blank" rel="noopener" class="link link-accent">Planets in astrology</a> — What each planet represents</li>
         <li><a href="https://en.wikipedia.org/wiki/Zodiac" target="_blank" rel="noopener" class="link link-accent">Zodiac signs</a> — The 12 signs and their meanings</li>
         <li><a href="https://en.wikipedia.org/wiki/Astrological_aspect" target="_blank" rel="noopener" class="link link-accent">Astrological aspects</a> — How planets interact</li>
-        <li><a href="https://en.wikipedia.org/wiki/Domicile_(astrology)" target="_blank" rel="noopener" class="link link-accent">Astrological houses</a> — The 12 areas of life</li>
+        <li><a href="https://en.wikipedia.org/wiki/House_(astrology)" target="_blank" rel="noopener" class="link link-accent">Astrological houses</a> — The 12 areas of life</li>
         <li><a href="https://en.wikipedia.org/wiki/Astrological_sign#Modality" target="_blank" rel="noopener" class="link link-accent">Modality (cardinal, fixed, mutable)</a> — Signs' modes of operation</li>
         <li><a href="https://en.wikipedia.org/wiki/Ascendant" target="_blank" rel="noopener" class="link link-accent">Ascendant and Midheaven</a> — The angles of your chart</li>
       </ul>
@@ -270,7 +322,7 @@
   </details>
 
   <div class="text-center">
-    <a href="{% url 'reading-form' %}" class="btn btn-outline btn-accent">New Reading</a>
+    <a href="{% url 'reading-form' %}" class="btn btn-outline btn-accent">Open another reading</a>
   </div>
 
 </div>

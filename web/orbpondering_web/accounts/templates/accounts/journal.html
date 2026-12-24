@@ -57,7 +57,7 @@
         </div>
       </div>
       {% else %}
-      <p class="text-sm text-base-content/60">Draw a reading to start building your patterns.</p>
+      <p class="text-sm text-base-content/60">Open a reading to start building your patterns.</p>
       {% endif %}
     </div>
   </section>
@@ -65,15 +65,20 @@
   <section class="space-y-4">
     <h2 class="text-lg font-semibold text-primary">Entries</h2>
     {% for row in rows %}
-    <div class="card bg-base-200">
+    <div class="card bg-base-200 scroll-mt-24" id="reading-{{ row.reading.id }}">
       <div class="card-body">
         <div class="flex justify-between items-start">
           <div>
-            <h3 class="font-bold">{{ row.reading.date|date:"F j, Y" }}</h3>
-            <p class="text-xs text-base-content/50">{{ row.summary.spread }}</p>
+            <h3 class="font-bold">
+              <a href="{% url 'accounts-reading-detail' row.reading.id %}" class="link link-hover">{{ row.reading.date|date:"F j, Y" }}</a>
+            </h3>
+            <p class="text-xs text-base-content/50">
+              {{ row.summary.spread }}
+              · <a href="{% url 'accounts-reading-detail' row.reading.id %}" class="link link-accent">Read reading →</a>
+            </p>
           </div>
           {% if row.entry %}
-          <span class="badge badge-accent badge-outline badge-sm">saved</span>
+          <span class="badge badge-accent badge-outline badge-sm">note saved</span>
           {% endif %}
         </div>
         <div class="flex flex-wrap gap-1">
@@ -92,7 +97,7 @@
     <div class="card bg-base-200 p-8 text-center">
       <p class="text-base-content/60">
         No readings yet.
-        <a href="{% url 'reading-form' %}" class="link link-accent">Draw your first reading</a>.
+        <a href="{% url 'reading-form' %}" class="link link-accent">Open your first reading</a>.
       </p>
     </div>
     {% endfor %}

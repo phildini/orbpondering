@@ -8,12 +8,16 @@
       <h1 class="text-4xl md:text-6xl font-bold text-primary glow">Orbpondering</h1>
       <p class="text-xl md:text-2xl text-accent mt-2">Tarot spreads seeded by the stars</p>
       <p class="text-base md:text-lg text-base-content/70 mt-4 md:mt-6">
-        Each card draw is uniquely determined by today's planetary positions.
-        Your horoscope becomes a tarot spread — no two days are ever the same.
+        Each reading is fixed by the sky for its date and place. Planetary positions are
+        pre-calculated from the NASA/JPL ephemeris, so the same date, location, and settings
+        always produce the same spread.
+      </p>
+      <p class="mt-3 text-sm text-base-content/50">
+        <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are calculated</a>
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6 md:mt-8">
         <a href="{% url 'reading-form' %}" class="btn btn-primary">
-          Draw Your Reading
+          Open Today's Reading
         </a>
         <a href="{% url 'reading-form' %}?natal=1" class="btn btn-outline btn-accent">
           Natal Reading

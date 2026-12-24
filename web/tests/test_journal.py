@@ -92,6 +92,8 @@ class TestJournalViews:
         assert "Your Journal" in html
         assert "Patterns" in html
         assert "The Sun" in html
+        assert "/accounts/readings/" in html
+        assert "Read reading" in html
         insights = resp.context["insights"]
         assert insights["total_readings"] == 1
         assert insights["total_cards"] == 2
@@ -117,6 +119,7 @@ class TestJournalViews:
             f"/accounts/journal/{reading.id}/", {"note": "A quiet morning."}
         )
         assert resp.status_code == 302
+        assert resp["Location"].endswith(f"#reading-{reading.id}")
         entry = JournalEntry.objects.get(user=user, reading=reading)
         assert entry.note == "A quiet morning."
 
