@@ -146,6 +146,7 @@ class TestPricingView:
         resp = client.get("/accounts/pricing/")
         html = resp.content.decode()
         assert "Manage Billing" in html
+        assert "Current Plan" not in html
 
 
 class TestDashboardView:
@@ -161,7 +162,41 @@ class TestDashboardView:
         client.force_login(user)
         resp = client.get("/accounts/dashboard/")
         assert resp.status_code == 200
-        assert "Your Readings" in resp.content.decode()
+        html = resp.content.decode()
+        assert "Your Readings" in html
+        assert "Today" in html
+        assert "Next 7 Days" in html
+        assert "Past 7 Days" in html
+        assert "Fixed preview" in html
+
+    def test_renders_past_reading_links_and_detail(self, client, db):
+        from datetime import date, timedelta
+
+        from django.contrib.auth import get_user_model
+
+        from orbpondering_web.accounts.models import ReadingHistory
+
+        User = get_user_model()
+        user = User.objects.create_user(username="testuser", email="test@example.com")
+        yesterday = date.today() - timedelta(days=1)
+        history = ReadingHistory.objects.create(
+            user=user,
+            date=yesterday,
+            reading_data={
+                "seed": 1,
+                "spread": {"name": "Tarot of the Day"},
+                "positions": [],
+                "location": {"lat": 37.77, "lon": -122.42},
+            },
+        )
+        client.force_login(user)
+        resp = client.get("/accounts/dashboard/")
+        html = resp.content.decode()
+        assert f"/accounts/readings/{history.id}/" in html
+        assert "Past 7 Days" in html
+        assert "Saved" in html
+        assert resp.context["past_days"][0]["date"] == yesterday
+        assert resp.context["past_days"][0]["reading"] is not None
 
 
 class TestSettingsView:

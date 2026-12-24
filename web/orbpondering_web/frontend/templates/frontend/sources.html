@@ -8,31 +8,61 @@
     <h1 class="text-3xl font-bold text-primary">Sources &amp; Methodology</h1>
     <p class="text-base-content/70 mt-2">
       Orbpondering combines computed astronomy with human-authored tarot and
-      astrology content. These are the data sources and licenses behind it.
+      astrology content. These are the data sources, licenses, and rules behind it.
     </p>
   </header>
 
-  <div class="space-y-4">
+  <section id="methodology" class="card bg-base-200 scroll-mt-24">
+    <div class="card-body space-y-3">
+      <h2 class="card-title text-accent text-base">How readings are calculated</h2>
+      <p class="text-sm text-base-content/80">
+        Every reading is deterministic. The date, location, house system, spread,
+        reversed-card setting, and natal data (when used) determine a seed, and the
+        seed determines the cards. The same inputs always produce the same spread.
+      </p>
+      <p class="text-sm text-base-content/80">
+        Planetary positions come from the NASA/JPL DE440/DE441 ephemeris through Astropy.
+        Dates from 2020-01-01 through 2035-12-31 use a precomputed sky table stored in
+        SQLite; other dates are calculated on demand with the same ephemeris. The table
+        is an optimization, not a different model.
+      </p>
+      <p class="text-sm text-base-content/80">
+        Ascendant and midheaven angles use the standard formulas from Jean Meeus,
+        <em>Astronomical Algorithms</em> (2nd ed., 1998). Location search uses
+        OpenStreetMap Nominatim; coordinates can also be entered manually.
+      </p>
+      <p class="text-xs text-base-content/60">
+        Card meanings are sourced from the public-domain works cited below. House and
+        spread-position prose is original to Orbpondering. No copyrighted modern text
+        is reproduced.
+      </p>
+    </div>
+  </section>
+
+  <nav aria-label="Sources page sections" class="text-xs">
+    <a href="#methodology" class="link link-accent">How readings are calculated</a>
+    <span aria-hidden="true"> · </span>
+    <a href="#source-list" class="link link-accent">Data and content sources</a>
+  </nav>
+
+  <section id="source-list" class="scroll-mt-24 space-y-4">
+    <h2 class="text-lg font-semibold text-primary">Data and content sources</h2>
     {% for source in sources %}
-    <section class="card bg-base-200">
+    <section id="{{ source.id }}" class="card bg-base-200 scroll-mt-24">
       <div class="card-body">
-        <h2 class="card-title text-accent text-base">{{ source.name }}</h2>
+        <h3 class="card-title text-accent text-base">{{ source.name }}</h3>
         <p class="text-sm text-base-content/80">{{ source.used_for }}</p>
         <p class="text-xs text-base-content/60">License: {{ source.license }}</p>
         {% if source.url %}
-        <a href="{{ source.url }}" target="_blank" rel="noopener" class="link link-accent text-xs break-words">{{ source.url }}</a>
+        <a href="{{ source.url }}" target="_blank" rel="noopener" class="link link-accent text-xs break-words">{{ source.url }}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        {% else %}
+        <p class="text-xs text-base-content/50">Citation only; no public URL.</p>
         {% endif %}
       </div>
     </section>
     {% empty %}
     <p class="text-base-content/60">No sources are configured.</p>
     {% endfor %}
-  </div>
-
-  <p class="text-xs text-base-content/50">
-    Card interpretations are original prose written for this project.
-    Correspondences follow the Golden Dawn tradition; no copyrighted modern
-    text is reproduced.
-  </p>
+  </section>
 </div>
 {% endblock %}

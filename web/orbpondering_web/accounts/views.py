@@ -1,5 +1,6 @@
 """Account views: dashboard, settings, profiles, pricing, journal."""
 
+import logging
 from collections import Counter
 from datetime import date, timedelta
 from typing import Any
@@ -7,70 +8,177 @@ from typing import Any
 from django.conf import settings
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
-from orbpondering.constants import HouseSystem
-from orbpondering.draw import tarot_draw_for_date
+from django.urls import reverse
+
+from orbpondering_web.frontend.views import (
+    _build_reading_context,
+    reading_for_profile,
+    reading_url_for_profile,
+)
 
 from .models import JournalEntry, ReadingHistory, SavedProfile
 from .summaries import reading_to_card_summary
 
+logger = logging.getLogger(__name__)
+
+
+def _summary_from_reading_data(reading_data):
+    summary = reading_to_card_summary(reading_data)
+    location = reading_data.get("location")
+    if location:
+        summary["location"] = f"{location['lat']:.2f}, {location['lon']:.2f}"
+    return summary
+
+
+def _relative_label(day, today):
+    delta = (day - today).days
+    if delta == 0:
+        return "Today"
+    if delta > 0:
+        return f"in {delta} day{'s' if delta != 1 else ''}"
+    days_ago = abs(delta)
+    return f"{days_ago} day{'s' if days_ago != 1 else ''} ago"
+
+
+def _dashboard_day(day, today, section, profile, histories):
+    history = histories.get(day)
+    if history is not None:
+        return {
+            "date": day,
+            "is_today": day == today,
+            "is_future": day > today,
+            "reading": _summary_from_reading_data(history.reading_data),
+            "from_db": True,
+            "url": reverse(
+                "accounts-reading-detail", kwargs={"reading_id": history.id}
+            ),
+            "status_label": "Saved",
+            "status_class": "badge-success",
+            "relative_label": _relative_label(day, today),
+            "error": False,
+        }
+
+    if section == "past":
+        return {
+            "date": day,
+            "is_today": False,
+            "is_future": False,
+            "reading": None,
+            "from_db": False,
+            "url": f"{reverse('reading-form')}?date={day.isoformat()}",
+            "status_label": "Not saved",
+            "status_class": "badge-ghost",
+            "relative_label": _relative_label(day, today),
+            "error": False,
+        }
+
+    try:
+        reading = reading_for_profile(profile, day)
+        context = _build_reading_context(reading)
+        summary = _summary_from_reading_data(context.get("reading", {}))
+        return {
+            "date": day,
+            "is_today": day == today,
+            "is_future": day > today,
+            "reading": summary,
+            "from_db": False,
+            "url": reading_url_for_profile(profile, day),
+            "status_label": "Fixed for today" if day == today else "Fixed preview",
+            "status_class": "badge-outline",
+            "relative_label": _relative_label(day, today),
+            "error": False,
+        }
+    except Exception:
+        logger.exception("Failed to build dashboard reading for %s", day)
+        return {
+            "date": day,
+            "is_today": day == today,
+            "is_future": day > today,
+            "reading": None,
+            "from_db": False,
+            "url": None,
+            "status_label": "Unavailable",
+            "status_class": "badge-error",
+            "relative_label": _relative_label(day, today),
+            "error": True,
+        }
+
 
 @login_required
 def dashboard(request):
-    """Show past 7 and next 7 days of readings."""
+    """Show today, the next 7 days, and the previous 7 days of readings."""
     today = date.today()
     profile = request.user.orb_profile.default_profile
     if profile is None:
         return redirect("accounts-settings")
 
-    # Past 7 days — from DB
-    past_start = today - timedelta(days=7)
-    past_readings = {
-        rh.date: rh.reading_data
-        for rh in ReadingHistory.objects.filter(user=request.user, date__gte=past_start)
+    window_start = today - timedelta(days=7)
+    window_end = today + timedelta(days=7)
+    histories = {
+        reading.date: reading
+        for reading in ReadingHistory.objects.filter(
+            user=request.user, date__range=(window_start, window_end)
+        )
     }
 
-    # Future 8 days (today + next 7)
-    future_dates = [today + timedelta(days=i) for i in range(8)]
-
-    days = []
-    for d in future_dates:
-        reading_data = past_readings.get(d)
-        if reading_data:
-            summary = reading_to_card_summary(reading_data)
-            summary["from_db"] = True
-        else:
-            try:
-                house = HouseSystem(profile.house_system)
-                if house is HouseSystem.PLACIDUS:
-                    house = HouseSystem.WHOLE_SIGN
-                reading = tarot_draw_for_date(
-                    d=d,
-                    lat=profile.lat,
-                    lon=profile.lon,
-                    house_system=house,
-                    spread_name=profile.spread,
-                    reversed_cards=profile.reversed_cards,
-                )
-                from orbpondering_web.frontend.views import _build_reading_context
-                ctx = _build_reading_context(reading)
-                summary = reading_to_card_summary(ctx.get("reading", {}))
-                summary["from_db"] = False
-            except Exception:
-                summary = None
-
-        days.append(
-            {
-                "date": d,
-                "is_today": d == today,
-                "is_future": d > today,
-                "reading": summary,
-            }
+    today_day = _dashboard_day(today, today, "today", profile, histories)
+    upcoming_days = [
+        _dashboard_day(
+            today + timedelta(days=offset),
+            today,
+            "future",
+            profile,
+            histories,
         )
+        for offset in range(1, 8)
+    ]
+    past_days = [
+        _dashboard_day(
+            today - timedelta(days=offset),
+            today,
+            "past",
+            profile,
+            histories,
+        )
+        for offset in range(1, 8)
+    ]
 
+    spread_labels = {
+        "daily": "Daily (1 card)",
+        "three_card": "Three Card",
+        "celtic_cross": "Celtic Cross",
+    }
     return render(
         request,
         "accounts/dashboard.html",
-        {"days": days},
+        {
+            "today_day": today_day,
+            "upcoming_days": upcoming_days,
+            "past_days": past_days,
+            "profile": profile,
+            "profile_house_system": profile.house_system.replace("_", " ").title(),
+            "profile_spread": spread_labels.get(profile.spread, profile.spread),
+        },
+    )
+
+
+@login_required
+def reading_detail(request, reading_id: int):
+    """Show a saved reading owned by the current user."""
+    reading = get_object_or_404(
+        ReadingHistory, id=reading_id, user=request.user
+    )
+    data = reading.reading_data
+    sections = data.get("composed") or []
+    composed = {"sections": sections} if sections else None
+    return render(
+        request,
+        "frontend/reading_result.html",
+        {
+            "reading": data,
+            "composed": composed,
+            "saved_reading": reading,
+        },
     )
 
 
@@ -219,6 +327,7 @@ def profiles_view(request):
             "profile_count": count,
             "max_profiles": max_profiles,
             "is_orb": is_orb,
+            "must_upgrade": request.GET.get("upgrade") == "1",
         },
     )
 
@@ -351,4 +460,4 @@ def journal_entry_view(request, reading_id: int):
             reading=reading,
             defaults={"note": note},
         )
-    return redirect("accounts-journal")
+    return redirect(f"{reverse('accounts-journal')}#reading-{reading_id}")

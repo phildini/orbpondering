@@ -1,21 +1,101 @@
 """Tests for the reading view and composed reading output."""
 
+from datetime import date
+
 import pytest
+from django.contrib.auth import get_user_model
+
+from orbpondering_web.accounts.models import ReadingHistory
+
+
+def _valid_post_data():
+    return {
+        "date": "2026-06-21",
+        "lat": "37.77",
+        "lon": "-122.42",
+        "house_system": "whole_sign",
+        "spread": "daily",
+    }
 
 
 @pytest.mark.django_db
-def test_reading_view_renders_composed_reading(client):
-    resp = client.post(
-        "/reading/",
-        {
-            "date": "2026-06-21",
-            "lat": "37.77",
-            "lon": "-122.42",
-            "house_system": "whole_sign",
-            "spread": "daily",
-        },
-    )
-    assert resp.status_code == 200
-    html = resp.content.decode()
+def test_reading_post_redirects_to_canonical_reading(client):
+    resp = client.post("/reading/", _valid_post_data())
+    assert resp.status_code == 302
+    assert resp["Location"].startswith("/reading/2026-06-21/?")
+
+    result = client.get(resp["Location"])
+    assert result.status_code == 200
+    html = result.content.decode()
     assert "Your Reading" in html
     assert "The Sky" in html
+    assert "same inputs always produce the same spread" in html
+    assert "NASA/JPL" in html
+    assert "A. E. Waite" in html
+
+
+@pytest.mark.django_db
+def test_reading_post_saves_and_redirects_to_saved_detail(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+
+    resp = client.post("/reading/", _valid_post_data())
+    history = ReadingHistory.objects.get(user=user, date=date(2026, 6, 21))
+    assert resp.status_code == 302
+    assert resp["Location"] == f"/accounts/readings/{history.id}/"
+
+    detail = client.get(resp["Location"])
+    assert detail.status_code == 200
+    html = detail.content.decode()
+    assert "Saved Reading" in html
+    assert "Back to readings" in html
+    assert history.reading_data["sources"]
+
+
+@pytest.mark.django_db
+def test_reading_post_htmx_returns_redirect_header(client):
+    resp = client.post(
+        "/reading/",
+        _valid_post_data(),
+        HTTP_HX_REQUEST="true",
+    )
+    assert resp.status_code == 204
+    assert resp["HX-Redirect"].startswith("/reading/2026-06-21/?")
+
+
+@pytest.mark.django_db
+def test_canonical_reading_shows_save_form_for_signed_in_user(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign&spread=daily"
+    )
+    assert resp.status_code == 200
+    assert "Save to my readings" in resp.content.decode()
+    assert not ReadingHistory.objects.filter(user=user).exists()
+
+
+@pytest.mark.django_db
+def test_saved_reading_detail_is_owner_only(client):
+    User = get_user_model()
+    owner = User.objects.create_user(username="owner", email="owner@example.com")
+    other = User.objects.create_user(username="other", email="other@example.com")
+    history = ReadingHistory.objects.create(
+        user=owner, date=date(2026, 6, 21), reading_data={"seed": 1, "positions": []}
+    )
+    client.force_login(other)
+    assert client.get(f"/accounts/readings/{history.id}/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_canonical_reading_rejects_invalid_date(client):
+    assert client.get("/reading/not-a-date/").status_code == 404
+
+
+@pytest.mark.django_db
+def test_natal_landing_link_opens_natal_mode(client):
+    resp = client.get("/reading/?natal=1")
+    assert resp.status_code == 200
+    assert 'collapse-arrow bg-base-300" open' in resp.content.decode()

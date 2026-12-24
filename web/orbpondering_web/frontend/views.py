@@ -2,9 +2,12 @@
 
 from datetime import date, datetime
 from functools import lru_cache
+from urllib.parse import urlencode
 
-from django.shortcuts import render
-from orbpondering.compose import compose_reading
+from django.http import Http404, HttpResponse
+from django.shortcuts import redirect, render
+from django.urls import reverse
+from orbpondering.compose import card_slug, compose_reading
 from orbpondering.constants import HouseSystem
 from orbpondering.content import load_pack
 from orbpondering.draw import birth_tarot_draw, tarot_draw_for_date
@@ -23,6 +26,9 @@ PLANET_MEANINGS = {
     "pluto": "Transformation, power, rebirth, depth, the unconscious",
 }
 
+SPREAD_NAMES = {"daily", "three_card", "celtic_cross"}
+ASTROLOGY_SOURCE_IDS = ("jpl_de440", "astropy", "meeus_astronomical_algorithms")
+
 
 @lru_cache(maxsize=1)
 def _content_pack():
@@ -30,7 +36,31 @@ def _content_pack():
     return load_pack()
 
 
-def _position_context(pos):
+def _source_dicts(pack, source_ids):
+    """Return JSON-safe source records for template display."""
+    sources = []
+    seen = set()
+    for source_id in source_ids:
+        if not source_id or source_id in seen:
+            continue
+        seen.add(source_id)
+        source = pack.sources.get(source_id)
+        if source is None:
+            continue
+        sources.append(
+            {
+                "id": source.id,
+                "name": source.name,
+                "url": source.url,
+                "license": source.license,
+                "used_for": source.used_for,
+                "anchor": f"{reverse('sources')}#{source.id}",
+            }
+        )
+    return sources
+
+
+def _position_context(pos, pack):
     """Convert a CardPosition to template-friendly dict."""
     card = pos.card
     entry = {
@@ -43,13 +73,185 @@ def _position_context(pos):
         },
         "house_number": pos.house_number,
     }
+    content = pack.cards.get(card_slug(card.name))
+    if content:
+        entry["card"]["sources"] = _source_dicts(pack, content.sources)
     if card.suit:
         entry["card"]["suit"] = card.suit.full_name
         entry["card"]["element"] = card.suit.element
         entry["card"]["suit_symbol"] = card.suit.symbol
     if card.keywords:
         entry["card"]["keywords"] = list(card.keywords)
+    if pos.house_number:
+        house = pack.houses.get(pos.house_number)
+        if house:
+            entry["house"] = {
+                "number": house.number,
+                "name": house.name,
+                "body": house.body,
+                "sources": _source_dicts(pack, house.sources),
+            }
     return entry
+
+
+def _parse_date(value, fallback):
+    try:
+        return datetime.strptime(str(value), "%Y-%m-%d").date()
+    except (TypeError, ValueError):
+        return fallback
+
+
+def _as_float(value, fallback):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return fallback
+
+
+def _parse_reading_inputs(data, fallback_date):
+    """Normalize form or query-string input into deterministic draw inputs."""
+    day = _parse_date(data.get("date") or fallback_date.isoformat(), fallback_date)
+    house_raw = data.get("house_system", "whole_sign")
+    try:
+        house_system = HouseSystem(house_raw)
+    except (TypeError, ValueError):
+        house_system = HouseSystem.WHOLE_SIGN
+    if house_system is HouseSystem.PLACIDUS:
+        house_system = HouseSystem.WHOLE_SIGN
+
+    spread = data.get("spread", "daily")
+    if spread not in SPREAD_NAMES:
+        spread = "daily"
+
+    birth_data = None
+    birth_date_raw = str(data.get("birth_date") or "").strip()
+    if birth_date_raw:
+        birth_day = _parse_date(birth_date_raw, None)
+        if birth_day:
+            birth_time = None
+            birth_time_raw = str(data.get("birth_time") or "").strip()
+            if birth_time_raw:
+                try:
+                    birth_time = datetime.strptime(birth_time_raw, "%H:%M").time()
+                except ValueError:
+                    pass
+            birth_data = BirthData(
+                date=birth_day,
+                time=birth_time,
+                lat=_as_float(data.get("birth_lat"), 0.0),
+                lon=_as_float(data.get("birth_lon"), 0.0),
+                tz=(str(data.get("birth_tz") or "").strip() or None),
+            )
+
+    return {
+        "date": day,
+        "lat": _as_float(data.get("lat"), 0.0),
+        "lon": _as_float(data.get("lon"), 0.0),
+        "house_system": house_system,
+        "spread": spread,
+        "reversed": str(data.get("reversed", "")).lower()
+        in {"on", "true", "1", "yes"},
+        "birth_data": birth_data,
+    }
+
+
+def _reading_query(params):
+    query = {
+        "lat": params["lat"],
+        "lon": params["lon"],
+        "house_system": params["house_system"].value,
+        "spread": params["spread"],
+    }
+    if params["reversed"]:
+        query["reversed"] = "on"
+    birth_data = params.get("birth_data")
+    if birth_data:
+        query["birth_date"] = birth_data.date.isoformat()
+        if birth_data.time:
+            query["birth_time"] = birth_data.time.strftime("%H:%M")
+        query["birth_lat"] = birth_data.lat
+        query["birth_lon"] = birth_data.lon
+        if birth_data.tz:
+            query["birth_tz"] = birth_data.tz
+    return urlencode(query)
+
+
+def _reading_result_url(params):
+    path = reverse(
+        "reading-result",
+        kwargs={"reading_date": params["date"].isoformat()},
+    )
+    return f"{path}?{_reading_query(params)}"
+
+
+def reading_url_for_profile(profile, day):
+    """Build the canonical readable URL for a profile's reading on a day."""
+    data = {
+        "date": day.isoformat(),
+        "lat": profile.lat,
+        "lon": profile.lon,
+        "house_system": profile.house_system,
+        "spread": profile.spread,
+        "reversed": "on" if profile.reversed_cards else "",
+    }
+    if profile.birth_date:
+        data.update(
+            {
+                "birth_date": profile.birth_date.isoformat(),
+                "birth_time": (
+                    profile.birth_time.strftime("%H:%M")
+                    if profile.birth_time
+                    else ""
+                ),
+                "birth_lat": profile.birth_lat,
+                "birth_lon": profile.birth_lon,
+                "birth_tz": profile.birth_tz,
+            }
+        )
+    return _reading_result_url(_parse_reading_inputs(data, day))
+
+
+def _calculate_reading(params):
+    if params["birth_data"] is not None:
+        return birth_tarot_draw(
+            d=params["date"],
+            lat=params["lat"],
+            lon=params["lon"],
+            birth_data=params["birth_data"],
+            house_system=params["house_system"],
+            spread_name=params["spread"],
+            reversed_cards=params["reversed"],
+        )
+    return tarot_draw_for_date(
+        d=params["date"],
+        lat=params["lat"],
+        lon=params["lon"],
+        house_system=params["house_system"],
+        spread_name=params["spread"],
+        reversed_cards=params["reversed"],
+    )
+
+
+def _save_form_context(params):
+    """Values needed to repost a canonical reading into the user's history."""
+    birth_data = params.get("birth_data")
+    return {
+        "date": params["date"].isoformat(),
+        "lat": params["lat"],
+        "lon": params["lon"],
+        "house_system": params["house_system"].value,
+        "spread": params["spread"],
+        "reversed": params["reversed"],
+        "birth_date": birth_data.date.isoformat() if birth_data else "",
+        "birth_time": (
+            birth_data.time.strftime("%H:%M")
+            if birth_data and birth_data.time
+            else ""
+        ),
+        "birth_lat": birth_data.lat if birth_data else "",
+        "birth_lon": birth_data.lon if birth_data else "",
+        "birth_tz": (birth_data.tz or "") if birth_data else "",
+    }
 
 
 def index(request):
@@ -66,137 +268,169 @@ def sources_view(request):
 
 def reading_view(request):
     """Display reading form or process submission."""
-    today = date.today().isoformat()
+    today = date.today()
 
     if request.method == "GET":
-        context = {"today": today}
+        requested = request.GET.get("date")
+        chosen = _parse_date(requested, today) if requested else today
+        context = {
+            "today": chosen.isoformat(),
+            "open_natal": request.GET.get("natal") == "1",
+        }
         if request.user.is_authenticated:
             context["profile"] = request.user.orb_profile.default_profile
         return render(request, "frontend/reading_form.html", context)
 
-    # POST — calculate reading
-    try:
-        d = datetime.strptime(request.POST.get("date", today), "%Y-%m-%d").date()
-    except ValueError:
-        d = date.today()
+    params = _parse_reading_inputs(request.POST, today)
+    reading = _calculate_reading(params)
+    context = _reading_page_context(reading)
+    context["save_params"] = _save_form_context(params)
+    context["today"] = today.isoformat()
 
-    try:
-        lat = float(request.POST.get("lat", "0.0"))
-    except ValueError:
-        lat = 0.0
+    target = _reading_result_url(params)
+    if request.user.is_authenticated:
+        from orbpondering_web.accounts.models import ReadingHistory
 
-    try:
-        lon = float(request.POST.get("lon", "0.0"))
-    except ValueError:
-        lon = 0.0
-
-    house_str = request.POST.get("house_system", "whole_sign")
-    try:
-        house_system = HouseSystem(house_str)
-    except ValueError:
-        house_system = HouseSystem.WHOLE_SIGN
-    if house_system is HouseSystem.PLACIDUS:
-        house_system = HouseSystem.WHOLE_SIGN
-
-    spread = request.POST.get("spread", "daily")
-    reversed_cards = request.POST.get("reversed") == "on"
-
-    birth_date_str = request.POST.get("birth_date", "")
-    use_natal = bool(birth_date_str)
-
-    if use_natal:
-        try:
-            bd = datetime.strptime(birth_date_str, "%Y-%m-%d").date()
-        except ValueError:
-            bd = None
-
-        bt = None
-        bt_str = request.POST.get("birth_time", "")
-        if bt_str:
-            try:
-                bt = datetime.strptime(bt_str, "%H:%M").time()
-            except ValueError:
-                pass
-
-        try:
-            blt = float(request.POST.get("birth_lat", "0.0"))
-        except ValueError:
-            blt = 0.0
-
-        try:
-            blo = float(request.POST.get("birth_lon", "0.0"))
-        except ValueError:
-            blo = 0.0
-
-        btz = request.POST.get("birth_tz", "") or None
-
-        if bd:
-            birth_data = BirthData(date=bd, time=bt, lat=blt, lon=blo, tz=btz)
-            reading = birth_tarot_draw(
-                d=d, lat=lat, lon=lon, birth_data=birth_data,
-                house_system=house_system, spread_name=spread,
-                reversed_cards=reversed_cards,
-            )
-        else:
-            reading = tarot_draw_for_date(
-                d=d, lat=lat, lon=lon, house_system=house_system,
-                spread_name=spread, reversed_cards=reversed_cards,
-            )
-    else:
-        reading = tarot_draw_for_date(
-            d=d, lat=lat, lon=lon, house_system=house_system,
-            spread_name=spread, reversed_cards=reversed_cards,
+        history, _ = ReadingHistory.objects.update_or_create(
+            user=request.user,
+            date=reading.date,
+            defaults={"reading_data": context["reading"]},
         )
+        target = reverse("accounts-reading-detail", kwargs={"reading_id": history.id})
+        _update_default_profile(request.user, params)
 
+    if request.headers.get("HX-Request") == "true":
+        response = HttpResponse(status=204)
+        response["HX-Redirect"] = target
+        return response
+    return redirect(target)
+
+
+def _update_default_profile(user, params):
+    default = user.orb_profile.default_profile
+    if default is None:
+        return
+    default.lat = params["lat"]
+    default.lon = params["lon"]
+    default.house_system = params["house_system"].value
+    default.spread = params["spread"]
+    default.reversed_cards = params["reversed"]
+    default.save()
+
+
+def reading_result_view(request, reading_date):
+    """Render the canonical, deterministic reading for a date and inputs."""
+    day = _parse_date(reading_date, None)
+    if day is None:
+        raise Http404("Reading not found")
+
+    data = {"date": day.isoformat()}
+    if request.user.is_authenticated:
+        profile = request.user.orb_profile.default_profile
+        if profile is not None:
+            data.update(_profile_input_data(profile))
+    for key in (
+        "lat",
+        "lon",
+        "house_system",
+        "spread",
+        "reversed",
+        "birth_date",
+        "birth_time",
+        "birth_lat",
+        "birth_lon",
+        "birth_tz",
+    ):
+        if key in request.GET:
+            data[key] = request.GET[key]
+
+    params = _parse_reading_inputs(data, day)
+    reading = _calculate_reading(params)
+    context = _reading_page_context(reading)
+    context["canonical"] = True
+    context["save_params"] = _save_form_context(params)
+    context["today"] = date.today().isoformat()
+    return render(request, "frontend/reading_result.html", context)
+
+
+def _profile_input_data(profile):
+    data = {
+        "lat": profile.lat,
+        "lon": profile.lon,
+        "house_system": profile.house_system,
+        "spread": profile.spread,
+        "reversed": "on" if profile.reversed_cards else "",
+    }
+    if profile.birth_date:
+        data.update(
+            {
+                "birth_date": profile.birth_date.isoformat(),
+                "birth_time": (
+                    profile.birth_time.strftime("%H:%M")
+                    if profile.birth_time
+                    else ""
+                ),
+                "birth_lat": profile.birth_lat,
+                "birth_lon": profile.birth_lon,
+                "birth_tz": profile.birth_tz,
+            }
+        )
+    return data
+
+
+def reading_for_profile(profile, day):
+    """Draw the deterministic reading for a saved profile on a day."""
+    params = _parse_reading_inputs(_profile_input_data(profile), day)
+    return _calculate_reading(params)
+
+
+def reading_page_context(reading):
+    """Build the template context shared by reading pages."""
+    return _reading_page_context(reading)
+
+
+def _reading_page_context(reading):
     context = _build_reading_context(reading)
-    context["today"] = today
-
     composed = compose_reading(reading, _content_pack())
     context["composed"] = composed
     context["reading"]["composed"] = [
         {"title": section.title, "body": section.body}
         for section in composed.sections
     ]
-
-    # Save to user history if authenticated
-    if request.user.is_authenticated:
-        from orbpondering_web.accounts.models import ReadingHistory
-
-        ReadingHistory.objects.update_or_create(
-            user=request.user,
-            date=reading.date,
-            defaults={"reading_data": context.get("reading", {})},
-        )
-        # Update the user's default profile
-        default = request.user.orb_profile.default_profile
-        if default:
-            default.lat = lat
-            default.lon = lon
-            try:
-                default.house_system = house_system.value
-            except AttributeError:
-                default.house_system = str(house_system)
-            default.spread = spread
-            default.reversed_cards = reversed_cards
-            default.save()
-
-    is_htmx = request.headers.get("HX-Request") == "true"
-    template = "_reading_results.html" if is_htmx else "reading_result.html"
-    return render(request, f"frontend/{template}", context)
+    return context
 
 
-def _build_reading_context(reading):
+def _build_reading_context(reading, pack=None):
     """Build template context from a TarotReading."""
+    pack = pack or _content_pack()
+    source_ids = []
+
+    def collect(*ids):
+        for source_id in ids:
+            if source_id and source_id not in source_ids:
+                source_ids.append(source_id)
+
+    positions = []
+    for pos in reading.positions:
+        position = _position_context(pos, pack)
+        positions.append(position)
+        collect(*(source["id"] for source in position["card"].get("sources", ())))
+        house = position.get("house")
+        if house:
+            collect(*(source["id"] for source in house.get("sources", ())))
+
+    collect(pack.spread_positions_source)
     ctx = {
         "reading": {
             "date": reading.date.isoformat(),
             "house_system": reading.house_system.value,
+            "house_system_label": reading.house_system.value.replace("_", " ").title(),
             "seed": reading.seed,
             "spread": {
                 "name": reading.spread.name,
                 "positions": list(reading.spread.positions),
             },
-            "positions": [_position_context(p) for p in reading.positions],
+            "positions": positions,
         }
     }
 
@@ -204,6 +438,9 @@ def _build_reading_context(reading):
         chart = reading.chart
         planets = {}
         for body, ppos in chart.planetary_positions.items():
+            planet = pack.planets.get(body)
+            planet_sources = _source_dicts(pack, planet.sources) if planet else []
+            collect(*(source["id"] for source in planet_sources))
             planets[body] = {
                 "longitude": ppos.longitude,
                 "sign": ppos.zodiac_sign.full_name,
@@ -211,36 +448,56 @@ def _build_reading_context(reading):
                 "element": ppos.zodiac_sign.element,
                 "modality": ppos.zodiac_sign.modality,
                 "degree": round(ppos.longitude % 30, 1),
-                "meaning": PLANET_MEANINGS.get(body, ""),
+                "meaning": (
+                    planet.body
+                    if planet and planet.body
+                    else PLANET_MEANINGS.get(body, "")
+                ),
+                "sources": planet_sources,
             }
+        astronomy_sources = _source_dicts(pack, ASTROLOGY_SOURCE_IDS)
+        collect(*ASTROLOGY_SOURCE_IDS)
         ctx["reading"]["chart"] = {
             "date": chart.date.isoformat(),
             "ascendant": round(chart.ascendant, 1),
             "midheaven": round(chart.midheaven, 1),
             "dominant_element": chart.dominant_element,
+            "latitude": chart.latitude,
+            "longitude": chart.longitude,
             "planets": planets,
+            "sources": astronomy_sources,
+        }
+        ctx["reading"]["location"] = {
+            "lat": chart.latitude,
+            "lon": chart.longitude,
         }
 
     if reading.natal_chart:
+        natal = reading.natal_chart.birth_data
         ctx["reading"]["natal_chart"] = {
-            "birth_date": reading.natal_chart.birth_data.date.isoformat(),
+            "birth_date": natal.date.isoformat(),
+            "birth_time": natal.time.strftime("%H:%M") if natal.time else "",
+            "birth_lat": natal.lat,
+            "birth_lon": natal.lon,
+            "birth_tz": natal.tz or "",
         }
 
     if reading.aspects:
         tight = []
         loose_count = 0
-        for a in reading.aspects:
+        for aspect in reading.aspects:
             entry = {
-                "natal_body": a.natal_body,
-                "transit_body": a.transit_body,
-                "aspect_type": a.aspect_type.value,
-                "orb": round(a.orb, 1),
+                "natal_body": aspect.natal_body,
+                "transit_body": aspect.transit_body,
+                "aspect_type": aspect.aspect_type.name.lower(),
+                "orb": round(aspect.orb, 1),
             }
-            if a.orb <= 3:
+            if aspect.orb <= 3:
                 tight.append(entry)
             else:
                 loose_count += 1
         ctx["reading"]["aspects"] = tight
         ctx["reading"]["aspects_loose_count"] = loose_count
 
+    ctx["reading"]["sources"] = _source_dicts(pack, source_ids)
     return ctx

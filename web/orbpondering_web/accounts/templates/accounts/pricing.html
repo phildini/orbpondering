@@ -4,7 +4,7 @@
 {% block content %}
 <div class="max-w-4xl mx-auto">
   <h1 class="text-3xl font-bold text-primary text-center mb-2">Choose Your Plan</h1>
-  <p class="text-base-content/70 text-center mb-10">Daily readings are always free. Upgrade for more.</p>
+  <p class="text-base-content/70 text-center mb-10">Daily readings are always free and deterministic. Upgrade for more.</p>
 
   {% if must_upgrade %}
   <div class="alert alert-info shadow-lg mb-8">
@@ -35,12 +35,16 @@
           <li>✓ Full astrological chart</li>
           <li>✓ Save your preferences</li>
           <li>✓ 7-day reading history</li>
-          <li>✓ 7-day reading forecast</li>
+          <li>✓ 7-day upcoming previews</li>
           <li class="text-base-content/40">— Multiple profiles</li>
         </ul>
         {% if user.is_authenticated %}
         <div class="card-actions mt-6">
+          {% if is_orb %}
+          <span class="text-xs text-base-content/50">Included in Orb</span>
+          {% else %}
           <span class="badge badge-accent badge-outline py-3 px-4">Current Plan</span>
+          {% endif %}
         </div>
         {% else %}
         <div class="card-actions mt-6">

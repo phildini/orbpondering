@@ -1,0 +1,51 @@
+{% if day.url %}
+<a href="{{ day.url }}" class="block rounded-box border border-base-300 bg-base-200 p-4 transition hover:border-accent hover:bg-base-300/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+{% else %}
+<div class="block rounded-box border border-base-300 bg-base-200 p-4">
+{% endif %}
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex min-w-0 flex-1 items-start gap-4">
+      <div class="w-24 shrink-0">
+        <p class="font-semibold {% if day.is_today %}text-accent{% endif %}">{{ day.date|date:"D, M j" }}</p>
+        <p class="text-xs text-base-content/50">{{ day.relative_label }}</p>
+      </div>
+      <div class="min-w-0 flex-1">
+        {% if day.reading %}
+          <p class="text-xs text-accent">{{ day.reading.spread }}</p>
+          <ul class="mt-1 flex flex-wrap gap-1" aria-label="Cards in this reading">
+            {% for card in day.reading.cards|slice:":3" %}
+            <li class="badge badge-outline badge-sm" title="{{ card.label }}">
+              {{ card.name }}
+              <span class="sr-only">{% if card.upright %}upright{% else %}reversed{% endif %}</span>
+              <span aria-hidden="true">{% if card.upright %}↑{% else %}↓{% endif %}</span>
+            </li>
+            {% endfor %}
+            {% if day.reading.cards|length > 3 %}
+            <li class="text-xs text-base-content/50">+{{ day.reading.cards|length|add:"-3" }} more</li>
+            {% endif %}
+          </ul>
+        {% elif day.error %}
+          <p class="text-sm text-error">Could not prepare this reading. Try again.</p>
+        {% else %}
+          <p class="text-sm text-base-content/50">No saved reading for this date.</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
+      <span class="badge badge-sm {{ day.status_class }}">{{ day.status_label }}</span>
+      {% if day.url %}
+        {% if day.from_db or day.reading and not day.is_future %}
+        <span class="text-xs text-accent">View reading →</span>
+        {% elif day.is_today or day.is_future %}
+        <span class="text-xs text-accent">Open preview →</span>
+        {% else %}
+        <span class="text-xs text-accent">Read this date →</span>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+{% if day.url %}
+</a>
+{% else %}
+</div>
+{% endif %}

@@ -1,10 +1,16 @@
 {% extends "frontend/base.html" %}
-{% block title %}New Reading{% endblock %}
+{% block title %}Open a Reading{% endblock %}
 
 {% block content %}
 <div id="reading-content" class="max-w-2xl mx-auto">
-  <h1 class="text-3xl font-bold text-primary mb-2">New Reading</h1>
-  <p class="text-base-content/70 mb-8">Set your date and location to seed the astrological draw.</p>
+  <h1 class="text-3xl font-bold text-primary mb-2">Open a Reading</h1>
+  <p class="text-base-content/70 mb-2">
+    Choose a date, place, and spread. Readings are deterministic: the same date,
+    location, and settings always produce the same spread.
+  </p>
+  <p class="mb-8 text-xs text-base-content/50">
+    <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are calculated</a>
+  </p>
 
   <div id="restore-notice" class="hidden text-xs text-accent mb-2"></div>
 
@@ -37,7 +43,10 @@
     <div class="form-control">
       <label class="label">
         <span class="label-text">Or search city / ZIP</span>
-        <span class="label-text-alt text-xs text-base-content/50">via OpenStreetMap</span>
+        <span class="label-text-alt text-xs text-base-content/50">
+          via <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="link link-hover">OpenStreetMap<span class="sr-only"> (opens in a new tab)</span></a>
+          / <a href="https://nominatim.org/" target="_blank" rel="noopener" class="link link-hover">Nominatim<span class="sr-only"> (opens in a new tab)</span></a>
+        </span>
       </label>
       <div class="flex gap-2">
         <input type="text" id="city-search" placeholder="New York, 10001, London..."
@@ -81,7 +90,7 @@
       </label>
     </div>
 
-    <details class="collapse collapse-arrow bg-base-300">
+    <details class="collapse collapse-arrow bg-base-300"{% if open_natal %} open{% endif %}>
       <summary class="collapse-title text-sm font-medium text-accent">Natal Chart Mode (optional)</summary>
       <div class="collapse-content space-y-3 pt-3">
         <div id="natal-restore-notice" class="hidden text-xs text-info mb-1">📅 Natal data restored from saved info</div>
@@ -106,7 +115,13 @@
           </div>
         </div>
         <div class="form-control">
-          <label class="label"><span class="label-text">Or search birth city / ZIP</span></label>
+          <label class="label">
+            <span class="label-text">Or search birth city / ZIP</span>
+            <span class="label-text-alt text-xs text-base-content/50">
+              via <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="link link-hover">OpenStreetMap<span class="sr-only"> (opens in a new tab)</span></a>
+              / <a href="https://nominatim.org/" target="_blank" rel="noopener" class="link link-hover">Nominatim<span class="sr-only"> (opens in a new tab)</span></a>
+            </span>
+          </label>
           <div class="flex gap-2">
             <input type="text" id="birth-city-search" placeholder="New York, 10001..."
                    class="input input-bordered w-full">
@@ -122,12 +137,12 @@
     </details>
 
     <button type="submit" class="btn btn-primary btn-block">
-      ✦ Calculate Reading
+      ✦ Open Reading
     </button>
 
     <div class="htmx-indicator flex items-center justify-center gap-3 py-4 text-accent">
       <span class="loading loading-spinner loading-md"></span>
-      <span>Calculating chart... (first use may take a few seconds)</span>
+      <span>Preparing your reading…</span>
     </div>
   </form>
 </div>

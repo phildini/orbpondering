@@ -1,10 +1,12 @@
 Your Daily Orb for {{ date|date:"F j, Y" }}
+This reading is fixed by the sky for this date and place.
 
 {% for section in composed.sections %}
 {{ section.title }}
 {{ section.body }}
 
 {% endfor %}
-Read your dashboard: {{ reading_url }}
+Open this reading: {{ reading_url }}
 Journal: {{ journal_url }}
 Manage your Daily Orb: {{ settings_url }}
+Sources & methodology: {{ sources_url }}

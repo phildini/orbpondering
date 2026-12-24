@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./orbpondering_web/frontend/templates/**/*.html",
+    "./orbpondering_web/**/templates/**/*.html",
   ],
   plugins: [require("daisyui")],
   daisyui: {

@@ -9,6 +9,7 @@ from django.conf import settings
 from django.contrib.sites.models import Site
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
+from django.urls import reverse
 from orbpondering.compose import compose_reading
 from orbpondering.constants import HouseSystem
 from orbpondering.draw import birth_tarot_draw, tarot_draw_for_date
@@ -77,11 +78,12 @@ def build_daily_reading(profile: UserProfile, day: date):
         {"title": section.title, "body": section.body}
         for section in composed.sections
     ]
-    ReadingHistory.objects.update_or_create(
+    history, _ = ReadingHistory.objects.update_or_create(
         user=profile.user,
         date=reading.date,
         defaults={"reading_data": summary},
     )
+    summary["reading_id"] = history.id
     return reading, composed, summary
 
 
@@ -110,13 +112,20 @@ def send_daily_orb(day: date, *, dry_run: bool = False) -> int:
         if profile is None:
             continue
         try:
-            _reading, composed, _summary = build_daily_reading(profile, day)
+            _reading, composed, summary = build_daily_reading(profile, day)
+            reading_id = summary.get("reading_id")
+            reading_url = (
+                f"{base_url}{reverse('accounts-reading-detail', args=[reading_id])}"
+                if reading_id
+                else f"{base_url}/accounts/dashboard/"
+            )
             context = {
                 "date": day,
                 "composed": composed,
-                "reading_url": f"{base_url}/accounts/dashboard/",
+                "reading_url": reading_url,
                 "journal_url": f"{base_url}/accounts/journal/",
                 "settings_url": f"{base_url}/accounts/settings/",
+                "sources_url": f"{base_url}{reverse('sources')}#methodology",
             }
             subject = f"Your Daily Orb — {day.isoformat()}"
             text = render_to_string("accounts/email/daily_orb.txt", context)
