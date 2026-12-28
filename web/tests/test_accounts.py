@@ -149,6 +149,23 @@ class TestPricingView:
         assert "Current Plan" not in html
 
 
+class TestIndexView:
+    def test_anonymous_gets_landing(self, client, db):
+        resp = client.get("/")
+        assert resp.status_code == 200
+        assert "Daily Tarot" in resp.content.decode()
+
+    def test_authenticated_redirects_to_dashboard(self, client, db):
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        user = User.objects.create_user(username="testuser", email="test@example.com")
+        client.force_login(user)
+        resp = client.get("/")
+        assert resp.status_code == 302
+        assert resp["Location"] == "/accounts/dashboard/"
+
+
 class TestDashboardView:
     def test_requires_login(self, client, db):
         resp = client.get("/accounts/dashboard/")

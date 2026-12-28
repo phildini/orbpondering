@@ -259,7 +259,9 @@ def _save_form_context(params):
 
 
 def index(request):
-    """Landing page."""
+    """Landing page, or dashboard for signed-in users."""
+    if request.user.is_authenticated:
+        return redirect("accounts-dashboard")
     return render(request, "frontend/index.html", {"today": date.today().isoformat()})
 
 
@@ -277,6 +279,21 @@ def reading_view(request):
     if request.method == "GET":
         requested = request.GET.get("date")
         chosen = _parse_date(requested, today) if requested else today
+        if (
+            request.user.is_authenticated
+            and request.GET.get("new") != "1"
+            and request.GET.get("natal") != "1"
+        ):
+            from orbpondering_web.accounts.models import ReadingHistory
+
+            history = ReadingHistory.objects.filter(
+                user=request.user, date=chosen
+            ).first()
+            if history is not None:
+                return redirect(
+                    "accounts-reading-detail",
+                    reading_id=history.id,
+                )
         context = {
             "today": chosen.isoformat(),
             "open_natal": request.GET.get("natal") == "1",

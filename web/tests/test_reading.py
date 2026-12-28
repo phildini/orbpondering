@@ -97,6 +97,76 @@ def test_canonical_reading_rejects_invalid_date(client):
 
 
 @pytest.mark.django_db
+def test_reading_form_redirects_to_saved_reading_for_day(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    history = ReadingHistory.objects.create(
+        user=user,
+        date=date.today(),
+        reading_data={"seed": 1, "positions": []},
+    )
+    client.force_login(user)
+    resp = client.get("/reading/")
+    assert resp.status_code == 302
+    assert resp["Location"] == f"/accounts/readings/{history.id}/"
+
+
+@pytest.mark.django_db
+def test_reading_form_redirects_to_saved_reading_for_requested_date(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    history = ReadingHistory.objects.create(
+        user=user,
+        date=date(2026, 6, 21),
+        reading_data={"seed": 1, "positions": []},
+    )
+    client.force_login(user)
+    resp = client.get("/reading/?date=2026-06-21")
+    assert resp.status_code == 302
+    assert resp["Location"] == f"/accounts/readings/{history.id}/"
+
+
+@pytest.mark.django_db
+def test_reading_form_opens_when_no_saved_reading_for_day(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    resp = client.get("/reading/")
+    assert resp.status_code == 200
+    assert "Open a Reading" in resp.content.decode()
+
+
+@pytest.mark.django_db
+def test_reading_form_new_bypasses_saved_reading_redirect(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    ReadingHistory.objects.create(
+        user=user,
+        date=date.today(),
+        reading_data={"seed": 1, "positions": []},
+    )
+    client.force_login(user)
+    resp = client.get("/reading/?new=1")
+    assert resp.status_code == 200
+    assert "Open a Reading" in resp.content.decode()
+
+
+@pytest.mark.django_db
+def test_reading_form_natal_bypasses_saved_reading_redirect(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    ReadingHistory.objects.create(
+        user=user,
+        date=date.today(),
+        reading_data={"seed": 1, "positions": []},
+    )
+    client.force_login(user)
+    resp = client.get("/reading/?natal=1")
+    assert resp.status_code == 200
+    assert 'collapse-arrow bg-base-300" open' in resp.content.decode()
+
+
+@pytest.mark.django_db
 def test_natal_landing_link_opens_natal_mode(client):
     resp = client.get("/reading/?natal=1")
     assert resp.status_code == 200
