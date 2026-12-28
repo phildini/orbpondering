@@ -55,10 +55,10 @@ sources:
     license: ODbL 1.0; attribution required
     used_for: Optional place lookup; coordinates can be entered manually.
   - id: rws_art
-    name: Rider-Waite-Smith card scans (1909)
-    url: https://commons.wikimedia.org/wiki/Category:Rider-Waite_tarot_deck
-    license: Public domain in the US; verify jurisdiction
-    used_for: Card art, when bundled.
+    name: Rider-Waite-Smith card art (1909/1910, Pamela Colman Smith)
+    url: https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)
+    license: Public domain worldwide (PD-old-70); optimized WebP derivatives sourced via mixvlad/TarotCards
+    used_for: Bundled card images on reading pages and API responses.
   - id: audiowide
     name: Audiowide
     url: https://fonts.google.com/specimen/Audiowide

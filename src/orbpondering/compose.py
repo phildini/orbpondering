@@ -6,10 +6,11 @@ astronomy and content entries that declare their sources.
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from datetime import date
 from typing import TYPE_CHECKING
+
+from orbpondering.cards import card_slug
 
 if TYPE_CHECKING:
     from orbpondering.content.schema import ContentPack
@@ -51,11 +52,6 @@ class ComposedReading:
         return "\n\n".join(
             f"{section.title}\n{section.body}" for section in self.sections
         )
-
-
-def card_slug(name: str) -> str:
-    """Convert a card name to its content id."""
-    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 def moon_phase_id(chart: Chart | None) -> str:

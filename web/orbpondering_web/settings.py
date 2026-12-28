@@ -152,6 +152,7 @@ else:
     }
 
 STATIC_URL = "static/"
+TAROT_IMAGE_BASE_URL = os.environ.get("TAROT_IMAGE_BASE_URL", "").strip()
 STATICFILES_DIRS = [
     BASE_DIR / "orbpondering_web" / "frontend" / "static",
 ]

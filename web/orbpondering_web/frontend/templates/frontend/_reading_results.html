@@ -47,6 +47,13 @@
     {% for pos in r.positions %}
     <div class="card bg-base-200 border-l-4
       {% if pos.card.element == 'fire' %}border-error{% elif pos.card.element == 'water' %}border-info{% elif pos.card.element == 'air' %}border-warning{% elif pos.card.element == 'earth' %}border-success{% else %}border-primary{% endif %}">
+      {% if pos.image_url %}
+      <figure class="flex justify-center px-4 pt-4">
+        <img src="{{ pos.image_url }}" alt="{{ pos.image_alt }}"
+             width="480" height="823" loading="lazy" decoding="async"
+             class="tarot-card-art{% if not pos.card.upright %} tarot-card-art--reversed{% endif %}">
+      </figure>
+      {% endif %}
       <div class="card-body">
         <div class="flex justify-between items-start">
           <h2 class="card-title text-lg">{{ pos.card.name }}</h2>
