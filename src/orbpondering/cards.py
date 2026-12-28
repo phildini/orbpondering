@@ -2,9 +2,15 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from orbpondering.constants import Arcana, Suit
+
+
+def card_slug(name: str) -> str:
+    """Convert a card name to its content and art identifier."""
+    return re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
 
 
 @dataclass(frozen=True)
@@ -15,6 +21,11 @@ class Card:
     number: int | None = None
     keywords: tuple[str, ...] = ()
     upright: bool = True
+
+    @property
+    def slug(self) -> str:
+        """Stable identifier used by content packs and card art."""
+        return card_slug(self.name)
 
 
 MAJOR_ARCANA: tuple[Card, ...] = tuple(

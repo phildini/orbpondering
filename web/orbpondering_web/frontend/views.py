@@ -13,6 +13,8 @@ from orbpondering.content import load_pack
 from orbpondering.draw import birth_tarot_draw, tarot_draw_for_date
 from orbpondering.models import BirthData
 
+from orbpondering_web.card_art import card_image_url
+
 PLANET_MEANINGS = {
     "sun": "Core identity, ego, life force, vitality",
     "moon": "Emotions, intuition, subconscious, habits",
@@ -71,6 +73,8 @@ def _position_context(pos, pack):
             "upright": card.upright,
             "number": card.number,
         },
+        "image_url": card_image_url(card),
+        "image_alt": card.name if card.upright else f"{card.name} (reversed)",
         "house_number": pos.house_number,
     }
     content = pack.cards.get(card_slug(card.name))

@@ -1,4 +1,4 @@
-.PHONY: web-dev web-build web-install license-audit sky-precompute daily-orb
+.PHONY: web-dev web-build web-install license-audit sky-precompute daily-orb tarot-art
 
 web-install:
 	cd web && uv sync && npm install && uv run build-css
@@ -21,3 +21,6 @@ sky-precompute:
 
 daily-orb:
 	cd web && uv run python manage.py send_daily_orb
+
+tarot-art:
+	uv run --with pillow python scripts/fetch_tarot_art.py

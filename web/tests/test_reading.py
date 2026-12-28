@@ -1,9 +1,11 @@
 """Tests for the reading view and composed reading output."""
 
+import re
 from datetime import date
 
 import pytest
 from django.contrib.auth import get_user_model
+from orbpondering.cards import DECK, card_slug
 
 from orbpondering_web.accounts.models import ReadingHistory
 
@@ -99,3 +101,70 @@ def test_natal_landing_link_opens_natal_mode(client):
     resp = client.get("/reading/?natal=1")
     assert resp.status_code == 200
     assert 'collapse-arrow bg-base-300" open' in resp.content.decode()
+
+
+@pytest.mark.django_db
+def test_canonical_reading_renders_card_art(client):
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign&spread=three_card"
+    )
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert html.count('class="tarot-card-art') == 3
+    sources = re.findall(
+        r'<img src="(/static/img/tarot/rider-waite/[a-z0-9_]+\.webp)"', html
+    )
+    assert len(sources) == 3
+    slugs = {path.rsplit("/", 1)[-1].removesuffix(".webp") for path in sources}
+    assert slugs <= {card.slug for card in DECK}
+    assert len(slugs) == 3
+
+
+@pytest.mark.django_db
+def test_canonical_reading_marks_reversed_card_art(client):
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign"
+        "&spread=three_card&reversed=on"
+    )
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert html.count('class="tarot-card-art') == 3
+    assert html.count("tarot-card-art--reversed") == 1
+    assert "(reversed)" in html
+
+
+@pytest.mark.django_db
+def test_saved_reading_detail_renders_card_art(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    resp = client.post("/reading/", {**_valid_post_data(), "spread": "three_card"})
+    detail = client.get(resp["Location"])
+    assert detail.status_code == 200
+    assert detail.content.decode().count('class="tarot-card-art') == 3
+
+
+@pytest.mark.django_db
+def test_api_reading_includes_card_image_url(client, monkeypatch):
+    monkeypatch.delenv("ORBPONDERING_API_KEY", raising=False)
+    resp = client.post(
+        "/api/reading/",
+        {
+            "date": "2026-06-21",
+            "lat": 37.77,
+            "lon": -122.42,
+            "house_system": "whole_sign",
+            "spread": "three_card",
+        },
+        content_type="application/json",
+        HTTP_X_API_KEY="dev-key",
+    )
+    assert resp.status_code == 200
+    positions = resp.json()["reading"]["positions"]
+    assert len(positions) == 3
+    for position in positions:
+        card = position["card"]
+        expected_slug = card_slug(card["name"])
+        assert card["image_url"] == (
+            f"http://testserver/static/img/tarot/rider-waite/{expected_slug}.webp"
+        )

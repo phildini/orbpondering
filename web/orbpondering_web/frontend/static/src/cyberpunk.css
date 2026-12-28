@@ -273,6 +273,21 @@ details.collapse:hover {
 #reading-content .grid > .card:nth-child(9)  { animation-delay: 0.48s; }
 #reading-content .grid > .card:nth-child(10) { animation-delay: 0.54s; }
 
+/* ===== Tarot Card Art ===== */
+.tarot-card-art {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.tarot-card-art--reversed {
+  transform: rotate(180deg);
+}
+
 /* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   #reading-content .grid > .card {

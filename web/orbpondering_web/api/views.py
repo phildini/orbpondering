@@ -9,6 +9,8 @@ from rest_framework.decorators import api_view
 from rest_framework.request import Request
 from rest_framework.response import Response
 
+from orbpondering_web.card_art import card_image_url
+
 from .serializers import NatalReadingRequestSerializer, ReadingRequestSerializer
 
 PLANET_MEANINGS = {
@@ -25,7 +27,7 @@ PLANET_MEANINGS = {
 }
 
 
-def _reading_to_dict(reading: TarotReading) -> dict:
+def _reading_to_dict(reading: TarotReading, request: Request | None = None) -> dict:
     """Convert a TarotReading dataclass to a JSON-safe dict."""
     positions = []
     for pos in reading.positions:
@@ -34,6 +36,7 @@ def _reading_to_dict(reading: TarotReading) -> dict:
             "name": card.name,
             "arcana": card.arcana.value,
             "upright": card.upright,
+            "image_url": card_image_url(card, request=request),
         }
         if card.suit:
             card_dict["suit"] = card.suit.full_name
@@ -130,7 +133,7 @@ def create_reading(request: Request) -> Response:
         reversed_cards=data["reversed"],
     )
 
-    return Response({"reading": _reading_to_dict(reading)})
+    return Response({"reading": _reading_to_dict(reading, request=request)})
 
 
 @api_view(["POST"])
@@ -168,4 +171,4 @@ def create_natal_reading(request: Request) -> Response:
         reversed_cards=data["reversed"],
     )
 
-    return Response({"reading": _reading_to_dict(reading)})
+    return Response({"reading": _reading_to_dict(reading, request=request)})
