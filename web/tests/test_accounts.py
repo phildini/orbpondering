@@ -184,7 +184,9 @@ class TestDashboardView:
         assert "Today" in html
         assert "Next 7 Days" in html
         assert "Past 7 Days" in html
-        assert "Fixed preview" in html
+        assert "Preview reading" in html
+        assert "Fixed preview" not in html
+        assert "Not saved" not in html
 
     def test_renders_past_reading_links_and_detail(self, client, db):
         from datetime import date, timedelta
@@ -214,6 +216,24 @@ class TestDashboardView:
         assert "Saved" in html
         assert resp.context["past_days"][0]["date"] == yesterday
         assert resp.context["past_days"][0]["reading"] is not None
+        assert resp.context["past_days"][0]["status_label"] == "Saved"
+
+    def test_unsaved_past_day_links_to_preview(self, client, db):
+        from datetime import date, timedelta
+
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        user = User.objects.create_user(username="testuser", email="test@example.com")
+        client.force_login(user)
+        resp = client.get("/accounts/dashboard/")
+        past_day = resp.context["past_days"][0]
+        yesterday = date.today() - timedelta(days=1)
+        assert past_day["date"] == yesterday
+        assert past_day["from_db"] is False
+        assert past_day["status_label"] == "Preview"
+        assert past_day["reading"] is not None
+        assert past_day["url"].startswith(f"/reading/{yesterday.isoformat()}/")
 
 
 class TestSettingsView:

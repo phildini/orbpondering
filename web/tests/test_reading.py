@@ -37,12 +37,30 @@ def test_reading_post_redirects_to_canonical_reading(client):
 
 
 @pytest.mark.django_db
-def test_reading_post_saves_and_redirects_to_saved_detail(client):
+def test_reading_post_previews_without_saving_for_signed_in_user(client):
     User = get_user_model()
     user = User.objects.create_user(username="reader", email="reader@example.com")
     client.force_login(user)
 
     resp = client.post("/reading/", _valid_post_data())
+    assert resp.status_code == 302
+    assert resp["Location"].startswith("/reading/2026-06-21/?")
+    assert not ReadingHistory.objects.filter(user=user).exists()
+
+    preview = client.get(resp["Location"])
+    assert preview.status_code == 200
+    html = preview.content.decode()
+    assert "Not saved yet" in html
+    assert "Save to my history" in html
+
+
+@pytest.mark.django_db
+def test_save_reading_post_saves_and_redirects_to_saved_detail(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+
+    resp = client.post("/reading/save/", _valid_post_data())
     history = ReadingHistory.objects.get(user=user, date=date(2026, 6, 21))
     assert resp.status_code == 302
     assert resp["Location"] == f"/accounts/readings/{history.id}/"
@@ -53,6 +71,35 @@ def test_reading_post_saves_and_redirects_to_saved_detail(client):
     assert "Saved Reading" in html
     assert "Back to readings" in html
     assert history.reading_data["sources"]
+
+
+@pytest.mark.django_db
+def test_save_reading_does_not_change_default_profile(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+
+    client.post(
+        "/reading/save/",
+        {
+            **_valid_post_data(),
+            "lat": "40.7128",
+            "lon": "-74.0060",
+            "spread": "three_card",
+        },
+    )
+    profile = user.orb_profile.default_profile
+    assert profile.lat == 0.0
+    assert profile.lon == 0.0
+    assert profile.spread == "daily"
+
+
+@pytest.mark.django_db
+def test_anonymous_save_redirects_to_preview_without_saving(client):
+    resp = client.post("/reading/save/", _valid_post_data())
+    assert resp.status_code == 302
+    assert resp["Location"].startswith("/reading/2026-06-21/?")
+    assert not ReadingHistory.objects.exists()
 
 
 @pytest.mark.django_db
@@ -75,8 +122,73 @@ def test_canonical_reading_shows_save_form_for_signed_in_user(client):
         "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign&spread=daily"
     )
     assert resp.status_code == 200
-    assert "Save to my readings" in resp.content.decode()
+    assert "Save to my history" in resp.content.decode()
     assert not ReadingHistory.objects.filter(user=user).exists()
+
+
+@pytest.mark.django_db
+def test_canonical_reading_shows_saved_state_when_preview_matches(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    url = (
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42"
+        "&house_system=whole_sign&spread=daily"
+    )
+    preview = client.get(url)
+    assert preview.status_code == 200
+    ReadingHistory.objects.create(
+        user=user,
+        date=date(2026, 6, 21),
+        reading_data=preview.context["reading"],
+    )
+
+    resp = client.get(url)
+    html = resp.content.decode()
+    assert "This reading is saved in your history" in html
+    assert "View saved reading" in html
+    assert "Save to my history" not in html
+
+
+@pytest.mark.django_db
+def test_canonical_reading_offers_replace_for_different_saved_reading(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    url = (
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42"
+        "&house_system=whole_sign&spread=daily"
+    )
+    preview = client.get(url)
+    saved_data = dict(preview.context["reading"])
+    saved_data["seed"] = 999
+    ReadingHistory.objects.create(
+        user=user,
+        date=date(2026, 6, 21),
+        reading_data=saved_data,
+    )
+
+    resp = client.get(url)
+    html = resp.content.decode()
+    assert "Saved reading differs" in html
+    assert "Replace saved reading" in html
+    assert "View saved reading" in html
+
+
+@pytest.mark.django_db
+def test_saving_same_date_replaces_existing_reading(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+
+    client.post("/reading/save/", _valid_post_data())
+    client.post(
+        "/reading/save/",
+        {**_valid_post_data(), "spread": "three_card"},
+    )
+    histories = ReadingHistory.objects.filter(user=user, date=date(2026, 6, 21))
+    assert histories.count() == 1
+    assert histories.first().reading_data["spread"]["name"] == "Three Card Spread"
 
 
 @pytest.mark.django_db
@@ -133,7 +245,7 @@ def test_reading_form_opens_when_no_saved_reading_for_day(client):
     client.force_login(user)
     resp = client.get("/reading/")
     assert resp.status_code == 200
-    assert "Open a Reading" in resp.content.decode()
+    assert "Preview a Reading" in resp.content.decode()
 
 
 @pytest.mark.django_db
@@ -148,7 +260,7 @@ def test_reading_form_new_bypasses_saved_reading_redirect(client):
     client.force_login(user)
     resp = client.get("/reading/?new=1")
     assert resp.status_code == 200
-    assert "Open a Reading" in resp.content.decode()
+    assert "Preview a Reading" in resp.content.decode()
 
 
 @pytest.mark.django_db
@@ -208,7 +320,7 @@ def test_saved_reading_detail_renders_card_art(client):
     User = get_user_model()
     user = User.objects.create_user(username="reader", email="reader@example.com")
     client.force_login(user)
-    resp = client.post("/reading/", {**_valid_post_data(), "spread": "three_card"})
+    resp = client.post("/reading/save/", {**_valid_post_data(), "spread": "three_card"})
     detail = client.get(resp["Location"])
     assert detail.status_code == 200
     assert detail.content.decode().count('class="tarot-card-art') == 3

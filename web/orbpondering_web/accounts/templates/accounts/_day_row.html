@@ -27,19 +27,17 @@
         {% elif day.error %}
           <p class="text-sm text-error">Could not prepare this reading. Try again.</p>
         {% else %}
-          <p class="text-sm text-base-content/50">No saved reading for this date.</p>
+          <p class="text-sm text-base-content/50">No preview available for this date.</p>
         {% endif %}
       </div>
     </div>
     <div class="flex shrink-0 items-center gap-3 sm:flex-col sm:items-end sm:gap-1">
       <span class="badge badge-sm {{ day.status_class }}">{{ day.status_label }}</span>
       {% if day.url %}
-        {% if day.from_db or day.reading and not day.is_future %}
-        <span class="text-xs text-accent">View reading →</span>
-        {% elif day.is_today or day.is_future %}
-        <span class="text-xs text-accent">Open preview →</span>
+        {% if day.from_db %}
+        <span class="text-xs text-accent">View saved reading →</span>
         {% else %}
-        <span class="text-xs text-accent">Read this date →</span>
+        <span class="text-xs text-accent">Preview reading →</span>
         {% endif %}
       {% endif %}
     </div>
