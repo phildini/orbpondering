@@ -40,7 +40,7 @@ def _relative_label(day, today):
     return f"{days_ago} day{'s' if days_ago != 1 else ''} ago"
 
 
-def _dashboard_day(day, today, section, profile, histories):
+def _dashboard_day(day, today, profile, histories):
     history = histories.get(day)
     if history is not None:
         return {
@@ -58,20 +58,6 @@ def _dashboard_day(day, today, section, profile, histories):
             "error": False,
         }
 
-    if section == "past":
-        return {
-            "date": day,
-            "is_today": False,
-            "is_future": False,
-            "reading": None,
-            "from_db": False,
-            "url": f"{reverse('reading-form')}?date={day.isoformat()}",
-            "status_label": "Not saved",
-            "status_class": "badge-ghost",
-            "relative_label": _relative_label(day, today),
-            "error": False,
-        }
-
     try:
         reading = reading_for_profile(profile, day)
         context = _build_reading_context(reading)
@@ -83,7 +69,7 @@ def _dashboard_day(day, today, section, profile, histories):
             "reading": summary,
             "from_db": False,
             "url": reading_url_for_profile(profile, day),
-            "status_label": "Fixed for today" if day == today else "Fixed preview",
+            "status_label": "Preview",
             "status_class": "badge-outline",
             "relative_label": _relative_label(day, today),
             "error": False,
@@ -121,12 +107,11 @@ def dashboard(request):
         )
     }
 
-    today_day = _dashboard_day(today, today, "today", profile, histories)
+    today_day = _dashboard_day(today, today, profile, histories)
     upcoming_days = [
         _dashboard_day(
             today + timedelta(days=offset),
             today,
-            "future",
             profile,
             histories,
         )
@@ -136,7 +121,6 @@ def dashboard(request):
         _dashboard_day(
             today - timedelta(days=offset),
             today,
-            "past",
             profile,
             histories,
         )

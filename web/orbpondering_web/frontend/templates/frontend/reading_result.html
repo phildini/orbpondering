@@ -1,20 +1,37 @@
 {% extends "frontend/base.html" %}
-{% block title %}{% if saved_reading %}Saved Reading{% else %}Your Reading{% endif %}{% endblock %}
+{% block title %}{% if saved_reading %}Saved Reading{% elif canonical %}Reading Preview{% else %}Your Reading{% endif %}{% endblock %}
 
 {% block content %}
 {% if saved_reading %}
 <div class="max-w-4xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-2 text-sm">
   <a href="{% url 'accounts-dashboard' %}" class="link link-accent">← Back to readings</a>
-  <span class="text-xs text-base-content/50">Saved {{ saved_reading.created_at|date:"M j, Y" }}</span>
+  <span class="flex items-center gap-2">
+    <span class="badge badge-success badge-sm">Saved</span>
+    <span class="text-xs text-base-content/50">Saved {{ saved_reading.updated_at|date:"M j, Y" }}</span>
+  </span>
 </div>
 {% elif canonical %}
 <div class="max-w-4xl mx-auto mb-4 flex flex-col gap-3 rounded-box border border-accent/30 bg-base-200 p-4 sm:flex-row sm:items-center sm:justify-between">
-  <p class="text-sm text-base-content/70">
-    Preview of the fixed reading for {{ reading.date }}.
-    <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are fixed</a>.
-  </p>
-  {% if user.is_authenticated and save_params %}
-  <form method="post" action="{% url 'reading-form' %}">
+  <div class="text-sm text-base-content/70 space-y-1">
+    {% if saved_for_date %}
+      {% if saved_matches_preview %}
+        <p><span class="badge badge-success badge-sm mr-1">Saved</span> This reading is saved in your history.</p>
+      {% else %}
+        <p><span class="badge badge-warning badge-sm mr-1">Saved reading differs</span> You have a different reading saved for {{ reading.date }}.</p>
+      {% endif %}
+      <p class="text-xs text-base-content/50">
+        <a href="{% url 'accounts-reading-detail' reading_id=saved_for_date.id %}" class="link link-accent">View saved reading</a>
+        · <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are fixed</a>
+      </p>
+    {% else %}
+      <p><span class="badge badge-outline badge-sm mr-1">Preview</span> Not saved yet — preview of the fixed reading for {{ reading.date }}.</p>
+      <p class="text-xs text-base-content/50">
+        <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are fixed</a>
+      </p>
+    {% endif %}
+  </div>
+  {% if user.is_authenticated and save_params and not saved_matches_preview %}
+  <form method="post" action="{% url 'reading-save' %}"{% if saved_for_date %} onsubmit="return confirm('Replace your saved reading for {{ reading.date }}?');"{% endif %}>
     {% csrf_token %}
     <input type="hidden" name="date" value="{{ save_params.date }}">
     <input type="hidden" name="lat" value="{{ save_params.lat }}">
@@ -27,8 +44,12 @@
     <input type="hidden" name="birth_lat" value="{{ save_params.birth_lat }}">
     <input type="hidden" name="birth_lon" value="{{ save_params.birth_lon }}">
     <input type="hidden" name="birth_tz" value="{{ save_params.birth_tz }}">
-    <button type="submit" class="btn btn-primary btn-sm">Save to my readings</button>
+    <button type="submit" class="btn btn-primary btn-sm">
+      {% if saved_for_date %}Replace saved reading{% else %}Save to my history{% endif %}
+    </button>
   </form>
+  {% elif not user.is_authenticated %}
+  <a href="{% url 'stagedoor:token-post' %}" class="btn btn-outline btn-accent btn-sm">Sign in to save</a>
   {% endif %}
 </div>
 {% endif %}

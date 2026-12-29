@@ -1,12 +1,13 @@
 {% extends "frontend/base.html" %}
-{% block title %}Open a Reading{% endblock %}
+{% block title %}Preview a Reading{% endblock %}
 
 {% block content %}
 <div id="reading-content" class="max-w-2xl mx-auto">
-  <h1 class="text-3xl font-bold text-primary mb-2">Open a Reading</h1>
+  <h1 class="text-3xl font-bold text-primary mb-2">Preview a Reading</h1>
   <p class="text-base-content/70 mb-2">
     Choose a date, place, and spread. Readings are deterministic: the same date,
-    location, and settings always produce the same spread.
+    location, and settings always produce the same spread. You'll see a preview
+    first, and can save it to your history.
   </p>
   <p class="mb-8 text-xs text-base-content/50">
     <a href="{% url 'sources' %}#methodology" class="link link-accent">How readings are calculated</a>
@@ -137,7 +138,7 @@
     </details>
 
     <button type="submit" class="btn btn-primary btn-block">
-      ✦ Open Reading
+      ✦ Preview Reading
     </button>
 
     <div class="htmx-indicator flex items-center justify-center gap-3 py-4 text-accent">

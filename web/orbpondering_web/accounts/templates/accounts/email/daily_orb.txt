@@ -1,5 +1,5 @@
 Your Daily Orb for {{ date|date:"F j, Y" }}
-This reading is fixed by the sky for this date and place.
+This reading is fixed by the sky for this date and place, and has been saved to your history.
 
 {% for section in composed.sections %}
 {{ section.title }}

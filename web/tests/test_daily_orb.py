@@ -62,6 +62,7 @@ class TestSendDailyOrb:
         assert message.to == ["active@example.com"]
         assert "Daily Orb" in message.subject
         assert "Your Daily Orb" in message.body
+        assert "saved to your history" in message.body
         assert "Opening" in message.body
         assert "Manage your Daily Orb" in message.body
         assert "/accounts/readings/" in message.body

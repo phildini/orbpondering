@@ -7,8 +7,9 @@
     <div>
       <h1 class="text-2xl font-bold text-primary mb-2">Your Readings</h1>
       <p class="text-base-content/70">
-        Every date has one fixed reading for your profile. Open any row to read it;
-        past rows are saved readings, and upcoming rows are previews of what is already fixed.
+        Every date has one fixed reading for your profile. Saved readings live in
+        your history; anything marked <span class="badge badge-outline badge-xs">Preview</span>
+        can be saved when you open it.
       </p>
       <p class="mt-2 text-xs text-base-content/50">
         Previewing with <span class="font-medium text-base-content/70">{{ profile.name }}</span>
@@ -16,7 +17,7 @@
         · <a href="{% url 'accounts-settings' %}" class="link link-accent">Change defaults</a>
       </p>
     </div>
-    <a href="{% url 'reading-form' %}" class="btn btn-outline btn-accent btn-sm shrink-0">Open a Reading</a>
+    <a href="{% url 'reading-form' %}" class="btn btn-outline btn-accent btn-sm shrink-0">Preview a Reading</a>
   </header>
 
   <section aria-labelledby="today-heading">
@@ -29,7 +30,7 @@
   <section aria-labelledby="upcoming-heading">
     <div class="mb-3 flex items-baseline justify-between gap-4">
       <h2 id="upcoming-heading" class="text-sm font-semibold uppercase tracking-wide text-base-content/60">Next 7 Days</h2>
-      <span class="text-xs text-base-content/40">Fixed by the sky — previews aren't saved yet</span>
+      <span class="text-xs text-base-content/40">Fixed by the sky — save any preview to keep it</span>
     </div>
     <ul class="space-y-3">
       {% for day in upcoming_days %}

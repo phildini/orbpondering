@@ -7,6 +7,7 @@ from urllib.parse import urlencode
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse
+from django.views.decorators.http import require_POST
 from orbpondering.compose import card_slug, compose_reading
 from orbpondering.constants import HouseSystem
 from orbpondering.content import load_pack
@@ -303,22 +304,7 @@ def reading_view(request):
         return render(request, "frontend/reading_form.html", context)
 
     params = _parse_reading_inputs(request.POST, today)
-    reading = _calculate_reading(params)
-    context = _reading_page_context(reading)
-    context["save_params"] = _save_form_context(params)
-    context["today"] = today.isoformat()
-
     target = _reading_result_url(params)
-    if request.user.is_authenticated:
-        from orbpondering_web.accounts.models import ReadingHistory
-
-        history, _ = ReadingHistory.objects.update_or_create(
-            user=request.user,
-            date=reading.date,
-            defaults={"reading_data": context["reading"]},
-        )
-        target = reverse("accounts-reading-detail", kwargs={"reading_id": history.id})
-        _update_default_profile(request.user, params)
 
     if request.headers.get("HX-Request") == "true":
         response = HttpResponse(status=204)
@@ -327,16 +313,59 @@ def reading_view(request):
     return redirect(target)
 
 
-def _update_default_profile(user, params):
-    default = user.orb_profile.default_profile
-    if default is None:
-        return
-    default.lat = params["lat"]
-    default.lon = params["lon"]
-    default.house_system = params["house_system"].value
-    default.spread = params["spread"]
-    default.reversed_cards = params["reversed"]
-    default.save()
+@require_POST
+def reading_save_view(request):
+    """Save the reading for a date to the signed-in user's history."""
+    today = date.today()
+    params = _parse_reading_inputs(request.POST, today)
+    preview_url = _reading_result_url(params)
+
+    if not request.user.is_authenticated:
+        return redirect(preview_url)
+
+    reading = _calculate_reading(params)
+    context = _reading_page_context(reading)
+    from orbpondering_web.accounts.models import ReadingHistory
+
+    history, _ = ReadingHistory.objects.update_or_create(
+        user=request.user,
+        date=reading.date,
+        defaults={"reading_data": context["reading"]},
+    )
+    target = reverse("accounts-reading-detail", kwargs={"reading_id": history.id})
+
+    if request.headers.get("HX-Request") == "true":
+        response = HttpResponse(status=204)
+        response["HX-Redirect"] = target
+        return response
+    return redirect(target)
+
+
+def _reading_signature(reading_data):
+    """Identify a specific draw so preview and saved readings can be compared."""
+    if not reading_data:
+        return None
+    spread = reading_data.get("spread") or {}
+    chart = reading_data.get("chart") or {}
+    positions = reading_data.get("positions") or []
+    return (
+        reading_data.get("date"),
+        reading_data.get("seed"),
+        reading_data.get("house_system"),
+        spread.get("name"),
+        tuple(
+            (
+                pos.get("label"),
+                (pos.get("card") or {}).get("name"),
+                (pos.get("card") or {}).get("upright"),
+                pos.get("house_number"),
+            )
+            for pos in positions
+        ),
+        chart.get("ascendant"),
+        chart.get("midheaven"),
+        reading_data.get("natal_chart"),
+    )
 
 
 def reading_result_view(request, reading_date):
@@ -371,6 +400,20 @@ def reading_result_view(request, reading_date):
     context["canonical"] = True
     context["save_params"] = _save_form_context(params)
     context["today"] = date.today().isoformat()
+
+    saved_for_date = None
+    if request.user.is_authenticated:
+        from orbpondering_web.accounts.models import ReadingHistory
+
+        saved_for_date = ReadingHistory.objects.filter(
+            user=request.user, date=day
+        ).first()
+    context["saved_for_date"] = saved_for_date
+    context["saved_matches_preview"] = (
+        saved_for_date is not None
+        and _reading_signature(saved_for_date.reading_data)
+        == _reading_signature(context["reading"])
+    )
     return render(request, "frontend/reading_result.html", context)
 
 
