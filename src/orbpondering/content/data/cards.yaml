@@ -296,6 +296,9 @@ cards:
   arcana: minor
   suit: wands
   number: 2
+  planet: mars
+  sign: aries
+  decan: "0-10"
   element: fire
   upright: Between the alternative readings there is no marriage possible; on the one hand,
     riches, fortune, magnificence; on the other, physical suffering, disease, chagrin, sadness,
@@ -305,11 +308,16 @@ cards:
   reversed: Surprise, wonder, enchantment, emotion, trouble, fear.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: three_of_wands
   name: Three of Wands
   arcana: minor
   suit: wands
   number: 3
+  planet: sun
+  sign: aries
+  decan: "10-20"
   element: fire
   upright: He symbolizes established strength, enterprise, effort, trade, commerce, discovery;
     those are his ships, bearing his merchandise, which are sailing over the sea. The card
@@ -318,11 +326,16 @@ cards:
   reversed: The end of troubles, suspension or cessation of adversity, toil and disappointment.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: four_of_wands
   name: Four of Wands
   arcana: minor
   suit: wands
   number: 4
+  planet: venus
+  sign: aries
+  decan: "20-30"
   element: fire
   upright: They are for once almost on the surface--country life, haven of refuge, a species
     of domestic harvest-home, repose, concord, harmony, prosperity, peace, and the perfected
@@ -330,11 +343,16 @@ cards:
   reversed: The meaning remains unaltered; it is prosperity, increase, felicity, beauty, embellishment.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: five_of_wands
   name: Five of Wands
   arcana: minor
   suit: wands
   number: 5
+  planet: saturn
+  sign: leo
+  decan: "0-10"
   element: fire
   upright: Imitation, as, for example, sham fight, but also the strenuous competition and
     struggle of the search after riches and fortune. In this sense it connects with the battle
@@ -342,11 +360,16 @@ cards:
   reversed: Litigation, disputes, trickery, contradiction.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: six_of_wands
   name: Six of Wands
   arcana: minor
   suit: wands
   number: 6
+  planet: jupiter
+  sign: leo
+  decan: "10-20"
   element: fire
   upright: The card has been so designed that it can cover several significations; on the
     surface, it is a victor triumphing, but it is also great news, such as might be carried
@@ -356,11 +379,16 @@ cards:
     as of gates being opened to the enemy; also indefinite delay.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: seven_of_wands
   name: Seven of Wands
   arcana: minor
   suit: wands
   number: 7
+  planet: mars
+  sign: leo
+  decan: "20-30"
   element: fire
   upright: It is a card of valor, for, on the surface, six are attacking one, who has, however,
     the vantage position. On the intellectual plane, it signifies discussion, wordy strife;
@@ -369,11 +397,16 @@ cards:
   reversed: Perplexity, embarrassments, anxiety. It is also a caution against indecision.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: eight_of_wands
   name: Eight of Wands
   arcana: minor
   suit: wands
   number: 8
+  planet: mercury
+  sign: sagittarius
+  decan: "0-10"
   element: fire
   upright: Activity in undertakings, the path of such activity, swiftness, as that of an express
     messenger; great haste, great hope, speed towards an end which promises assured felicity;
@@ -382,11 +415,16 @@ cards:
     disputes for persons who are married.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: nine_of_wands
   name: Nine of Wands
   arcana: minor
   suit: wands
   number: 9
+  planet: moon
+  sign: sagittarius
+  decan: "10-20"
   element: fire
   upright: The card signifies strength in opposition. If attacked, the person will meet an
     onslaught boldly; and his build shows that he may prove a formidable antagonist. With
@@ -394,11 +432,16 @@ cards:
   reversed: Obstacles, adversity, calamity.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: ten_of_wands
   name: Ten of Wands
   arcana: minor
   suit: wands
   number: 10
+  planet: saturn
+  sign: sagittarius
+  decan: "20-30"
   element: fire
   upright: A card of many significances, and some of the readings cannot be harmonized. I
     set aside that which connects it with honor and good faith. The chief meaning is oppression
@@ -410,6 +453,8 @@ cards:
   reversed: Contrarieties, difficulties, intrigues, and their analogies.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: page_of_wands
   name: Page of Wands
   arcana: minor
@@ -475,6 +520,9 @@ cards:
   arcana: minor
   suit: cups
   number: 2
+  planet: venus
+  sign: cancer
+  decan: "0-10"
   element: water
   upright: Love, passion, friendship, affinity, union, concord, sympathy, the inter-relation
     of the sexes, and--as a suggestion apart from all offices of divination--that desire which
@@ -482,11 +530,16 @@ cards:
   reversed: ''
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: three_of_cups
   name: Three of Cups
   arcana: minor
   suit: cups
   number: 3
+  planet: mercury
+  sign: cancer
+  decan: "10-20"
   element: water
   upright: The conclusion of any matter in plenty, perfection and merriment; happy issue,
     victory, fulfilment, solace, healing.
@@ -494,11 +547,16 @@ cards:
     physical enjoyment, and the pleasures of the senses.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: four_of_cups
   name: Four of Cups
   arcana: minor
   suit: cups
   number: 4
+  planet: moon
+  sign: cancer
+  decan: "20-30"
   element: water
   upright: Weariness, disgust, aversion, imaginary vexations, as if the wine of this world
     had caused satiety only; another wine, as if a fairy gift, is now offered the wastrel,
@@ -506,11 +564,16 @@ cards:
   reversed: Novelty, presage, new instruction, new relations.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: five_of_cups
   name: Five of Cups
   arcana: minor
   suit: cups
   number: 5
+  planet: mars
+  sign: scorpio
+  decan: "0-10"
   element: water
   upright: It is a card of loss, but something remains over; three have been taken, but two
     are left; it is a card of inheritance, patrimony, transmission, but not corresponding
@@ -519,11 +582,16 @@ cards:
   reversed: News, alliances, affinity, consanguinity, ancestry, return, false projects.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: six_of_cups
   name: Six of Cups
   arcana: minor
   suit: cups
   number: 6
+  planet: sun
+  sign: scorpio
+  decan: "10-20"
   element: water
   upright: A card of the past and of memories, looking back, as--for example--on childhood;
     happiness, enjoyment, but coming rather from the past; things that have vanished. Another
@@ -532,11 +600,16 @@ cards:
   reversed: The future, renewal, that which will come to pass presently.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: seven_of_cups
   name: Seven of Cups
   arcana: minor
   suit: cups
   number: 7
+  planet: venus
+  sign: scorpio
+  decan: "20-30"
   element: water
   upright: Fairy favors, images of reflection, sentiment, imagination, things seen in the
     glass of contemplation; some attainment in these degrees, but nothing permanent or substantial
@@ -544,11 +617,16 @@ cards:
   reversed: Desire, will, determination, project.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: eight_of_cups
   name: Eight of Cups
   arcana: minor
   suit: cups
   number: 8
+  planet: saturn
+  sign: pisces
+  decan: "0-10"
   element: water
   upright: The card speaks for itself on the surface, but other readings are entirely antithetical--giving
     joy, mildness, timidity, honor, modesty. In practice, it is usually found that the card
@@ -557,11 +635,16 @@ cards:
   reversed: Great joy, happiness, feasting.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: nine_of_cups
   name: Nine of Cups
   arcana: minor
   suit: cups
   number: 9
+  planet: jupiter
+  sign: pisces
+  decan: "10-20"
   element: water
   upright: Concord, contentment, physical bien-être; also victory, success, advantage; satisfaction
     for the Querent or person for whom the consultation is made.
@@ -569,11 +652,16 @@ cards:
     etc.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: ten_of_cups
   name: Ten of Cups
   arcana: minor
   suit: cups
   number: 10
+  planet: mars
+  sign: pisces
+  decan: "20-30"
   element: water
   upright: Contentment, repose of the entire heart; the perfection of that state; also perfection
     of human love and friendship; if with several picture-cards, a person who is taking charge
@@ -581,6 +669,8 @@ cards:
   reversed: Repose of the false heart, indignation, violence.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: page_of_cups
   name: Page of Cups
   arcana: minor
@@ -648,6 +738,9 @@ cards:
   arcana: minor
   suit: swords
   number: 2
+  planet: moon
+  sign: libra
+  decan: "0-10"
   element: air
   upright: Conformity and the equipoise which it suggests, courage, friendship, concord in
     a state of arms; another reading gives tenderness, affection, intimacy. The suggestion
@@ -656,55 +749,80 @@ cards:
   reversed: Imposture, falsehood, duplicity, disloyalty.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: three_of_swords
   name: Three of Swords
   arcana: minor
   suit: swords
   number: 3
+  planet: saturn
+  sign: libra
+  decan: "10-20"
   element: air
   upright: Removal, absence, delay, division, rupture, dispersion, and all that the design
     signifies naturally, being too simple and obvious to call for specific enumeration.
   reversed: Mental alienation, error, loss, distraction, disorder, confusion.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: four_of_swords
   name: Four of Swords
   arcana: minor
   suit: swords
   number: 4
+  planet: jupiter
+  sign: libra
+  decan: "20-30"
   element: air
   upright: Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin. It is these
     last that have suggested the design.
   reversed: Wise administration, circumspection, economy, avarice, precaution, testament.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: five_of_swords
   name: Five of Swords
   arcana: minor
   suit: swords
   number: 5
+  planet: venus
+  sign: aquarius
+  decan: "0-10"
   element: air
   upright: Degradation, destruction, revocation, infamy, dishonor, loss, with the variants
     and analogues of these.
   reversed: The same; burial and obsequies.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: six_of_swords
   name: Six of Swords
   arcana: minor
   suit: swords
   number: 6
+  planet: mercury
+  sign: aquarius
+  decan: "10-20"
   element: air
   upright: Journey by water, route, way, envoy, commissionary, expedient.
   reversed: Declaration, confession, publicity; one account says that it is a proposal of
     love.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: seven_of_swords
   name: Seven of Swords
   arcana: minor
   suit: swords
   number: 7
+  planet: moon
+  sign: aquarius
+  decan: "20-30"
   element: air
   upright: Design, attempt, wish, hope, confidence; also quarrelling, a plan that may fail,
     annoyance. The design is uncertain in its import, because the significations are widely
@@ -712,32 +830,47 @@ cards:
   reversed: Good advice, counsel, instruction, slander, babbling.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: eight_of_swords
   name: Eight of Swords
   arcana: minor
   suit: swords
   number: 8
+  planet: jupiter
+  sign: gemini
+  decan: "0-10"
   element: air
   upright: Bad news, violent chagrin, crisis, censure, power in trammels, conflict, calumny;
     also sickness.
   reversed: Disquiet, difficulty, opposition, accident, treachery; what is unforeseen; fatality.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: nine_of_swords
   name: Nine of Swords
   arcana: minor
   suit: swords
   number: 9
+  planet: mars
+  sign: gemini
+  decan: "10-20"
   element: air
   upright: Death, failure, miscarriage, delay, deception, disappointment, despair.
   reversed: Imprisonment, suspicion, doubt, reasonable fear, shame.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: ten_of_swords
   name: Ten of Swords
   arcana: minor
   suit: swords
   number: 10
+  planet: sun
+  sign: gemini
+  decan: "20-30"
   element: air
   upright: Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation.
     It is not especially a card of violent death.
@@ -745,6 +878,8 @@ cards:
     and authority.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: page_of_swords
   name: Page of Swords
   arcana: minor
@@ -808,6 +943,9 @@ cards:
   arcana: minor
   suit: pentacles
   number: 2
+  planet: jupiter
+  sign: capricorn
+  decan: "0-10"
   element: earth
   upright: On the one hand it is represented as a card of gaiety, recreation and its connections,
     which is the subject of the design; but it is read also as news and messages in writing,
@@ -816,32 +954,47 @@ cards:
     letters of exchange.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: three_of_pentacles
   name: Three of Pentacles
   arcana: minor
   suit: pentacles
   number: 3
+  planet: mars
+  sign: capricorn
+  decan: "10-20"
   element: earth
   upright: Métier, trade, skilled labor; usually, however, regarded as a card of nobility,
     aristocracy, renown, glory.
   reversed: Mediocrity, in work and otherwise, puerility, pettiness, weakness.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: four_of_pentacles
   name: Four of Pentacles
   arcana: minor
   suit: pentacles
   number: 4
+  planet: sun
+  sign: capricorn
+  decan: "20-30"
   element: earth
   upright: The surety of possessions, cleaving to that which one has, gift, legacy, inheritance.
   reversed: Suspense, delay, opposition
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: five_of_pentacles
   name: Five of Pentacles
   arcana: minor
   suit: pentacles
   number: 5
+  planet: mercury
+  sign: taurus
+  decan: "0-10"
   element: earth
   upright: The card foretells material trouble above all, whether in the form illustrated--that
     is, destitution--or otherwise. For some cartomancists, it is a card of love and lovers--wife,
@@ -850,22 +1003,32 @@ cards:
   reversed: Disorder, chaos, ruin, discord, profligacy.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: six_of_pentacles
   name: Six of Pentacles
   arcana: minor
   suit: pentacles
   number: 6
+  planet: moon
+  sign: taurus
+  decan: "10-20"
   element: earth
   upright: Presents, gifts, gratification; another account says attention, vigilance; now
     is the accepted time, present prosperity, etc.
   reversed: Desire, cupidity, envy, jealousy, illusion.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: seven_of_pentacles
   name: Seven of Pentacles
   arcana: minor
   suit: pentacles
   number: 7
+  planet: saturn
+  sign: taurus
+  decan: "20-30"
   element: earth
   upright: These are exceedingly contradictory; in the main, it is a card of money, business,
     barter; but one reading gives altercation, quarrel--and another innocence, ingenuity,
@@ -873,11 +1036,16 @@ cards:
   reversed: Cause for anxiety regarding money which it may be proposed to lend.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: eight_of_pentacles
   name: Eight of Pentacles
   arcana: minor
   suit: pentacles
   number: 8
+  planet: sun
+  sign: virgo
+  decan: "0-10"
   element: earth
   upright: Work, employment, commission, craftsmanship, skill in craft and business, perhaps
     in the preparatory stage.
@@ -885,26 +1053,38 @@ cards:
     of skill, in the sense of the ingenious mind turned to cunning and intrigue.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: nine_of_pentacles
   name: Nine of Pentacles
   arcana: minor
   suit: pentacles
   number: 9
+  planet: venus
+  sign: virgo
+  decan: "10-20"
   element: earth
   upright: Prudence, safety, success, accomplishment, certitude, discernment.
   reversed: Roguery, deception, voided project, bad faith.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: ten_of_pentacles
   name: Ten of Pentacles
   arcana: minor
   suit: pentacles
   number: 10
+  planet: mercury
+  sign: virgo
+  decan: "20-30"
   element: earth
   upright: Gain, riches; family matters, archives, extraction, the abode of a family.
   reversed: Chance, fatality, loss, robbery, games of hazard; sometimes gift, dowry, pension.
   sources:
   - waite_pictorial_key
+  - golden_dawn_book_t
+  - crowley_777
 - id: page_of_pentacles
   name: Page of Pentacles
   arcana: minor

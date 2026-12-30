@@ -7,7 +7,7 @@ from datetime import date, datetime
 
 from orbpondering.aspects import find_aspects
 from orbpondering.cards import DECK, Card
-from orbpondering.constants import Arcana, HouseSystem
+from orbpondering.constants import HouseSystem
 from orbpondering.models import (
     BirthData,
     CardPosition,
@@ -47,6 +47,9 @@ def _shuffle_and_deal(
                             number=card.number,
                             keywords=card.keywords,
                             upright=False,  # Reversed
+                            planet=card.planet,
+                            sign=card.sign,
+                            decan_start=card.decan_start,
                         ),
                     )
                 )
@@ -72,17 +75,22 @@ def _house_for_longitude(longitude: float, cusps: list[float]) -> int | None:
     return None
 
 
+def _decan_midpoint(card: Card) -> float | None:
+    """Midpoint longitude of the card's Golden Dawn decan band."""
+    if card.sign is None or card.decan_start is None:
+        return None
+    return (card.sign.start_deg + card.decan_start + 5.0) % 360.0
+
+
 def _infer_house_index(
     card: Card,
     chart: Chart,
 ) -> int | None:
-    if card.arcana == Arcana.MAJOR or card.suit is None:
+    """Locate the card's decan band in the chart's houses by its midpoint."""
+    midpoint = _decan_midpoint(card)
+    if midpoint is None:
         return None
-    suit_element = card.suit.element
-    for planet_pos in chart.planetary_positions.values():
-        if planet_pos.zodiac_sign.element == suit_element:
-            return _house_for_longitude(planet_pos.longitude, chart.house_cusps)
-    return None
+    return _house_for_longitude(midpoint, chart.house_cusps)
 
 
 def compute_chart(
@@ -170,6 +178,8 @@ def daily_tarot_draw(
                 position_label=label,
                 card=card,
                 house_number=house_num,
+                resonant_planet=card.planet,
+                resonant_sign=card.sign,
             )
         )
 
@@ -202,9 +212,15 @@ def birth_tarot_draw(
     seed = chart_seed(d, lat, lon, house_system, natal_chart, aspects, birth_data.tz)
     positions = _shuffle_and_deal(seed, spread, reversed_cards)
 
-    # TODO: Use aspects for house assignment in card positions if desired
     card_positions = [
-        CardPosition(position_label=label, card=card) for label, card in positions
+        CardPosition(
+            position_label=label,
+            card=card,
+            house_number=_infer_house_index(card, transit_chart),
+            resonant_planet=card.planet,
+            resonant_sign=card.sign,
+        )
+        for label, card in positions
     ]
 
     return TarotReading(

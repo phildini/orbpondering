@@ -350,3 +350,61 @@ def test_api_reading_includes_card_image_url(client, monkeypatch):
         assert card["image_url"] == (
             f"http://testserver/static/img/tarot/rider-waite/{expected_slug}.webp"
         )
+
+
+@pytest.mark.django_db
+def test_canonical_reading_shows_decan_house_resonance(client):
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42"
+        "&house_system=whole_sign&spread=three_card"
+    )
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    positions = resp.context["reading"]["positions"]
+    resonant = [p for p in positions if p.get("resonance")]
+    assert resonant
+    for position in resonant:
+        resonance = position["resonance"]
+        assert (
+            f"{resonance['planet_symbol']} {resonance['planet_name']} in "
+            f"{resonance['sign_symbol']} {resonance['sign']}" in html
+        )
+        assert (
+            f"decan {resonance['decan_start']}–{resonance['decan_end']}°" in html
+        )
+        assert f"Falls in House {resonance['house_number']}" in html
+    assert "How card houses are derived" in html
+    assert "Home, family, roots, private life" not in html
+
+
+def test_build_reading_context_exposes_resonance():
+    from orbpondering.cards import DECK
+    from orbpondering.constants import HouseSystem
+    from orbpondering.draw import tarot_draw_for_date
+
+    from orbpondering_web.frontend.views import _build_reading_context
+
+    reading = tarot_draw_for_date(
+        date(2026, 6, 21),
+        37.77,
+        -122.42,
+        HouseSystem.WHOLE_SIGN,
+        "three_card",
+    )
+    positions = _build_reading_context(reading)["reading"]["positions"]
+    by_name = {card.name: card for card in DECK}
+    resonant = [p for p in positions if p.get("resonance")]
+    assert resonant
+    for position in positions:
+        card = by_name[position["card"]["name"]]
+        if card.decan_range is None:
+            assert "resonance" not in position
+            assert position["house_number"] is None
+            continue
+        resonance = position["resonance"]
+        assert resonance["planet"] == card.planet
+        assert resonance["sign"] == card.sign.full_name
+        assert (resonance["decan_start"], resonance["decan_end"]) == card.decan_range
+        assert resonance["house_number"] == position["house_number"]
+        assert resonance["planet_name"] and resonance["planet_symbol"]
+        assert resonance["sign_symbol"]

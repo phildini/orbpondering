@@ -77,16 +77,16 @@
         </div>
         {% endif %}
         {% include "frontend/_source_links.html" with sources=pos.card.sources %}
-        {% if pos.house %}
+        {% if pos.resonance %}
         <div class="mt-2 border-t border-base-300 pt-2 text-xs text-base-content/60">
-          <span class="font-medium text-base-content/80">House {{ pos.house.number }} · {{ pos.house.name }}</span>
-          <span class="block">{{ pos.house.body }}</span>
-          {% include "frontend/_source_links.html" with sources=pos.house.sources %}
-        </div>
-        {% elif pos.house_number %}
-        <div class="mt-2 border-t border-base-300 pt-2 text-xs text-base-content/60">
-          <span>House {{ pos.house_number }}</span>
-          <a href="{% url 'sources' %}#golden_dawn_book_t" class="link link-accent">About houses</a>
+          <span class="font-medium text-base-content/80">
+            {{ pos.resonance.planet_symbol }} {{ pos.resonance.planet_name }} in {{ pos.resonance.sign_symbol }} {{ pos.resonance.sign }}
+            <span class="font-normal">· decan {{ pos.resonance.decan_start }}–{{ pos.resonance.decan_end }}°</span>
+          </span>
+          {% if pos.resonance.house_number %}
+          <span class="block">Falls in House {{ pos.resonance.house_number }}{% if pos.resonance.house_name %} · {{ pos.resonance.house_name }}{% endif %} in this chart</span>
+          {% endif %}
+          <a href="{% url 'sources' %}#decan-houses" class="link link-accent">How card houses are derived</a>
         </div>
         {% endif %}
       </div>
@@ -284,9 +284,20 @@
         calculated on demand with the same ephemeris. The table is an optimization, not a different model.
       </p>
       <p class="text-base-content/70">
+        Minor arcana cards numbered 2–10 follow the Golden Dawn decan
+        correspondences (for example, the Three of Wands is Sun in Aries,
+        10–20°). To place a card in a house, we locate the midpoint of its decan
+        band in this reading's chart using the {{ r.house_system_label|default:r.house_system }}
+        house cusps; if a 10° band straddles a cusp, the house containing its
+        midpoint is used. Major Arcana, Aces, and court cards have no decan and
+        therefore no house link. This card-to-house placement is Orbpondering's
+        synthesis, not a classical tarot doctrine.
+        <a href="{% url 'sources' %}#decan-houses" class="link link-accent">How card houses are derived</a>.
+      </p>
+      <p class="text-base-content/70">
         Inputs for this reading: {{ r.date }}{% if r.location %} at {{ r.location.lat }}°, {{ r.location.lon }}°{% endif %}
         · house system {{ r.house_system_label|default:r.house_system }} · {{ r.spread.name }}.
-        Card meanings and house descriptions are cited inline above.
+        Card meanings and decan correspondences are cited inline above.
       </p>
       {% if r.sources %}
       <div>
