@@ -1,12 +1,14 @@
 """Tests for the draw pipeline."""
 
 import random
+from datetime import date, time
 
 import pytest
 
 from orbpondering.cards import DECK
 from orbpondering.constants import HouseSystem
 from orbpondering.draw import (
+    birth_tarot_draw,
     daily_tarot_draw,
     tarot_draw_for_date,
     tarot_draw_from_seed,
@@ -192,3 +194,78 @@ class TestDeterministicBehavior:
         dealt2 = cards2[:3]
 
         assert dealt1 == dealt2
+
+
+class TestDecanHousePlacement:
+    @pytest.mark.parametrize("spread_name", ["daily", "three_card"])
+    def test_positions_carry_decan_provenance(
+        self, sample_date, sample_location, spread_name: str
+    ) -> None:
+        from orbpondering.draw import _house_for_longitude
+
+        reading = tarot_draw_for_date(
+            d=sample_date,
+            lat=sample_location["lat"],
+            lon=sample_location["lon"],
+            house_system=HouseSystem.WHOLE_SIGN,
+            spread_name=spread_name,
+        )
+        assert reading.chart is not None
+        for pos in reading.positions:
+            card = pos.card
+            if card.decan_range is None:
+                assert pos.house_number is None
+                assert pos.resonant_planet is None
+                assert pos.resonant_sign is None
+                continue
+            assert card.sign is not None
+            assert card.decan_start is not None
+            midpoint = (card.sign.start_deg + card.decan_start + 5.0) % 360.0
+            assert pos.house_number == _house_for_longitude(
+                midpoint, reading.chart.house_cusps
+            )
+            assert pos.resonant_planet == card.planet
+            assert pos.resonant_sign == card.sign
+
+    def test_birth_draw_also_places_decans(
+        self, sample_date, sample_location
+    ) -> None:
+        from orbpondering.models import BirthData
+
+        birth = BirthData(
+            date=date(1990, 5, 15),
+            time=time(14, 30),
+            lat=41.88,
+            lon=-87.63,
+            tz="America/Chicago",
+        )
+        reading = birth_tarot_draw(
+            d=sample_date,
+            lat=sample_location["lat"],
+            lon=sample_location["lon"],
+            birth_data=birth,
+            house_system=HouseSystem.WHOLE_SIGN,
+            spread_name="celtic_cross",
+        )
+        assert reading.chart is not None
+        assert any(pos.house_number is not None for pos in reading.positions)
+        for pos in reading.positions:
+            if pos.card.decan_range is None:
+                assert pos.house_number is None
+
+    def test_reversed_deal_preserves_decan_fields(
+        self, sample_date, sample_location
+    ) -> None:
+        reading = tarot_draw_for_date(
+            d=sample_date,
+            lat=sample_location["lat"],
+            lon=sample_location["lon"],
+            house_system=HouseSystem.EQUAL,
+            spread_name="celtic_cross",
+            reversed_cards=True,
+        )
+        for pos in reading.positions:
+            if pos.card.decan_range is not None:
+                assert pos.card.planet is not None
+                assert pos.card.sign is not None
+                assert pos.card.decan_start is not None

@@ -133,22 +133,12 @@ def compose_reading(
         position_text = pack.spread_positions.get(
             reading.spread.name, {}
         ).get(position.position_label, "")
-        house_text = ""
-        if position.house_number is not None and position.house_number > 0:
-            house = pack.houses.get(position.house_number)
-            if house is None:
-                missing.append(f"house:{position.house_number}")
-            else:
-                house_text = (
-                    f"House {house.number} ({house.name}): {house.body}"
-                )
 
         body_parts = [
             f"{card_name} ({orientation}) in the {position.position_label} "
             "position.",
             _sentence(card_text),
             _sentence(position_text),
-            _sentence(house_text),
         ]
         body = " ".join(part for part in body_parts if part)
         sections.append(

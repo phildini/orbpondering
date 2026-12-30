@@ -119,3 +119,10 @@ def test_compose_has_no_network_or_model_imports():
         "urllib",
     }
     assert imports.isdisjoint(forbidden)
+
+
+def test_compose_does_not_embed_house_descriptions():
+    pack = load_pack()
+    reading = _reading()
+    composed = compose_reading(reading, pack)
+    assert "House " not in composed.text

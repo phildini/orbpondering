@@ -86,15 +86,21 @@ def _position_context(pos, pack):
         entry["card"]["suit_symbol"] = card.suit.symbol
     if card.keywords:
         entry["card"]["keywords"] = list(card.keywords)
-    if pos.house_number:
-        house = pack.houses.get(pos.house_number)
-        if house:
-            entry["house"] = {
-                "number": house.number,
-                "name": house.name,
-                "body": house.body,
-                "sources": _source_dicts(pack, house.sources),
-            }
+    if card.planet and card.sign is not None and card.decan_range is not None:
+        planet = pack.planets.get(card.planet)
+        start, end = card.decan_range
+        house = pack.houses.get(pos.house_number) if pos.house_number else None
+        entry["resonance"] = {
+            "planet": card.planet,
+            "planet_name": planet.name if planet else card.planet.title(),
+            "planet_symbol": planet.symbol if planet else "",
+            "sign": card.sign.full_name,
+            "sign_symbol": card.sign.symbol,
+            "decan_start": start,
+            "decan_end": end,
+            "house_number": pos.house_number,
+            "house_name": house.name if house else None,
+        }
     return entry
 
 
@@ -436,9 +442,6 @@ def _build_reading_context(reading, pack=None):
         position = _position_context(pos, pack)
         positions.append(position)
         collect(*(source["id"] for source in position["card"].get("sources", ())))
-        house = position.get("house")
-        if house:
-            collect(*(source["id"] for source in house.get("sources", ())))
 
     collect(pack.spread_positions_source)
     ctx = {

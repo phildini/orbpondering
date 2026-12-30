@@ -125,7 +125,9 @@ def save_reading(reading: TarotReading, reading_path: str = None) -> None:
                 },
                 "house_number": pos.house_number,
                 "resonant_planet": pos.resonant_planet,
-                "resonant_sign": pos.resonant_sign.value if pos.resonant_sign else None,
+                "resonant_sign": (
+                    pos.resonant_sign.name.lower() if pos.resonant_sign else None
+                ),
             }
             for pos in reading.positions
         ],

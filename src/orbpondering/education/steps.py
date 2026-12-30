@@ -335,18 +335,21 @@ def _render_card_with_context(pos: object, ctx: dict, console: Console) -> None:
         suit_symbol = getattr(card.suit, "symbol", "")
         console.print(
             f"  \u2727 [bold white]{position_label}:[/] "
-            f"[_get_suit_color(card.suit)]{suit_symbol}[/] {card.name} "
+            f"[{_get_suit_color(card.suit)}]{suit_symbol}[/] {card.name} "
             f"{'\u2191' if getattr(card, 'upright', True) else '\u2193'}"
         )
 
     keywords = ", ".join(card.keywords) if card.keywords else "No keywords"
     console.print(f"      [italic dim]{keywords}[/italic dim]")
 
-    if ctx.get("planetary_positions") and card.arcana.value == "minor" and card.suit:
-        for planet, deg in ctx["planetary_positions"].items():
-            planet_sign = zodiac_sign_for_degree(deg)
-            if planet_sign.element == card.suit.element:
-                console.print(
-                    f"      [dim]Resonates with {planet} in {planet_sign.full_name}[/dim]"
-                )
-                break
+    decan = card.decan_range
+    if card.planet and card.sign is not None and decan is not None:
+        house_number = getattr(pos, "house_number", None)
+        house_note = (
+            f" \u00b7 today in House {house_number}" if house_number else ""
+        )
+        console.print(
+            f"      [dim]Decan: {card.planet.title()} in "
+            f"{card.sign.full_name} ({decan[0]}\u2013{decan[1]}\u00b0)"
+            f"{house_note}[/dim]"
+        )
