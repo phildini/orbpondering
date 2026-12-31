@@ -32,7 +32,7 @@
       {% for section in composed.sections %}
       <div>
         <h3 class="text-sm font-semibold text-primary">{{ section.title }}</h3>
-        <p class="text-sm leading-relaxed text-base-content/80 whitespace-pre-wrap">{{ section.body }}</p>
+        <p class="text-sm leading-relaxed text-base-content/80 whitespace-pre-wrap">{{ section.body }}{% for source in section.sources %}<sup class="source-marker"><a href="{{ source.anchor }}" title="{{ source.name }}" aria-label="Source {{ source.number }}: {{ source.name }}">{{ source.number }}</a></sup>{% endfor %}</p>
       </div>
       {% endfor %}
       {% if composed.missing_content %}
@@ -76,7 +76,25 @@
           {% endfor %}
         </div>
         {% endif %}
-        {% include "frontend/_source_links.html" with sources=pos.card.sources %}
+        {% if pos.card.sources %}
+        <div class="card-sources">
+          <button type="button" class="card-sources__toggle" aria-expanded="false" aria-label="Sources for {{ pos.card.name }}">
+            <span aria-hidden="true">i</span>
+          </button>
+          <div class="card-sources__popover">
+            <div class="card-sources__panel">
+              <p class="card-sources__heading">Sources</p>
+              <ul class="card-sources__list">
+                {% for source in pos.card.sources %}
+                <li>
+                  <a href="{{ source.anchor }}" title="{{ source.used_for }}">{{ source.name }}</a>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+          </div>
+        </div>
+        {% endif %}
         {% if pos.resonance %}
         <div class="mt-2 border-t border-base-300 pt-2 text-xs text-base-content/60">
           <span class="font-medium text-base-content/80">

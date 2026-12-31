@@ -27,6 +27,9 @@ PHASE_IDS = (
     "waning_crescent",
 )
 
+SKY_SOURCE_IDS = ("jpl_de440", "astropy", "orbpondering_original")
+ASPECT_SOURCE_IDS = ("jpl_de440", "astropy", "orbpondering_original")
+
 
 @dataclass(frozen=True)
 class ComposedSection:
@@ -34,6 +37,7 @@ class ComposedSection:
 
     title: str
     body: str
+    sources: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -85,6 +89,19 @@ def _sentence(text: str) -> str:
     if cleaned.endswith((".", "!", "?")):
         return cleaned
     return f"{cleaned}."
+
+
+def _unique_sources(*groups: tuple[str, ...] | str | None) -> tuple[str, ...]:
+    """Merge source ID groups, preserving order and dropping duplicates."""
+    sources: list[str] = []
+    for group in groups:
+        if not group:
+            continue
+        values = (group,) if isinstance(group, str) else group
+        for source_id in values:
+            if source_id and source_id not in sources:
+                sources.append(source_id)
+    return tuple(sources)
 
 
 def compose_reading(
@@ -141,8 +158,16 @@ def compose_reading(
             _sentence(position_text),
         ]
         body = " ".join(part for part in body_parts if part)
+        section_sources = _unique_sources(
+            card.sources if card is not None else None,
+            pack.spread_positions_source if position_text else None,
+        )
         sections.append(
-            ComposedSection(f"{position.position_label}: {card_name}", body)
+            ComposedSection(
+                f"{position.position_label}: {card_name}",
+                body,
+                section_sources,
+            )
         )
 
     sky_parts = []
@@ -150,7 +175,7 @@ def compose_reading(
         sky_parts.append(f"Dominant element: {element}.")
     sky_parts.append(f"Moon phase: {phase_name}.")
     sections.append(
-        ComposedSection("The Sky", " ".join(sky_parts))
+        ComposedSection("The Sky", " ".join(sky_parts), SKY_SOURCE_IDS)
     )
 
     if reading.aspects:
@@ -161,7 +186,7 @@ def compose_reading(
             f"{aspect.transit_body} {aspect_name} {aspect.natal_body} "
             f"(orb {aspect.orb:.1f}°, exact angle {angle:g}°)."
         )
-        sections.append(ComposedSection("The Aspect", body))
+        sections.append(ComposedSection("The Aspect", body, ASPECT_SOURCE_IDS))
 
     return ComposedReading(
         date=reading.date,

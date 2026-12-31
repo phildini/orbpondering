@@ -353,6 +353,48 @@ def test_api_reading_includes_card_image_url(client, monkeypatch):
 
 
 @pytest.mark.django_db
+def test_canonical_reading_renders_source_footnotes(client):
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign&spread=three_card"
+    )
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    markers = re.findall(
+        r'<sup class="source-marker"><a href="(/sources/#[a-z0-9_]+)"[^>]*>\d+</a></sup>',
+        html,
+    )
+    assert markers
+    assert "/sources/#waite_pictorial_key" in markers
+    assert "/sources/#orbpondering_original" in markers
+    assert "/sources/#jpl_de440" in markers
+
+
+@pytest.mark.django_db
+def test_canonical_reading_cards_use_info_popover_for_sources(client):
+    resp = client.get(
+        "/reading/2026-06-21/?lat=37.77&lon=-122.42&house_system=whole_sign&spread=three_card"
+    )
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert html.count('class="card-sources__toggle"') == 3
+    assert html.count('class="card-sources__popover"') == 3
+    assert "Sources" in html
+    assert 'href="/sources/#waite_pictorial_key"' in html
+
+
+@pytest.mark.django_db
+def test_saved_reading_detail_keeps_source_footnotes(client):
+    User = get_user_model()
+    user = User.objects.create_user(username="reader", email="reader@example.com")
+    client.force_login(user)
+    resp = client.post("/reading/", _valid_post_data())
+    detail = client.get(resp["Location"])
+    html = detail.content.decode()
+    assert 'class="source-marker"' in html
+    assert 'href="/sources/#waite_pictorial_key"' in html
+
+
+@pytest.mark.django_db
 def test_canonical_reading_shows_decan_house_resonance(client):
     resp = client.get(
         "/reading/2026-06-21/?lat=37.77&lon=-122.42"

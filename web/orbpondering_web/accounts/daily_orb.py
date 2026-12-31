@@ -42,6 +42,7 @@ def build_daily_reading(profile: UserProfile, day: date):
     from orbpondering_web.frontend.views import (
         _build_reading_context,
         _content_pack,
+        composed_sections_context,
     )
 
     house = _house_system(profile.house_system)
@@ -72,12 +73,11 @@ def build_daily_reading(profile: UserProfile, day: date):
             profile.reversed_cards,
         )
 
-    composed = compose_reading(reading, _content_pack())
-    summary = _build_reading_context(reading)["reading"]
-    summary["composed"] = [
-        {"title": section.title, "body": section.body}
-        for section in composed.sections
-    ]
+    pack = _content_pack()
+    composed = compose_reading(reading, pack)
+    sections, _sources = composed_sections_context(pack, composed.sections)
+    summary = _build_reading_context(reading, pack)["reading"]
+    summary["composed"] = sections
     history, _ = ReadingHistory.objects.update_or_create(
         user=profile.user,
         date=reading.date,
@@ -107,6 +107,11 @@ def send_daily_orb(day: date, *, dry_run: bool = False) -> int:
 
     sent = 0
     base_url = _site_base_url()
+    from orbpondering_web.frontend.views import (
+        _content_pack,
+        composed_sections_context,
+    )
+
     for orb_profile in daily_orb_recipients():
         profile = orb_profile.default_profile
         if profile is None:
@@ -119,9 +124,17 @@ def send_daily_orb(day: date, *, dry_run: bool = False) -> int:
                 if reading_id
                 else f"{base_url}/accounts/dashboard/"
             )
+            sections, composed_sources = composed_sections_context(
+                _content_pack(),
+                composed.sections,
+                source_base=base_url,
+            )
             context = {
                 "date": day,
-                "composed": composed,
+                "composed": {
+                    "sections": sections,
+                    "sources": composed_sources,
+                },
                 "reading_url": reading_url,
                 "journal_url": f"{base_url}/accounts/journal/",
                 "settings_url": f"{base_url}/accounts/settings/",
