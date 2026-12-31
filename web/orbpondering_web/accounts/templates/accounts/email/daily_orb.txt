@@ -3,9 +3,16 @@ This reading is fixed by the sky for this date and place, and has been saved to 
 
 {% for section in composed.sections %}
 {{ section.title }}
-{{ section.body }}
+{{ section.body }}{% for source in section.sources %} [{{ source.number }}]{% endfor %}
 
 {% endfor %}
+{% if composed.sources %}
+Sources:
+{% for source in composed.sources %}
+[{{ source.number }}] {{ source.name }}: {{ source.anchor }}
+{% endfor %}
+
+{% endif %}
 Open this reading: {{ reading_url }}
 Journal: {{ journal_url }}
 Manage your Daily Orb: {{ settings_url }}

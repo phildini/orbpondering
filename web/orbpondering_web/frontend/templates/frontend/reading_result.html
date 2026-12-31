@@ -55,3 +55,38 @@
 {% endif %}
 {% include "frontend/_reading_results.html" %}
 {% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  function closeAll(except) {
+    document.querySelectorAll(".card-sources.is-open").forEach(function (el) {
+      if (el === except) return;
+      el.classList.remove("is-open");
+      var toggle = el.querySelector(".card-sources__toggle");
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var toggle = event.target.closest(".card-sources__toggle");
+    if (toggle) {
+      var wrapper = toggle.closest(".card-sources");
+      var isOpen = !wrapper.classList.contains("is-open");
+      closeAll(wrapper);
+      wrapper.classList.toggle("is-open", isOpen);
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      return;
+    }
+    if (!event.target.closest(".card-sources")) closeAll(null);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    closeAll(null);
+    if (document.activeElement && document.activeElement.closest) {
+      var active = document.activeElement.closest(".card-sources");
+      if (active) document.activeElement.blur();
+    }
+  });
+})();
+</script>
+{% endblock %}

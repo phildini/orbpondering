@@ -67,6 +67,10 @@ class TestSendDailyOrb:
         assert "Manage your Daily Orb" in message.body
         assert "/accounts/readings/" in message.body
         assert "/sources/#methodology" in message.body
+        assert "/sources/#waite_pictorial_key" in message.body
+        html = message.alternatives[0][0]
+        assert "/sources/#waite_pictorial_key" in html
+        assert "Sources:" in message.body
 
     def test_dry_run_does_not_send(self, mailoutbox, settings):
         settings.EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"

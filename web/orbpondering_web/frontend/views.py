@@ -63,6 +63,41 @@ def _source_dicts(pack, source_ids):
     return sources
 
 
+def composed_sections_context(pack, sections, *, source_base=""):
+    """Return display sections with globally numbered source links."""
+    source_index = {}
+    records = []
+    contexts = []
+    for section in sections:
+        section_sources = []
+        for source_id in section.sources:
+            record = source_index.get(source_id)
+            if record is None:
+                source = pack.sources.get(source_id)
+                if source is None:
+                    continue
+                record = {
+                    "number": len(records) + 1,
+                    "id": source.id,
+                    "name": source.name,
+                    "url": source.url,
+                    "license": source.license,
+                    "used_for": source.used_for,
+                    "anchor": f"{source_base}{reverse('sources')}#{source.id}",
+                }
+                source_index[source_id] = record
+                records.append(record)
+            section_sources.append(record)
+        contexts.append(
+            {
+                "title": section.title,
+                "body": section.body,
+                "sources": section_sources,
+            }
+        )
+    return contexts, records
+
+
 def _position_context(pos, pack):
     """Convert a CardPosition to template-friendly dict."""
     card = pos.card
@@ -460,13 +495,15 @@ def reading_page_context(reading):
 
 
 def _reading_page_context(reading):
-    context = _build_reading_context(reading)
-    composed = compose_reading(reading, _content_pack())
-    context["composed"] = composed
-    context["reading"]["composed"] = [
-        {"title": section.title, "body": section.body}
-        for section in composed.sections
-    ]
+    pack = _content_pack()
+    context = _build_reading_context(reading, pack)
+    composed = compose_reading(reading, pack)
+    sections, _sources = composed_sections_context(pack, composed.sections)
+    context["composed"] = {
+        "sections": sections,
+        "missing_content": composed.missing_content,
+    }
+    context["reading"]["composed"] = sections
     return context
 
 

@@ -78,6 +78,22 @@ def test_compose_reports_missing_content():
         assert "card:the_fool" in composed.missing_content
 
 
+def test_compose_sections_record_their_sources():
+    pack = load_pack()
+    reading = _reading()
+    composed = compose_reading(reading, pack)
+    by_title = {section.title: section for section in composed.sections}
+    for position in reading.positions:
+        section = by_title[f"{position.position_label}: {position.card.name}"]
+        assert "orbpondering_original" in section.sources
+        card = pack.cards.get(card_slug(position.card.name))
+        if card:
+            for source_id in card.sources:
+                assert source_id in section.sources
+    assert "jpl_de440" in by_title["The Sky"].sources
+    assert "astropy" in by_title["The Sky"].sources
+
+
 def test_compose_includes_aspect_for_natal_reading():
     pack = load_pack()
     birth = BirthData(
@@ -97,7 +113,11 @@ def test_compose_includes_aspect_for_natal_reading():
     )
     assert reading.aspects
     composed = compose_reading(reading, pack)
-    assert "The Aspect" in [section.title for section in composed.sections]
+    aspect_section = next(
+        section for section in composed.sections if section.title == "The Aspect"
+    )
+    assert "jpl_de440" in aspect_section.sources
+    assert "astropy" in aspect_section.sources
 
 
 def test_compose_has_no_network_or_model_imports():

@@ -246,6 +246,136 @@ details.collapse:hover {
   background: transparent;
 }
 
+/* ===== Reading Footnote Markers ===== */
+.source-marker {
+  margin-left: 0.15em;
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.source-marker a {
+  color: rgba(54, 245, 246, 0.85);
+  text-decoration: none;
+  padding: 0 0.08em;
+}
+
+.source-marker a:hover,
+.source-marker a:focus-visible {
+  color: #36f5f6;
+  text-decoration: underline;
+  text-shadow: 0 0 8px rgba(54, 245, 246, 0.5);
+}
+
+/* ===== Card Source Info Icon ===== */
+.card-sources {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 30;
+}
+
+.card-sources:hover,
+.card-sources:focus-within {
+  z-index: 60;
+}
+
+.card-sources__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(18, 11, 31, 0.72);
+  color: rgba(242, 233, 255, 0.8);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.78rem;
+  line-height: 1;
+  cursor: help;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-sources__toggle:hover,
+.card-sources__toggle:focus-visible,
+.card-sources.is-open .card-sources__toggle {
+  border-color: rgba(54, 245, 246, 0.7);
+  color: #36f5f6;
+  box-shadow: 0 0 10px rgba(54, 245, 246, 0.25);
+  outline: none;
+}
+
+.card-sources__popover {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(16rem, 72vw);
+  padding-top: 0.45rem;
+  z-index: 40;
+}
+
+.card-sources:hover .card-sources__popover,
+.card-sources:focus-within .card-sources__popover,
+.card-sources.is-open .card-sources__popover {
+  display: block;
+}
+
+.card-sources__panel {
+  background: rgba(26, 18, 40, 0.97);
+  border: 1px solid rgba(54, 245, 246, 0.22);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-sources__heading {
+  margin: 0 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 233, 255, 0.55);
+}
+
+.card-sources__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.card-sources__list li + li {
+  margin-top: 0.3rem;
+}
+
+.card-sources__list a {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: rgba(54, 245, 246, 0.9);
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.card-sources__list a:hover,
+.card-sources__list a:focus-visible {
+  color: #36f5f6;
+  text-shadow: 0 0 8px rgba(54, 245, 246, 0.4);
+}
+
+.card:has(.card-sources:hover),
+.card:has(.card-sources:focus-within),
+.card:has(.card-sources.is-open) {
+  z-index: 20;
+}
+
 /* ===== Card Draw Animation ===== */
 @keyframes card-draw {
   0% {
